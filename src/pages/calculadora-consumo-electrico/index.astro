@@ -4,7 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import RelatedCalculators from '../../components/RelatedCalculators.astro';
 
-const SITE_URL = 'https://tu-dominio.pages.dev';
+const SITE_URL = 'https://portal-calculadoras.tovalentin03.workers.dev';
 const PAGE_URL = `${SITE_URL}/calculadora-consumo-electrico/`;
 
 const faqSchema = [
@@ -463,7 +463,7 @@ const presets = [
 📈 Consumo anual: ${calc.yearlyKwh.toFixed(0)} kWh → ${calc.yearlyCost.toFixed(2)} €
 ⚡ Coste por hora: ${calc.hourlyCost.toFixed(4)} €/h
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-🔗 tu-dominio.pages.dev/calculadora-consumo-electrico/`;
+🔗 portal-calculadoras.tovalentin03.workers.dev/calculadora-consumo-electrico/`;
 
       navigator.clipboard.writeText(text).then(() => {
         const originalText = copyBtn.innerHTML;
@@ -492,7 +492,7 @@ const presets = [
 📅 *Mensual:* ${calc.monthlyKwh.toFixed(1)} kWh → ${calc.monthlyCost.toFixed(2)} €
 📈 *Anual:* ${calc.yearlyKwh.toFixed(0)} kWh → ${calc.yearlyCost.toFixed(2)} €
 
-🔗 tu-dominio.pages.dev/calculadora-consumo-electrico/`;
+🔗 portal-calculadoras.tovalentin03.workers.dev/calculadora-consumo-electrico/`;
 
       navigator.clipboard.writeText(text).then(() => {
         const originalText = copyWhatsAppBtn.innerHTML;

@@ -4,7 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import RelatedCalculators from '../../components/RelatedCalculators.astro';
 
-const SITE_URL = 'https://tu-dominio.pages.dev';
+const SITE_URL = 'https://portal-calculadoras.tovalentin03.workers.dev';
 const PAGE_URL = `${SITE_URL}/calculadora-tarifa-freelancer/`;
 
 const faqSchema = [
@@ -223,7 +223,7 @@ const faqSchema = [
 📊 Tarifa por día: ${fmt(r.daily)} €
 🎯 Facturación mensual objetivo: ${fmt(r.monthly)} €
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-🔗 tu-dominio.pages.dev/calculadora-tarifa-freelancer/`;
+🔗 portal-calculadoras.tovalentin03.workers.dev/calculadora-tarifa-freelancer/`;
       navigator.clipboard.writeText(text).then(()=>{copyBtn.textContent='¡Copiado!';setTimeout(()=>copyBtn.textContent='Copiar resultado',2000);});
     }
     calcBtn.addEventListener('click',calculate);
