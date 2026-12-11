@@ -1,0 +1,274 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import RelatedCalculators from '../../components/RelatedCalculators.astro';
+
+const SITE_URL = 'https://tu-dominio.pages.dev';
+const PAGE_URL = `${SITE_URL}/calculadora-asado-y-eventos/`;
+
+const faqSchema = [
+  {
+    question: '¿Cuánta carne se necesita por persona en un asado?',
+    answer: 'La regla clásica es 400-500 g de carne por adulto y 250-300 g por niño. Esta calculadora usa 450 g por adulto y 280 g por niño por defecto. Si hay muchos cortes con hueso (costillas, tira de asado) o achuras, puedes subir el total ya que rinden menos carne comestible.',
+  },
+  {
+    question: '¿Cuánto carbón se necesita para un asado?',
+    answer: 'Se calcula aproximadamente 1 kg de carbón por cada kilo de carne a preparar, más 1 kg extra por cada 4 personas para mantener brasas durante toda la comida. Un asado de 6 personas con 3 kg de carne necesita unos 4-5 kg de carbón.',
+  },
+  {
+    question: '¿Cuántas bebidas debo comprar por persona?',
+    answer: 'El estándar es 3 bebidas por adulto (1 litro de refresco/gaseosa o 3 cervezas de 330 ml) y 2 por niño en un evento de 4-6 horas. En días calurosos aumenta un 30-50%. Esta calculadora incluye la opción de dividir entre con y sin alcohol.',
+  },
+  {
+    question: '¿Qué son las achuras y cuánto se necesita?',
+    answer: 'Las achuras son las vísceras y despojos típicos del asado rioplatense: chinchulines, mollejas, riñones, hígado y morcillas. Se calculan unos 100-150 g por adulto. Si tu grupo no está acostumbrado, reduce a la mitad o prescinde de ellas.',
+  },
+];
+---
+
+<BaseLayout
+  title="Calculadora Asado y Eventos - Cantidades por Persona | Calculadoras Prácticas"
+  description="Calcula las cantidades exactas de carne, achuras, pan, carbón y bebidas para tu asado según el número de adultos y niños. Con lista copiable para WhatsApp. 100% gratis, instantáneo y privado."
+  canonicalURL={PAGE_URL}
+  faqSchema={faqSchema}
+  calculatorName="Calculadora Asado y Eventos"
+  calculatorDescription="Calcula carne, achuras, pan, carbón y bebidas para tu asado según invitados, con lista para WhatsApp"
+  calculatorCategory="Eventos y Ocio"
+  calculatorApplicationCategory="BusinessApplication"
+  calculatorOperatingSystem="Web"
+  calculatorOffersPrice="0"
+  calculatorOffersCurrency="EUR"
+>
+  <Header currentPath="/calculadora-asado-y-eventos/" />
+
+  <main class="flex-1">
+    <article class="py-12 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <header class="mb-10 text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 text-sm font-medium mb-4">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            Eventos y Ocio
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">Calculadora Asado y Eventos</h1>
+          <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            Calcula las cantidades exactas de carne, achuras, pan, carbón y bebidas para que nada falte en tu asado. Copia la lista y compártela por WhatsApp.
+          </p>
+        </header>
+
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6 sm:p-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+            <div>
+              <label for="adults" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Adultos</label>
+              <input type="number" id="adults" step="1" min="0" value="6" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent" required />
+            </div>
+            <div>
+              <label for="children" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Niños</label>
+              <input type="number" id="children" step="1" min="0" value="2" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent" required />
+            </div>
+            <div>
+              <label for="duration" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Duración del evento (horas)</label>
+              <input type="number" id="duration" step="1" min="2" max="12" value="5" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent" required />
+            </div>
+            <div>
+              <label for="appetite" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Apetito</label>
+              <select id="appetite" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent">
+                <option value="0.85">Ligero (comida ligera)</option>
+                <option value="1" selected>Normal (estándar)</option>
+                <option value="1.2">Buen comer</option>
+                <option value="1.4">Muy hambriento (día de campo)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <div class="flex items-center gap-3">
+                <input type="checkbox" id="include-achuras" checked class="h-5 w-5 rounded border-gray-300 text-red-600 focus:ring-red-500" />
+                <label for="include-achuras" class="text-sm font-medium text-gray-700 dark:text-gray-300">Incluir achuras (mollejas, chinchulines, morcillas)</label>
+              </div>
+              <div class="flex items-center gap-3 mt-2">
+                <input type="checkbox" id="include-alcohol" checked class="h-5 w-5 rounded border-gray-300 text-red-600 focus:ring-red-500" />
+                <label for="include-alcohol" class="text-sm font-medium text-gray-700 dark:text-gray-300">Incluir cerveza para adultos</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4 mb-8">
+            <button id="calc-btn" class="flex-1 px-6 py-4 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">Calcular cantidades</button>
+            <button id="clear-btn" class="flex-1 px-6 py-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">Limpiar</button>
+          </div>
+
+          <div id="results" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4" role="region" aria-label="Resultados del cálculo" aria-live="polite">
+            <div class="bg-gradient-to-br from-red-500 to-red-600 rounded-xl p-6 text-white">
+              <div class="text-sm font-medium opacity-90 mb-1">🥩 Carne total</div>
+              <div id="res-meat" class="text-3xl font-bold">0 kg</div>
+              <div id="res-meat-per" class="text-sm opacity-90">0 g por persona</div>
+            </div>
+            <div class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl p-6 text-white">
+              <div class="text-sm font-medium opacity-90 mb-1">🔥 Carbón</div>
+              <div id="res-charcoal" class="text-3xl font-bold">0 kg</div>
+              <div class="text-sm opacity-90">para toda la parrilla</div>
+            </div>
+            <div class="bg-gradient-to-br from-amber-500 to-amber-600 rounded-xl p-6 text-white">
+              <div class="text-sm font-medium opacity-90 mb-1">🥖 Pan</div>
+              <div id="res-bread" class="text-3xl font-bold">0 unidades</div>
+              <div id="res-bread-kg" class="text-sm opacity-90">≈ 0 kg</div>
+            </div>
+            <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white">
+              <div class="text-sm font-medium opacity-90 mb-1">🥤 Bebidas</div>
+              <div id="res-drinks" class="text-3xl font-bold">0 L</div>
+              <div id="res-drinks-detail" class="text-sm opacity-90">0</div>
+            </div>
+          </div>
+
+          <div id="summary" class="hidden bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 mt-6 border border-gray-200 dark:border-gray-600">
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">🛒 Lista de compras detallada</h3>
+            <ul id="shopping-list" class="space-y-2 text-sm text-gray-700 dark:text-gray-300" role="list"></ul>
+            <div class="mt-4 flex flex-col sm:flex-row gap-2">
+              <button id="copy-btn" class="flex-1 px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition-colors">Copiar lista</button>
+              <button id="whatsapp-btn" class="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors">📋 Preparar para WhatsApp</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formula Explanation -->
+        <section class="mt-16" aria-labelledby="formula-heading">
+          <h2 id="formula-heading" class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Criterios de cálculo</h2>
+          <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 sm:p-8">
+            <ul class="space-y-3 text-gray-600 dark:text-gray-300">
+              <li><strong>Carne:</strong> 450 g por adulto y 280 g por niño, ajustados por el nivel de apetito y la duración del evento.</li>
+              <li><strong>Achuras:</strong> 120 g por adulto (solo si se incluyen). Los niños normalmente no comen achuras.</li>
+              <li><strong>Pan:</strong> 2 panes por adulto y 1 por niño (≈ 60 g cada uno).</li>
+              <li><strong>Carbón:</strong> 1 kg por kg de carne, más 1 kg adicional cada 4 personas para mantener las brasas.</li>
+              <li><strong>Bebidas sin alcohol:</strong> 1 L por adulto y 0,7 L por niño por cada 4 horas de evento (proporcional a la duración).</li>
+              <li><strong>Cerveza:</strong> 1 unidad (330 ml) por adulto por cada 2 horas, hasta un máximo razonable.</li>
+              <li><strong>Ensalada:</strong> 150 g de ensalada mixta por persona (lechuga, tomate, cebolla).</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="mt-16" aria-labelledby="faq-heading">
+          <h2 id="faq-heading" class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Preguntas Frecuentes</h2>
+          <dl class="space-y-4" role="list">
+            {faqSchema.map((faq) => (
+              <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+                <dt class="p-5 bg-gray-50 dark:bg-gray-700/50 cursor-pointer flex items-center gap-3" onclick="this.parentElement.classList.toggle('open')">
+                  <span class="font-medium text-gray-900 dark:text-gray-100" itemprop="name">{faq.question}</span>
+                  <svg class="ml-auto h-5 w-5 text-gray-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </dt>
+                <dd class="max-h-0 overflow-hidden transition-all duration-300" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                  <div class="p-5 text-gray-600 dark:text-gray-300 leading-relaxed" itemprop="text">{faq.answer}</div>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <!-- Related Calculators -->
+        <RelatedCalculators currentPath="/calculadora-asado-y-eventos/" />
+
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+
+  <script is:inline>
+    const adults = document.getElementById('adults');
+    const children = document.getElementById('children');
+    const duration = document.getElementById('duration');
+    const appetite = document.getElementById('appetite');
+    const achurasChk = document.getElementById('include-achuras');
+    const alcoholChk = document.getElementById('include-alcohol');
+    const calcBtn = document.getElementById('calc-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const resultsDiv = document.getElementById('results');
+    const summaryDiv = document.getElementById('summary');
+    const shoppingList = document.getElementById('shopping-list');
+    const copyBtn = document.getElementById('copy-btn');
+    const whatsappBtn = document.getElementById('whatsapp-btn');
+
+    function fmt(n, d=1){return n.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});}
+
+    function calculate(){
+      const a=parseInt(adults.value)||0, c=parseInt(children.value)||0;
+      const dur=parseFloat(duration.value)||4;
+      const app=parseFloat(appetite.value)||1;
+      if(a+c===0){alert('Ingresa al menos 1 invitado');return;}
+
+      const meatPerAdult=450*app, meatPerChild=280*app;
+      const meatKg=(a*meatPerAdult+c*meatPerChild)/1000;
+      const achurasKg=achurasChk.checked?(a*120)/1000:0;
+      const breadUnits=a*2+c;
+      const breadKg=breadUnits*60/1000;
+      const charcoalKg=meatKg+Math.ceil((a+c)/4);
+      const drinksL=a*1*(dur/4)+c*0.7*(dur/4);
+      const beers=alcoholChk.checked?Math.min(a,Math.ceil(a*dur/2)):0;
+      const saladKg=(a+c)*150/1000;
+
+      document.getElementById('res-meat').textContent=fmt(meatKg+achurasKg)+' kg';
+      document.getElementById('res-meat-per').textContent=`≈ ${fmt(meatPerAdult,0)} g por adulto`;
+      document.getElementById('res-charcoal').textContent=fmt(charcoalKg)+' kg';
+      document.getElementById('res-bread').textContent=breadUnits+' unidades';
+      document.getElementById('res-bread-kg').textContent=`≈ ${fmt(breadKg)} kg`;
+      document.getElementById('res-drinks').textContent=fmt(drinksL)+' L';
+      document.getElementById('res-drinks-detail').textContent=beers>0?`+ ${beers} cervezas (330 ml)`:'sin alcohol';
+
+      const items=[];
+      items.push(`🥩 Carne: ${fmt(meatKg)} kg (${fmt(meatPerAdult,0)} g/adulto, ${fmt(meatPerChild,0)} g/niño)`);
+      if(achurasKg>0) items.push(`🍖 Achuras: ${fmt(achurasKg)} kg`);
+      items.push(`🔥 Carbón: ${fmt(charcoalKg)} kg`);
+      items.push(`🥖 Pan: ${breadUnits} unidades (≈ ${fmt(breadKg)} kg)`);
+      items.push(`🥤 Bebidas sin alcohol: ${fmt(drinksL)} L`);
+      if(beers>0) items.push(`🍺 Cerveza: ${beers} unidades (330 ml)`);
+      items.push(`🥗 Ensalada: ${fmt(saladKg)} kg`);
+      items.push(`🧂 Sal gruesa, chimichurri y limones: al gusto`);
+
+      shoppingList.innerHTML='';
+      items.forEach(item=>{
+        const li=document.createElement('li');
+        li.textContent=item;
+        shoppingList.appendChild(li);
+      });
+
+      resultsDiv.classList.remove('hidden');
+      summaryDiv.classList.remove('hidden');
+      window.lastList=`🛒 Lista de compras - Asado
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👥 ${a} adultos + ${c} niños · ${dur} h
+
+${items.join('\n')}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔗 tu-dominio.pages.dev/calculadora-asado-y-eventos/`;
+    }
+
+    function clearAll(){adults.value='6';children.value='2';duration.value='5';appetite.value='1';achurasChk.checked=true;alcoholChk.checked=true;resultsDiv.classList.add('hidden');summaryDiv.classList.add('hidden');}
+
+    function copyList(){
+      if(!window.lastList) return;
+      navigator.clipboard.writeText(window.lastList).then(()=>{
+        copyBtn.textContent='¡Copiado!';
+        setTimeout(()=>copyBtn.textContent='Copiar lista',2000);
+      });
+    }
+
+    function shareWhatsApp(){
+      if(!window.lastList) return;
+      const text=encodeURIComponent(window.lastList);
+      window.open(`https://wa.me/?text=${text}`,'_blank','noopener');
+    }
+
+    calcBtn.addEventListener('click',calculate);
+    clearBtn.addEventListener('click',clearAll);
+    copyBtn.addEventListener('click',copyList);
+    whatsappBtn.addEventListener('click',shareWhatsApp);
+    [adults,children].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')calculate();}));
+
+    document.querySelectorAll('[itemprop="mainEntity"] dt').forEach(dt=>{
+      dt.setAttribute('tabindex','0');dt.setAttribute('role','button');dt.setAttribute('aria-expanded','false');
+      dt.addEventListener('click',()=>{const dd=dt.nextElementSibling;const isOpen=dt.parentElement.classList.contains('open');dt.parentElement.classList.toggle('open');dt.setAttribute('aria-expanded',String(!isOpen));dd.style.maxHeight=isOpen?'0':dd.scrollHeight+'px';});
+      dt.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dt.click();}});
+    });
+
+    calculate();
+  </script>
+</BaseLayout>

@@ -1,0 +1,239 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import RelatedCalculators from '../../components/RelatedCalculators.astro';
+
+const SITE_URL = 'https://tu-dominio.pages.dev';
+const PAGE_URL = `${SITE_URL}/calculadora-tarifa-freelancer/`;
+
+const faqSchema = [
+  {
+    question: '¿Cómo se calcula la tarifa por hora de un freelancer?',
+    answer: 'La fórmula general es: (Sueldo deseado + Gastos fijos + Margen para vacaciones e impuestos) ÷ (Horas facturables al mes). Este cálculo considera todos los costos y el tiempo no facturable, por lo que la tarifa resultante es mayor que simplemente dividir el sueldo entre las horas trabajadas.',
+  },
+  {
+    question: '¿Qué margen debo agregar para vacaciones e impuestos?',
+    answer: 'Se recomienda un margen del 25-35% para cubrir vacaciones (no facturas cuando no trabajas), días de enfermedad e impuestos (IRPF, IVA, autónomos). Un freelancer en España que paga cuota de autónomos (~300 €/mes) debería usar al menos 30%.',
+  },
+  {
+    question: '¿Cuántas horas facturables tiene un mes laboral?',
+    answer: 'Un mes típico tiene unas 160 horas laborables (20 días × 8 horas), pero un freelancer rara vez factura el 100% de su tiempo. Se recomienda calcular con 100-120 horas facturables al mes para ser realista, descontando tareas administrativas, prospección y formación.',
+  },
+  {
+    question: '¿La tarifa calculada incluye IVA?',
+    answer: 'No, la tarifa resultante es tu base imponible (sin IVA). El IVA se añade después en cada factura. Si tu cliente trabaja fuera de tu país, aplica las reglas de inversión del sujeto pasivo o exenciones correspondientes.',
+  },
+];
+---
+
+<BaseLayout
+  title="Calculadora Tarifa Freelancer - Cuánto Cobrar por Hora | Calculadoras Prácticas"
+  description="Calcula cuánto cobrar por hora y por proyecto como freelancer según tu sueldo deseado, días laborables, horas por día, gastos fijos y margen para vacaciones e impuestos. 100% gratis, instantáneo y privado."
+  canonicalURL={PAGE_URL}
+  faqSchema={faqSchema}
+  calculatorName="Calculadora Tarifa Freelancer"
+  calculatorDescription="Calcula tu tarifa por hora y por proyecto como freelancer según sueldo deseado, gastos y margen"
+  calculatorCategory="Trabajo y Freelance"
+  calculatorApplicationCategory="BusinessApplication"
+  calculatorOperatingSystem="Web"
+  calculatorOffersPrice="0"
+  calculatorOffersCurrency="EUR"
+>
+  <Header currentPath="/calculadora-tarifa-freelancer/" />
+
+  <main class="flex-1">
+    <article class="py-12 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <header class="mb-10 text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-sm font-medium mb-4">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            Trabajo y Freelance
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">Calculadora Tarifa Freelancer</h1>
+          <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            Descubre cuánto debes cobrar por hora y por proyecto para alcanzar el sueldo que quieres, cubriendo gastos, vacaciones e impuestos.
+          </p>
+        </header>
+
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6 sm:p-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+            <div>
+              <label for="desired-salary" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Sueldo mensual deseado (neto)</label>
+              <div class="relative">
+                <input type="number" id="desired-salary" step="50" min="0" value="2500" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" required />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg font-medium">€</span>
+              </div>
+            </div>
+            <div>
+              <label for="fixed-costs" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Gastos fijos mensuales</label>
+              <div class="relative">
+                <input type="number" id="fixed-costs" step="50" min="0" value="450" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" required />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg font-medium">€</span>
+              </div>
+              <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Autónomos, alquiler, software, seguros...</p>
+            </div>
+            <div>
+              <label for="work-days" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Días laborables al mes</label>
+              <input type="number" id="work-days" step="1" min="1" max="31" value="20" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" required />
+            </div>
+            <div>
+              <label for="hours-per-day" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Horas por día</label>
+              <input type="number" id="hours-per-day" step="0.5" min="1" max="16" value="8" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" required />
+            </div>
+            <div>
+              <label for="billable-ratio" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Horas facturables (%)</label>
+              <input type="number" id="billable-ratio" step="5" min="10" max="100" value="70" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" required />
+              <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Tiempo real que puedes facturar (admin, prospección y formación no cuentan). Recomendado: 60-75%</p>
+            </div>
+            <div>
+              <label for="margin" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Margen para vacaciones/impuestos (%)</label>
+              <input type="number" id="margin" step="5" min="0" max="100" value="30" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent" required />
+              <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Cubre vacaciones, enfermedad e impuestos. Recomendado: 25-35%</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4 mb-8">
+            <button id="calc-btn" class="flex-1 px-6 py-4 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">Calcular tarifa</button>
+            <button id="clear-btn" class="flex-1 px-6 py-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">Limpiar</button>
+          </div>
+
+          <div id="results" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4" role="region" aria-label="Resultados del cálculo" aria-live="polite">
+            <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-6 text-white">
+              <div class="text-sm font-medium opacity-90 mb-1">Tarifa por hora</div>
+              <div id="result-hourly" class="text-4xl font-bold mb-1">0 €/h</div>
+              <div id="result-hourly-rounded" class="text-lg opacity-90">Recomendado: 0 €/h</div>
+            </div>
+            <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white">
+              <div class="text-sm font-medium opacity-90 mb-1">Tarifa por día (8h)</div>
+              <div id="result-daily" class="text-4xl font-bold mb-1">0 €</div>
+              <div id="result-monthly" class="text-lg opacity-90">Facturación mensual objetivo: 0 €</div>
+            </div>
+          </div>
+
+          <div id="summary" class="hidden bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 mt-6 border border-gray-200 dark:border-gray-600">
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Resumen detallado</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div><span class="text-gray-500 dark:text-gray-400">Necesidad mensual total:</span> <span id="summary-total" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">0 €</span></div>
+              <div><span class="text-gray-500 dark:text-gray-400">Horas facturables al mes:</span> <span id="summary-hours" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">0 h</span></div>
+              <div><span class="text-gray-500 dark:text-gray-400">Tarifa por hora:</span> <span id="summary-hourly" class="ml-2 font-semibold text-purple-600 dark:text-purple-400">0 €/h</span></div>
+              <div><span class="text-gray-500 dark:text-gray-400">Tarifa por día:</span> <span id="summary-daily" class="ml-2 font-semibold text-purple-600 dark:text-purple-400">0 €</span></div>
+              <div><span class="text-gray-500 dark:text-gray-400">Proyecto de 10 h:</span> <span id="summary-p10" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">0 €</span></div>
+              <div><span class="text-gray-500 dark:text-gray-400">Proyecto de 40 h:</span> <span id="summary-p40" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">0 €</span></div>
+              <div><span class="text-gray-500 dark:text-gray-400">Proyecto de 100 h:</span> <span id="summary-p100" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">0 €</span></div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button id="copy-btn" class="flex-1 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-medium rounded-lg transition-colors">Copiar resultado</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formula Explanation -->
+        <section class="mt-16" aria-labelledby="formula-heading">
+          <h2 id="formula-heading" class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Fórmula y explicación</h2>
+          <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 sm:p-8">
+            <div class="font-mono text-lg bg-gray-900 dark:bg-gray-900 text-green-300 rounded-lg p-4 overflow-x-auto mb-6">
+              Tarifa/hora = (Sueldo + Gastos) × (1 + Margen%) ÷ (Días × Horas × %Facturable)
+            </div>
+            <div class="space-y-4 text-gray-600 dark:text-gray-300">
+              <p><strong>Paso 1:</strong> Suma tu sueldo deseado y los gastos fijos mensuales. Esa es tu "necesidad mensual" en euros.</p>
+              <p><strong>Paso 2:</strong> Aplica el margen (ej. 30%) para cubrir vacaciones, días de enfermedad e impuestos que no facturas.</p>
+              <p><strong>Paso 3:</strong> Divide entre las horas realmente facturables al mes. Un mes de 20 días × 8 h con 70% facturable son 112 horas efectivas de facturación.</p>
+              <p><strong>Ejemplo:</strong> (2.500 € + 450 €) × 1,30 = 3.835 € ÷ 112 h = 34,24 €/h ≈ 35 €/h.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="mt-16" aria-labelledby="faq-heading">
+          <h2 id="faq-heading" class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">Preguntas Frecuentes</h2>
+          <dl class="space-y-4" role="list">
+            {faqSchema.map((faq) => (
+              <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+                <dt class="p-5 bg-gray-50 dark:bg-gray-700/50 cursor-pointer flex items-center gap-3" onclick="this.parentElement.classList.toggle('open')">
+                  <span class="font-medium text-gray-900 dark:text-gray-100" itemprop="name">{faq.question}</span>
+                  <svg class="ml-auto h-5 w-5 text-gray-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </dt>
+                <dd class="max-h-0 overflow-hidden transition-all duration-300" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                  <div class="p-5 text-gray-600 dark:text-gray-300 leading-relaxed" itemprop="text">{faq.answer}</div>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <!-- Related Calculators -->
+        <RelatedCalculators currentPath="/calculadora-tarifa-freelancer/" />
+
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+
+  <script is:inline>
+    const salary = document.getElementById('desired-salary');
+    const costs = document.getElementById('fixed-costs');
+    const days = document.getElementById('work-days');
+    const hoursDay = document.getElementById('hours-per-day');
+    const billable = document.getElementById('billable-ratio');
+    const margin = document.getElementById('margin');
+    const calcBtn = document.getElementById('calc-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const resultsDiv = document.getElementById('results');
+    const summaryDiv = document.getElementById('summary');
+    const copyBtn = document.getElementById('copy-btn');
+
+    function fmt(n){return n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});}
+
+    function calculate(){
+      const s=parseFloat(salary.value)||0, c=parseFloat(costs.value)||0, d=parseFloat(days.value)||0, h=parseFloat(hoursDay.value)||0, b=parseFloat(billable.value)||0, m=parseFloat(margin.value)||0;
+      if(s<=0||d<=0||h<=0||b<=0){alert('Por favor, ingresa valores válidos');return;}
+      const need=(s+c)*(1+m/100);
+      const billableHours=d*h*(b/100);
+      const hourly=need/billableHours;
+      const daily=hourly*h;
+      const monthly=hourly*billableHours;
+      document.getElementById('result-hourly').textContent=fmt(hourly)+' €/h';
+      document.getElementById('result-hourly-rounded').textContent='Recomendado: '+Math.ceil(hourly)+' €/h';
+      document.getElementById('result-daily').textContent=fmt(daily)+' €';
+      document.getElementById('result-monthly').textContent='Facturación mensual objetivo: '+fmt(monthly)+' €';
+      document.getElementById('summary-total').textContent=fmt(need)+' €';
+      document.getElementById('summary-hours').textContent=fmt(billableHours,1)+' h';
+      document.getElementById('summary-hourly').textContent=fmt(hourly)+' €/h';
+      document.getElementById('summary-daily').textContent=fmt(daily)+' €';
+      document.getElementById('summary-p10').textContent=fmt(hourly*10)+' €';
+      document.getElementById('summary-p40').textContent=fmt(hourly*40)+' €';
+      document.getElementById('summary-p100').textContent=fmt(hourly*100)+' €';
+      resultsDiv.classList.remove('hidden');
+      summaryDiv.classList.remove('hidden');
+      window.lastCalc={s,c,d,h,b,m,need,billableHours,hourly,daily,monthly};
+    }
+    function clearAll(){salary.value='2500';costs.value='450';days.value='20';hoursDay.value='8';billable.value='70';margin.value='30';resultsDiv.classList.add('hidden');summaryDiv.classList.add('hidden');}
+    function copyRes(){
+      const r=window.lastCalc; if(!r) return;
+      const text=`💼 Calculadora Tarifa Freelancer
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💰 Sueldo deseado: ${fmt(r.s)} €/mes
+🏢 Gastos fijos: ${fmt(r.c)} €/mes
+📈 Margen: ${r.m}% (vacaciones/impuestos)
+📅 ${r.d} días × ${r.h} h (${r.b}% facturable = ${fmt(r.billableHours,1)} h/mes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⏱️ Tarifa por hora: ${fmt(r.hourly)} €/h
+📊 Tarifa por día: ${fmt(r.daily)} €
+🎯 Facturación mensual objetivo: ${fmt(r.monthly)} €
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔗 tu-dominio.pages.dev/calculadora-tarifa-freelancer/`;
+      navigator.clipboard.writeText(text).then(()=>{copyBtn.textContent='¡Copiado!';setTimeout(()=>copyBtn.textContent='Copiar resultado',2000);});
+    }
+    calcBtn.addEventListener('click',calculate);
+    clearBtn.addEventListener('click',clearAll);
+    copyBtn.addEventListener('click',copyRes);
+    document.querySelectorAll('[itemprop="mainEntity"] dt').forEach(dt=>{
+      dt.setAttribute('tabindex','0');dt.setAttribute('role','button');dt.setAttribute('aria-expanded','false');
+      dt.addEventListener('click',()=>{const dd=dt.nextElementSibling;const isOpen=dt.parentElement.classList.contains('open');dt.parentElement.classList.toggle('open');dt.setAttribute('aria-expanded',String(!isOpen));dd.style.maxHeight=isOpen?'0':dd.scrollHeight+'px';});
+      dt.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dt.click();}});
+    });
+    calculate();
+  </script>
+</BaseLayout>

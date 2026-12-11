@@ -1,0 +1,360 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CalculatorCard from '../components/CalculatorCard.astro';
+import CalculatorSearch from '../components/CalculatorSearch.astro';
+
+const SITE_URL = 'https://tu-dominio.pages.dev';
+
+const calculators = [
+  {
+    title: 'Consumo Eléctrico',
+    description: 'Calcula el consumo en kWh y costo estimado por día, mes y año. Incluye presets para aire acondicionado, estufa, heladera, PC gamer y más.',
+    href: '/calculadora-consumo-electrico/',
+    category: 'Hogar y Energía',
+    icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
+    popular: true,
+    keywords: ['consumo', 'electrico', 'electricidad', 'kwh', 'costo', 'factura', 'aire', 'acondicionado', 'estufa', 'heladera', 'nevera', 'pc', 'gamer', 'vatios', 'watts', 'horas', 'precio'],
+  },
+  {
+    title: 'Porcentajes y Descuentos',
+    description: 'Resuelve los 4 cálculos más buscados: qué porcentaje es X de Y, cuánto es el X% de Y, aumento porcentual y descuento final.',
+    href: '/calculadora-porcentajes-descuentos/',
+    category: 'Matemáticas y Finanzas',
+    icon: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    popular: true,
+    keywords: ['porcentaje', 'descuento', 'aumento', 'recargo', 'interes', 'calculo', 'matematicas', 'finanzas', 'iva', 'impuesto', 'rebaja', 'oferta', 'promocion'],
+  },
+  {
+    title: 'Cuotas vs Contado',
+    description: 'Compara si conviene pagar en cuotas con recargo o al contado según una tasa de inflación mensual estimada, mostrando el valor real ajustado.',
+    href: '/calculadora-cuotas-vs-contado/',
+    category: 'Compras Inteligentes',
+    icon: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 10h.01M12 14h.01M18 10h.01M18 14h.01"/>',
+    popular: false,
+    keywords: ['cuotas', 'contado', 'inflacion', 'financiacion', 'tarjeta', 'credito', 'interes', 'tasa', 'mensual', 'valor', 'real', 'ajustado', 'compra', 'inteligente'],
+  },
+  {
+    title: 'Tarifa Freelancer',
+    description: 'Calcula cuánto cobrar por hora y por proyecto según tu sueldo deseado, días laborables, horas por día, gastos fijos y margen para vacaciones/impuestos.',
+    href: '/calculadora-tarifa-freelancer/',
+    category: 'Trabajo y Freelance',
+    icon: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>',
+    popular: true,
+    keywords: ['freelancer', 'freelance', 'tarifa', 'hora', 'proyecto', 'sueldo', 'salario', 'cobrar', 'precio', 'presupuesto', 'vacaciones', 'impuestos', 'gastos', 'fijos', 'margen', 'rentable'],
+  },
+  {
+    title: 'Asado y Eventos',
+    description: 'Calcula cantidades exactas de carne, achuras, pan, carbón y bebidas según cantidad de adultos y niños. Lista copiable para WhatsApp.',
+    href: '/calculadora-asado-y-eventos/',
+    category: 'Eventos y Ocio',
+    icon: '<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>',
+    popular: false,
+    keywords: ['asado', 'barbacoa', 'bbq', 'carne', 'achuras', 'chorizo', 'morcilla', 'pan', 'carbon', 'bebidas', 'cerveza', 'refresco', 'adultos', 'niños', 'invitados', 'cantidad', 'whatsapp', 'lista', 'compras', 'evento', 'fiesta', 'reunion'],
+  },
+];
+
+const faqSchema = [
+  {
+    question: '¿Las calculadoras funcionan sin conexión a internet?',
+    answer: 'Sí, todos los cálculos se realizan 100% en tu navegador (JavaScript del lado del cliente). Una vez cargada la página, puedes usarla completamente offline. Los datos nunca salen de tu dispositivo.',
+  },
+  {
+    question: '¿Es necesario registrarse o pagar para usar las calculadoras?',
+    answer: 'No, todas las calculadoras son completamente gratuitas, sin registro, sin límites de uso y sin publicidad invasiva. El sitio se mantiene gracias a donaciones voluntarias y enlaces de afiliados opcionales.',
+  },
+  {
+    question: '¿Qué tan precisos son los cálculos?',
+    answer: 'Los cálculos utilizan fórmulas matemáticas estándar y precisas. Para cálculos financieros (inflación, intereses) se usan fórmulas de interés compuesto. Para consumo eléctrico, la fórmula es: kWh = (Watts × Horas) / 1000. Los resultados son estimaciones útiles para planificación.',
+  },
+  {
+    question: '¿Puedo sugerir una nueva calculadora?',
+    answer: '¡Por supuesto! Usa el formulario de contacto o envía un email a sugerencias@tu-dominio.pages.dev. Valoramos mucho el feedback de los usuarios y priorizamos las calculadoras más solicitadas.',
+  },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Calculadoras Prácticas',
+  url: SITE_URL,
+  description: 'Portal de micro-calculadoras prácticas, rápidas y gratuitas para consumo eléctrico, porcentajes, cuotas vs contado, tarifa freelancer, asados y más. 100% privado, sin servidor, Core Web Vitals 100/100.',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${SITE_URL}/?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
+};
+---
+
+<BaseLayout
+  title="Calculadoras Prácticas - Micro-calculadoras rápidas, gratuitas y privadas"
+  description="Portal de micro-calculadoras prácticas en español: consumo eléctrico, porcentajes y descuentos, cuotas vs contado, tarifa freelancer, asados y eventos. Cálculos instantáneos en tu navegador, 100% privados, sin registro. Core Web Vitals 100/100."
+  canonicalURL={SITE_URL}
+  faqSchema={faqSchema}
+  calculatorName="Calculadoras Prácticas"
+  calculatorDescription="Portal de micro-calculadoras prácticas, rápidas y gratuitas para tu día a día"
+  calculatorCategory="Utilidades"
+  calculatorApplicationCategory="BusinessApplication"
+  calculatorOperatingSystem="Web"
+  calculatorOffersPrice="0"
+  calculatorOffersCurrency="EUR"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData, null, 2)} />
+
+  <Header currentPath="/" />
+
+  <main class="flex-1" id="main-content">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-primary-50 via-white to-gray-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 py-16 sm:py-24 lg:py-32">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 text-sm font-medium mb-6">
+            ✨ Nuevo: 5 calculadoras esenciales para tu día a día
+          </span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-gray-100 tracking-tight mb-6">
+            Calculadoras <span class="text-primary-600 dark:text-primary-400">Prácticas</span>
+          </h1>
+          <p class="text-lg sm:text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+            Micro-calculadoras rápidas, precisas y 100% gratuitas. Cálculos instantáneos en tu navegador,
+            sin registro, sin servidor, totalmente privadas. Optimizadas para Core Web Vitals 100/100.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href="#calculadoras"
+              class="w-full sm:w-auto px-8 py-3.5 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+            >
+              Ver todas las calculadoras
+              <svg class="ml-2 h-5 w-5 inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a
+              href="#faq"
+              class="w-full sm:w-auto px-8 py-3.5 border-2 border-gray-300 dark:border-gray-600 hover:border-primary-500 text-gray-700 dark:text-gray-200 font-semibold rounded-xl transition-colors"
+            >
+              Preguntas Frecuentes
+            </a>
+          </div>
+        </div>
+
+        <!-- Trust badges -->
+        <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          <div class="p-4 rounded-xl bg-white/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700">
+            <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">100%</div>
+            <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Privado</div>
+          </div>
+          <div class="p-4 rounded-xl bg-white/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700">
+            <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">0ms</div>
+            <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Latencia</div>
+          </div>
+          <div class="p-4 rounded-xl bg-white/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700">
+            <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">5</div>
+            <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Calculadoras</div>
+          </div>
+          <div class="p-4 rounded-xl bg-white/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700">
+            <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">100/100</div>
+            <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">CWV Score</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Calculators Grid -->
+    <section id="calculadoras" class="py-16 sm:py-24 lg:py-32 bg-white dark:bg-gray-900">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">Todas las calculadoras</h2>
+          <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            Busca al instante o explora por categorías. Cada calculadora incluye fórmula explicada,
+            botón de copiar resultado y FAQ con datos estructurados para SEO.
+          </p>
+        </div>
+
+        <CalculatorSearch calculators={calculators} />
+
+        <!-- Calculators Grid -->
+        <div
+          id="calculators-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+          role="list"
+          aria-label="Lista de calculadoras disponibles"
+        >
+          {calculators.map(calc => (
+            <CalculatorCard
+              title={calc.title}
+              description={calc.description}
+              href={calc.href}
+              category={calc.category}
+              icon={calc.icon}
+              popular={calc.popular}
+              data-calculator-card
+              data-title={calc.title}
+              data-description={calc.description}
+              data-category={calc.category}
+              data-keywords={calc.keywords.join(' ')}
+            />
+          ))}
+        </div>
+
+        <!-- No results message -->
+        <div id="no-results" class="hidden text-center py-12">
+          <svg class="mx-auto h-16 w-16 text-gray-300 dark:text-gray-600 mb-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="M21 21l-4.35-4.35" />
+          </svg>
+          <h3 class="text-lg font-medium text-gray-900 dark:text-gray-100 mb-2">No se encontraron calculadoras</h3>
+          <p class="text-gray-500 dark:text-gray-400">Intenta con otros términos de búsqueda</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Quick Navigation -->
+    <section id="categorias" class="py-16 sm:py-24 bg-gray-50 dark:bg-gray-950">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">Explorar por categoría</h2>
+          <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            Navega directamente a la categoría que necesitas
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <a href="/calculadora-consumo-electrico/" class="group p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-700 hover:shadow-lg transition-all duration-300 text-center">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center text-primary-600 dark:text-primary-400 group-hover:scale-110 transition-transform">
+              <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-1 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">Hogar y Energía</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Consumo eléctrico, facturas</p>
+          </a>
+          <a href="/calculadora-porcentajes-descuentos/" class="group p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-700 hover:shadow-lg transition-all duration-300 text-center">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400 group-hover:scale-110 transition-transform">
+              <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-1 group-hover:text-green-600 dark:group-hover:text-green-400 transition-colors">Matemáticas y Finanzas</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Porcentajes, descuentos, IVA</p>
+          </a>
+          <a href="/calculadora-cuotas-vs-contado/" class="group p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-700 hover:shadow-lg transition-all duration-300 text-center">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600 dark:text-orange-400 group-hover:scale-110 transition-transform">
+              <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 10h.01M12 14h.01M18 10h.01M18 14h.01"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-1 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">Compras Inteligentes</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Cuotas vs contado, inflación</p>
+          </a>
+          <a href="/calculadora-tarifa-freelancer/" class="group p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-700 hover:shadow-lg transition-all duration-300 text-center">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400 group-hover:scale-110 transition-transform">
+              <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-1 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">Trabajo y Freelance</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Tarifa hora, proyectos</p>
+          </a>
+          <a href="/calculadora-asado-y-eventos/" class="group p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-700 hover:shadow-lg transition-all duration-300 text-center">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-red-600 dark:text-red-400 group-hover:scale-110 transition-transform">
+              <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">Eventos y Ocio</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Asados, barbacoas, fiestas</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-16 sm:py-24 bg-white dark:bg-gray-900">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-4">Preguntas Frecuentes</h2>
+          <p class="text-lg text-gray-600 dark:text-gray-300">Todo lo que necesitas saber sobre Calculadoras Prácticas</p>
+        </div>
+
+        <dl class="space-y-4" role="list">
+          {faqSchema.map((faq, index) => (
+            <div class="border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden group" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+              <dt class="p-5 bg-gray-50 dark:bg-gray-800/50 flex items-center gap-3 cursor-pointer" onclick="this.parentElement.classList.toggle('open')">
+                <svg class="flex-shrink-0 h-5 w-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 15l7-7 7 7" />
+                </svg>
+                <span class="font-medium text-gray-900 dark:text-gray-100" itemprop="name">{faq.question}</span>
+                <svg class="ml-auto h-5 w-5 text-gray-400 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </dt>
+              <dd class="max-h-0 overflow-hidden transition-all duration-300 ease-out group-open:max-h-96 group-open:pb-5" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                <div class="px-5 pt-4 text-gray-600 dark:text-gray-300 leading-relaxed" itemprop="text">
+                  {faq.answer}
+                </div>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 sm:py-24 bg-primary-600 dark:bg-primary-700">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">¿Lista para calcular al instante?</h2>
+        <p class="text-lg text-primary-100 mb-8">Elige tu calculadora y obtén resultados en milisegundos. Sin esperas, sin registos, 100% gratis.</p>
+        <a
+          href="#calculadoras"
+          class="inline-flex items-center gap-2 px-8 py-3.5 bg-white text-primary-600 font-semibold rounded-xl hover:bg-primary-50 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-primary-600"
+        >
+          Empezar ahora
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script is:inline>
+    // Handle no results display
+    const observer = new MutationObserver(() => {
+      const cards = document.querySelectorAll('[data-calculator-card]');
+      const visibleCards = Array.from(cards).filter(card => card.style.display !== 'none');
+      const noResults = document.getElementById('no-results');
+      const grid = document.getElementById('calculators-grid');
+
+      if (noResults && grid) {
+        if (visibleCards.length === 0 && document.getElementById('calculator-search').value.trim() !== '') {
+          noResults.classList.remove('hidden');
+          grid.style.display = 'none';
+        } else {
+          noResults.classList.add('hidden');
+          grid.style.display = '';
+        }
+      }
+    });
+
+    const grid = document.getElementById('calculators-grid');
+    if (grid) {
+      observer.observe(grid, { attributes: true, subtree: true, attributeFilter: ['style'] });
+    }
+
+    // FAQ accordion keyboard support
+    document.querySelectorAll('[itemprop="mainEntity"] dt').forEach(dt => {
+      dt.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          dt.click();
+        }
+      });
+      dt.setAttribute('tabindex', '0');
+      dt.setAttribute('role', 'button');
+      dt.setAttribute('aria-expanded', 'false');
+
+      // Update aria-expanded on click
+      dt.addEventListener('click', () => {
+        const isOpen = dt.parentElement.classList.contains('open');
+        dt.setAttribute('aria-expanded', isOpen.toString());
+      });
+    });
+  </script>
+</BaseLayout>

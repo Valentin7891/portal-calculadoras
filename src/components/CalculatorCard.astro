@@ -1,0 +1,40 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  category: string;
+  icon: string;
+  popular?: boolean;
+}
+const { title, description, href, category, icon, popular = false } = Astro.props;
+---
+<article class="group relative bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 hover:shadow-xl hover:border-primary-300 dark:hover:border-primary-700 transition-all duration-300 flex flex-col h-full">
+  {popular && (
+    <span class="absolute -top-3 right-3 bg-primary-500 text-white text-xs font-semibold px-2 py-1 rounded-full">
+      Popular
+    </span>
+  )}
+
+  <div class="flex items-start gap-4 mb-4">
+    <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center text-primary-600 dark:text-primary-400" aria-hidden="true">
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" set:html={icon} />
+    </div>
+    <div class="flex-1 min-w-0">
+      <span class="inline-block px-2 py-0.5 text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full mb-2">{category}</span>
+      <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">{title}</h3>
+    </div>
+  </div>
+
+  <p class="text-gray-600 dark:text-gray-400 text-sm mb-4 flex-1">{description}</p>
+
+  <a
+    href={href}
+    class="inline-flex items-center justify-center w-full px-4 py-2.5 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+  >
+    Usar calculadora
+    <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 12h14M12 5l7 7-7 7" />
+    </svg>
+  </a>
+</article>

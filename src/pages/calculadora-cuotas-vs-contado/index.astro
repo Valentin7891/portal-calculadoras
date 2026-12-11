@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import RelatedCalculators from '../../components/RelatedCalculators.astro';
+
+const SITE_URL = 'https://tu-dominio.pages.dev';
+const PAGE_URL = `${SITE_URL}/calculadora-cuotas-vs-contado/`;
+
+const faqSchema = [
+  {
+    question: '¿Qué es la comparación de cuotas vs contado?',
+    answer: 'Esta calculadora compara el valor final de pagar en cuotas con un recargo versus pagar al contado, ajustando por una tasa de inflación mensual estimada. El resultado muestra el costo real y la diferencia.',
+  },
+  {
+    question: '¿Cómo se calcula la inflación mensual?',
+    answer: 'Se usa la tasa de inflación mensual proporcionada por el usuario. Se aplica a los pagos mensuales para estimar el valor real en el momento de pago.',
+  },
+  {
+    question: '¿Por qué es útil esta comparación?',
+    answer: 'Ayuda a decidir si es más económico pagar en cuotas con recargo o al contado, considerando el efecto de la inflación sobre el valor del dinero a lo largo del tiempo.',
+  },
+  {
+    question: '¿Qué datos necesito para usarla?',
+    answer: 'Monto del préstamo, número de cuotas, recargo en % y tasa de inflación mensual en %. Con estos, la calculadora muestra los pagos mensuales, el costo total y la diferencia con el pago al contado.',
+  },
+];
+---
+
+<BaseLayout
+  title="Calculadora Cuotas vs Contado - Comparador de Costos | Calculadoras Prácticas"
+  description="Compara el costo de pagar en cuotas con recargo versus al contado, ajustando por inflación mensual. 100% gratis, instantáneo y privado."
+  canonicalURL={PAGE_URL}
+  faqSchema={faqSchema}
+  calculatorName="Calculadora Cuotas vs Contado"
+  calculatorDescription="Compara pagos en cuotas con recargo vs pago al contado, ajustando por inflación"
+  calculatorCategory="Compras Inteligentes"
+  calculatorApplicationCategory="BusinessApplication"
+  calculatorOperatingSystem="Web"
+  calculatorOffersPrice="0"
+  calculatorOffersCurrency="EUR"
+>
+  <Header currentPath="/calculadora-cuotas-vs-contado/" />
+
+  <main class="flex-1">
+    <article class="py-12 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <header class="mb-10 text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-sm font-medium mb-4">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 10h.01M12 14h.01M18 10h.01M18 14h.01"/></svg>
+            Compras Inteligentes
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">Calculadora Cuotas vs Contado</h1>
+          <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            Compara el costo total de pagar en cuotas con recargo frente al pago al contado, ajustando por inflación mensual.
+          </p>
+        </header>
+
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6 sm:p-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+            <div>
+              <label for="loan-amount" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Monto del préstamo (EUR)</label>
+              <input type="number" id="loan-amount" step="0.01" min="0" value="5000" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent" required />
+            </div>
+            <div>
+              <label for="num-installments" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Número de cuotas</label>
+              <input type="number" id="num-installments" step="1" min="1" value="12" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent" required />
+            </div>
+            <div>
+              <label for="interest-rate" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Recargo en % (sobre el monto)</label>
+              <input type="number" id="interest-rate" step="0.01" min="0" value="5" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent" required />
+            </div>
+            <div>
+              <label for="inflation-rate" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Inflación mensual %</label>
+              <input type="number" id="inflation-rate" step="0.01" min="0" value="0.5" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent" required />
+            </div>
+          </div>
+
+          <div class="flex gap-4 mb-6">
+            <button id="calc-btn" class="flex-1 px-6 py-4 bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">Calcular</button>
+            <button id="clear-btn" class="flex-1 px-6 py-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">Limpiar</button>
+          </div>
+
+          <div id="results" class="hidden bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl p-6 text-white text-center" role="status" aria-live="polite">
+            <div class="text-sm font-medium opacity-90 mb-1">Resultado</div>
+            <div id="res-total" class="text-3xl font-bold mb-1">0 €</div>
+            <div id="res-diff" class="text-lg opacity-90">0 € diferencia</div>
+          </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <section class="mt-16" aria-labelledby="faq-heading">
+          <h2 id="faq-heading" class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6 flex items-center gap-3">
+            <svg class="h-7 w-7 text-orange-600 dark:text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            Preguntas Frecuentes
+          </h2>
+          <dl class="space-y-4" role="list">
+            {faqSchema.map((faq, index) => (
+              <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+                <dt class="p-5 bg-gray-50 dark:bg-gray-700/50 cursor-pointer flex items-center gap-3" onclick="this.parentElement.classList.toggle('open')">
+                  <svg class="flex-shrink-0 h-5 w-5 text-orange-600 dark:text-orange-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 15l7-7 7 7"/></svg>
+                  <span class="font-medium text-gray-900 dark:text-gray-100" itemprop="name">{faq.question}</span>
+                  <svg class="ml-auto h-5 w-5 text-gray-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </dt>
+                <dd class="max-h-0 overflow-hidden transition-all duration-300" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                  <div class="p-5 text-gray-600 dark:text-gray-300 leading-relaxed" itemprop="text">{faq.answer}</div>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <!-- Related Calculators -->
+        <RelatedCalculators currentPath="/calculadora-cuotas-vs-contado/" />
+
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+
+  <script is:inline>
+    const amount = document.getElementById('loan-amount');
+    const installments = document.getElementById('num-installments');
+    const interest = document.getElementById('interest-rate');
+    const inflation = document.getElementById('inflation-rate');
+    const calcBtn = document.getElementById('calc-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const resultsDiv = document.getElementById('results');
+    const resTotal = document.getElementById('res-total');
+    const resDiff = document.getElementById('res-diff');
+
+    function fmt(num){return num.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});}
+
+    function calculate(){
+      const P = parseFloat(amount.value)||0;
+      const n = parseInt(installments.value)||0;
+      const r = parseFloat(interest.value)||0;
+      const i = parseFloat(inflation.value)||0;
+      if(P<=0||n<=0){alert('Valores inválidos');return;}
+      const totalNominal = P*(1+r/100);
+      // adjust each payment by inflation
+      let totalAdjusted=0;
+      for(let k=1;k<=n;k++){
+        const payment = totalNominal/n;
+        const adjusted = payment/(1+i/100)**k;
+        totalAdjusted+=adjusted;
+      }
+      const contado = P;
+      const diff = totalAdjusted-contado;
+      resTotal.textContent = `€${fmt(totalAdjusted)}`;
+      resDiff.textContent = `${fmt(diff)} € diferencia respecto al pago al contado`;
+      resultsDiv.classList.remove('hidden');
+    }
+    function clearAll(){amount.value='5000';installments.value='12';interest.value='5';inflation.value='0.5';resultsDiv.classList.add('hidden');}
+    calcBtn.addEventListener('click',calculate);
+    clearBtn.addEventListener('click',clearAll);
+  </script>
+</BaseLayout>

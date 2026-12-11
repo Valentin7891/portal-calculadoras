@@ -1,0 +1,580 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import RelatedCalculators from '../../components/RelatedCalculators.astro';
+
+const SITE_URL = 'https://tu-dominio.pages.dev';
+const PAGE_URL = `${SITE_URL}/calculadora-consumo-electrico/`;
+
+const faqSchema = [
+  {
+    question: '¿Cómo se calcula el consumo en kWh de un electrodoméstico?',
+    answer: 'La fórmula es: kWh = (Potencia en Watts × Horas de uso) ÷ 1000. Por ejemplo, un aire acondicionado de 2000W usado 8 horas al día consume: (2000 × 8) ÷ 1000 = 16 kWh/día. Multiplica por 30 para el consumo mensual (480 kWh/mes) y por 365 para el anual (5.840 kWh/año).',
+  },
+  {
+    question: '¿Qué precio de kWh debo usar para el cálculo?',
+    answer: 'Usa el precio que pagas en tu factura de electricidad (generalmente entre 0,10 € y 0,30 €/kWh en España, o el equivalente en tu moneda local). Incluye tanto el término de energía como los peajes y cargos si tu tarifa los discrimina. Para cálculos aproximados, 0,15-0,20 €/kWh es un valor medio razonable.',
+  },
+  {
+    question: '¿Los presets de electrodomésticos son valores exactos?',
+    answer: 'No, son valores orientativos promedios. El consumo real varía según modelo, eficiencia energética (etiqueta A-G), temperatura ambiente, uso real, edad del aparato y configuración. Para precisión total, consulta la placa de características (Watts) de tu electrodoméstico específico o usa un medidor de consumo (wattímetro).',
+  },
+  {
+    question: '¿Esta calculadora considera la potencia reactiva o factor de potencia?',
+    answer: 'No, usa la potencia activa (Watts reales) que es lo que facturan en hogares. Para motores (neveras, aires acondicionados, lavadoras) la potencia en la placa ya suele ser la activa. En instalaciones industriales con penalización por factor de potencia, se necesitarían cálculos más complejos que esta calculadora doméstica no cubre.',
+  },
+];
+
+const presets = [
+  { name: 'Aire Acondicionado (2.5 kW)', watts: 2500, hours: 8 },
+  { name: 'Estufa Eléctrica (2.0 kW)', watts: 2000, hours: 6 },
+  { name: 'Heladera / Nevera (0.15 kW)', watts: 150, hours: 24 },
+  { name: 'PC Gamer (0.5 kW)', watts: 500, hours: 6 },
+  { name: 'Lavadora (2.0 kW)', watts: 2000, hours: 1.5 },
+  { name: 'Lavavajillas (1.8 kW)', watts: 1800, hours: 1.5 },
+  { name: 'Horno Eléctrico (2.5 kW)', watts: 2500, hours: 1 },
+  { name: 'Microondas (1.0 kW)', watts: 1000, hours: 0.5 },
+  { name: 'Televisor 55" (0.12 kW)', watts: 120, hours: 5 },
+  { name: 'Bombilla LED (0.01 kW)', watts: 10, hours: 6 },
+  { name: 'Secadora (2.5 kW)', watts: 2500, hours: 2 },
+  { name: 'Calefactor (2.0 kW)', watts: 2000, hours: 8 },
+];
+
+---
+
+<BaseLayout
+  title="Calculadora Consumo Eléctrico - kWh y Costo Estimado | Calculadoras Prácticas"
+  description="Calcula el consumo en kWh y costo estimado por día, mes y año de cualquier electrodoméstico. Ingresa Watts, horas de uso y precio del kWh. Incluye presets: Aire Acondicionado, Estufa, Heladera, PC Gamer y más. 100% gratis, privado e instantáneo."
+  canonicalURL={PAGE_URL}
+  faqSchema={faqSchema}
+  calculatorName="Calculadora Consumo Eléctrico"
+  calculatorDescription="Calcula consumo en kWh y costo de electrodomésticos con presets para aire acondicionado, estufa, heladera, PC gamer y más"
+  calculatorCategory="Hogar y Energía"
+  calculatorApplicationCategory="BusinessApplication"
+  calculatorOperatingSystem="Web"
+  calculatorOffersPrice="0"
+  calculatorOffersCurrency="EUR"
+>
+  <Header currentPath="/calculadora-consumo-electrico/" />
+
+  <main class="flex-1">
+    <article class="py-12 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <!-- Breadcrumb -->
+        <nav class="mb-8 text-sm" aria-label="Ruta de navegación">
+          <ol class="flex items-center gap-2 text-gray-500 dark:text-gray-400">
+            <li><a href="/" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Inicio</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="#categorias" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Hogar y Energía</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-gray-900 dark:text-gray-100 font-medium" aria-current="page">Consumo Eléctrico</li>
+          </ol>
+        </nav>
+
+        <!-- Header -->
+        <header class="mb-10 text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 text-sm font-medium mb-4">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Hogar y Energía
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">Calculadora de Consumo Eléctrico</h1>
+          <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            Calcula al instante el consumo en kWh y el coste estimado por día, mes y año de cualquier electrodoméstico. Incluye presets rápidos para los aparatos más comunes.
+          </p>
+        </header>
+
+        <!-- Calculator Card -->
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6 sm:p-8 mb-8">
+          <!-- Inputs -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+            <div class="sm:col-span-2 space-y-6">
+              <div>
+                <label for="watts" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Potencia del aparato (Watts)</label>
+                <div class="relative">
+                  <input
+                    type="number"
+                    id="watts"
+                    min="1"
+                    max="10000"
+                    step="1"
+                    value="2000"
+                    class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+                    aria-describedby="watts-help"
+                    required
+                  />
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg font-medium">W</span>
+                </div>
+                <p id="watts-help" class="mt-1 text-sm text-gray-500 dark:text-gray-400">Encuentra este valor en la etiqueta del electrodoméstico (placa de características)</p>
+              </div>
+
+              <div>
+                <label for="hours" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Horas de uso al día</label>
+                <div class="relative">
+                  <input
+                    type="number"
+                    id="hours"
+                    min="0.1"
+                    max="24"
+                    step="0.5"
+                    value="8"
+                    class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+                    aria-describedby="hours-help"
+                    required
+                  />
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg font-medium">h/día</span>
+                </div>
+                <p id="hours-help" class="mt-1 text-sm text-gray-500 dark:text-gray-400">Promedio de horas que el aparato está encendido funcionando al día</p>
+              </div>
+
+              <div>
+                <label for="price" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Precio del kWh</label>
+                <div class="relative">
+                  <input
+                    type="number"
+                    id="price"
+                    min="0.01"
+                    max="5"
+                    step="0.001"
+                    value="0.18"
+                    class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+                    aria-describedby="price-help"
+                    required
+                  />
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg font-medium">€/kWh</span>
+                </div>
+                <p id="price-help" class="mt-1 text-sm text-gray-500 dark:text-gray-400">Consulta tu factura eléctrica. Valor medio España ~0,18 €/kWh (ajusta a tu tarifa)</p>
+              </div>
+            </div>
+
+            <!-- Presets Panel -->
+            <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4 h-fit sticky top-24">
+              <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-2">
+                <svg class="h-5 w-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+                Presets rápidos
+              </h3>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mb-3">Haz clic para rellenar automáticamente</p>
+              <div class="space-y-2 max-h-64 overflow-y-auto" id="presets-list" role="listbox" aria-label="Electrodomésticos predefinidos">
+                {presets.map((preset, index) => (
+                  <button
+                    type="button"
+                    class="preset-btn w-full text-left px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 hover:border-primary-300 dark:hover:border-primary-700 hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-all text-sm text-gray-700 dark:text-gray-300"
+                    data-watts={preset.watts}
+                    data-hours={preset.hours}
+                    role="option"
+                    tabindex={index === 0 ? 0 : -1}
+                  >
+                    <span class="font-medium">{preset.name}</span>
+                    <span class="block text-xs text-gray-500 dark:text-gray-400 mt-0.5">{preset.watts}W · {preset.hours}h/día</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4 mb-8">
+            <button
+              type="button"
+              id="calculate-btn"
+              class="flex-1 px-6 py-4 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+            >
+              <svg class="inline h-5 w-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Calcular
+            </button>
+            <button
+              type="button"
+              id="clear-btn"
+              class="flex-1 px-6 py-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+            >
+              <svg class="inline h-5 w-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Limpiar
+            </button>
+          </div>
+
+          <!-- Results -->
+          <div id="results" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4" role="region" aria-label="Resultados del cálculo" aria-live="polite">
+            <div class="bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl p-6 text-white">
+              <div class="text-sm font-medium opacity-90 mb-1">Consumo diario</div>
+              <div id="result-daily-kwh" class="text-3xl font-bold mb-1">0 kWh</div>
+              <div id="result-daily-cost" class="text-lg opacity-90">0 €</div>
+            </div>
+            <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white">
+              <div class="text-sm font-medium opacity-90 mb-1">Consumo mensual</div>
+              <div id="result-monthly-kwh" class="text-3xl font-bold mb-1">0 kWh</div>
+              <div id="result-monthly-cost" class="text-lg opacity-90">0 €</div>
+            </div>
+            <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-6 text-white">
+              <div class="text-sm font-medium opacity-90 mb-1">Consumo anual</div>
+              <div id="result-yearly-kwh" class="text-3xl font-bold mb-1">0 kWh</div>
+              <div id="result-yearly-cost" class="text-lg opacity-90">0 €</div>
+            </div>
+          </div>
+
+          <!-- Summary Card -->
+          <div id="summary" class="hidden bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 mt-6 border border-gray-200 dark:border-gray-600">
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center gap-2">
+              <svg class="h-5 w-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Resumen detallado
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Consumo diario:</span>
+                <span id="summary-daily-kwh" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">0 kWh</span>
+              </div>
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Costo diario:</span>
+                <span id="summary-daily-cost" class="ml-2 font-semibold text-primary-600 dark:text-primary-400">0 €</span>
+              </div>
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Consumo mensual (30 días):</span>
+                <span id="summary-monthly-kwh" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">0 kWh</span>
+              </div>
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Costo mensual:</span>
+                <span id="summary-monthly-cost" class="ml-2 font-semibold text-primary-600 dark:text-primary-400">0 €</span>
+              </div>
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Consumo anual (365 días):</span>
+                <span id="summary-yearly-kwh" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">0 kWh</span>
+              </div>
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Costo anual:</span>
+                <span id="summary-yearly-cost" class="ml-2 font-semibold text-primary-600 dark:text-primary-400">0 €</span>
+              </div>
+              <div class="sm:col-span-2 pt-2 border-t border-gray-200 dark:border-gray-600">
+                <span class="text-gray-500 dark:text-gray-400">Costo por hora de uso:</span>
+                <span id="summary-hourly-cost" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">0 €/h</span>
+              </div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button
+                type="button"
+                id="copy-btn"
+                class="flex-1 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+              >
+                <svg class="inline h-4 w-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                Copiar resultado
+              </button>
+              <button
+                type="button"
+                id="copy-whatsapp-btn"
+                class="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+              >
+                <svg class="inline h-4 w-4 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.402h-.004a9.87 9.87 0 01-5.031-1.378 3.43 3.43 0 01-.947-2.437 9.86 9.86 0 012.454-8.373 3.43 3.43 0 013.287.68 10.4 10.4 0 012.688 5.102c.097.317.23.533.23.854v.35c0 .377-.087.847-.41 1.33-.299.485-1.215 1.58-2.015 2.273zm12.362-2.647a37.29 37.29 0 00-1.135-.58 3.43 3.43 0 00-2.043-.164 30.39 30.39 0 00-3.63 0 3.43 3.43 0 00-2.444 1.755 37.57 37.57 0 00-2.588 5.69c0 .287.086.71.188.84.102.13.19.35.19.455 0 .245-.325.65-.844 1.064-.52.415-1.443.953-2.36 1.372-.918.418-1.787.476-2.22.252-.39-.21-.752-.614-1.03-1.063-.26-.448-.595-1.248-.688-1.475a16.83 16.83 0 01.287-1.33c.18-.243.58-.626 1.043-1.09.476-.475.82-1.152.82-1.582 0-.394-.13-.752-.298-1.147-.186-.418-.65-1.07-.788-1.218-.138-.149-.51-.328-.808-.455-.298-.127-.835-.372-1.263-.57-.428-.198-1.017-.403-1.69-.403-.507 0-1.097.102-1.61.307-.51.205-.976.58-1.362 1.11-.385.53-.62 1.14-.62 1.71 0 .458.13.845.307 1.19.19.376.65.75 1.07 1.24.418.473.637.956.79 1.28.15.315.15.683.075 1.02-.074.348-.36.987-.655 1.342-.296.355-.67.67-1.1.947-.417.277-.885.48-1.372.606-.488.127-1.207.26-1.87.347-.662.087-1.557-.03-2.167-.372-.61-.343-1.1-.79-1.47-1.393-.37-.604-.52-1.328-.47-1.71.05-.382.34-.726.688-1.03.485-.415 1.31-.787 2.123-.787.56 0 1.05.06 1.473.21.425.15.81.418 1.14.798.33.38.47.88.52 1.206.05.328-.02.81-.15 1.19-.13.376-.39.9-.68 1.24-.29.34-.71.67-1.23.98-.52.31-1.177.544-1.83.68-.653.136-1.538.188-2.2.027-.66-.16-1.26-.547-1.697-1.09-.44-.543-.65-1.206-.65-1.765 0-.715.475-1.32 1.307-1.68.83-.36 1.773-.54 2.86-.54.934 0 1.84.15 2.627.457.785.307 1.44.745 1.94 1.31.5.565.76 1.28.76 2.145 0 .697-.18 1.31-.51 1.816"/></svg>
+                WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formula Explanation -->
+        <section class="mb-12" aria-labelledby="formula-heading">
+          <h2 id="formula-heading" class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6 flex items-center gap-3">
+            <svg class="h-7 w-7 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Fórmula y explicación
+          </h2>
+          <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 sm:p-8">
+            <div class="space-y-6">
+              <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+                <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3">Fórmula principal</h3>
+                <div class="font-mono text-lg bg-gray-900 dark:bg-gray-900 text-green-300 rounded-lg p-4 overflow-x-auto">
+                  kWh = (Watts × Horas de uso) ÷ 1.000
+                </div>
+                <p class="mt-3 text-gray-600 dark:text-gray-300">
+                  Donde <strong>Watts</strong> es la potencia del aparato (en la etiqueta/placa de características) y <strong>Horas de uso</strong> es el tiempo promedio diario que el aparato está funcionando.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+                  <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3">Cálculo del coste</h3>
+                  <div class="font-mono text-lg bg-gray-900 dark:bg-gray-900 text-green-300 rounded-lg p-4 overflow-x-auto">
+                    Coste = kWh × Precio por kWh (€/kWh)
+                  </div>
+                  <p class="mt-3 text-gray-600 dark:text-gray-300">
+                    Multiplica el consumo en kWh por el precio que pagas en tu factura eléctrica. El precio suele incluir término de energía + peajes + impuestos.
+                  </p>
+                </div>
+
+                <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+                  <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3">Períodos de tiempo</h3>
+                  <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                    <li class="font-mono bg-gray-900 dark:bg-gray-900 text-green-300 rounded p-2"><strong>Diario:</strong> kWh_día × Precio</li>
+                    <li class="font-mono bg-gray-900 dark:bg-gray-900 text-green-300 rounded p-2"><strong>Mensual:</strong> kWh_día × 30 × Precio</li>
+                    <li class="font-mono bg-gray-900 dark:bg-gray-900 text-green-300 rounded p-2"><strong>Anual:</strong> kWh_día × 365 × Precio</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-6">
+                <h3 class="font-semibold text-amber-900 dark:text-amber-100 mb-3 flex items-center gap-2">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                  Consideraciones importantes
+                </h3>
+                <ul class="space-y-2 text-sm text-amber-800 dark:text-amber-200">
+                  <li>• <strong>Potencia real vs nominal:</strong> La placa indica potencia máxima. El consumo real suele ser menor (ej. nevera cicla on/off, aire acondicionado modula).</li>
+                  <li>• <strong>Factor de potencia:</strong> En hogares se factura potencia activa (Watts). Esta calculadora asume FP=1.</li>
+                  <li>• <strong>Estacionalidad:</strong> Calefacción/refrigeración varían mucho según clima y aislamiento.</li>
+                  <li>• <strong>Tarifas discriminatorias:</strong> Si tienes tarifa valle/llano/punta, calcula cada período por separado.</li>
+                  <li>• <strong>Standby:</strong> Aparatos en standby consumen 0,5-5W. Suma varios para impacto real.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading" class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6 flex items-center gap-3">
+            <svg class="h-7 w-7 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            Preguntas Frecuentes
+          </h2>
+          <dl class="space-y-4" role="list">
+            {faqSchema.map((faq, index) => (
+              <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+                <dt class="p-5 bg-gray-50 dark:bg-gray-700/50 cursor-pointer flex items-center gap-3" onclick="this.parentElement.classList.toggle('open')">
+                  <svg class="flex-shrink-0 h-5 w-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 15l7-7 7 7"/></svg>
+                  <span class="font-medium text-gray-900 dark:text-gray-100" itemprop="name">{faq.question}</span>
+                  <svg class="ml-auto h-5 w-5 text-gray-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </dt>
+                <dd class="max-h-0 overflow-hidden transition-all duration-300" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                  <div class="p-5 text-gray-600 dark:text-gray-300 leading-relaxed" itemprop="text">{faq.answer}</div>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <!-- Related Calculators -->
+        <RelatedCalculators currentPath="/calculadora-consumo-electrico/" />
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+
+  <script is:inline>
+    // Calculator logic
+    const wattsInput = document.getElementById('watts');
+    const hoursInput = document.getElementById('hours');
+    const priceInput = document.getElementById('price');
+    const calculateBtn = document.getElementById('calculate-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const resultsDiv = document.getElementById('results');
+    const summaryDiv = document.getElementById('summary');
+    const copyBtn = document.getElementById('copy-btn');
+    const copyWhatsAppBtn = document.getElementById('copy-whatsapp-btn');
+    const presetButtons = document.querySelectorAll('.preset-btn');
+
+    // Result elements
+    const resultElements = {
+      dailyKwh: document.getElementById('result-daily-kwh'),
+      dailyCost: document.getElementById('result-daily-cost'),
+      monthlyKwh: document.getElementById('result-monthly-kwh'),
+      monthlyCost: document.getElementById('result-monthly-cost'),
+      yearlyKwh: document.getElementById('result-yearly-kwh'),
+      yearlyCost: document.getElementById('result-yearly-cost'),
+      summaryDailyKwh: document.getElementById('summary-daily-kwh'),
+      summaryDailyCost: document.getElementById('summary-daily-cost'),
+      summaryMonthlyKwh: document.getElementById('summary-monthly-kwh'),
+      summaryMonthlyCost: document.getElementById('summary-monthly-cost'),
+      summaryYearlyKwh: document.getElementById('summary-yearly-kwh'),
+      summaryYearlyCost: document.getElementById('summary-yearly-cost'),
+      summaryHourlyCost: document.getElementById('summary-hourly-cost'),
+    };
+
+    function formatNumber(num, decimals = 2) {
+      return num.toLocaleString('es-ES', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+
+    function formatCurrency(num) {
+      return num.toLocaleString('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 });
+    }
+
+    function calculate() {
+      const watts = parseFloat(wattsInput.value) || 0;
+      const hours = parseFloat(hoursInput.value) || 0;
+      const price = parseFloat(priceInput.value) || 0;
+
+      if (watts <= 0 || hours <= 0 || price <= 0) {
+        alert('Por favor, ingresa valores válidos mayores a 0');
+        return;
+      }
+
+      // Calculations
+      const dailyKwh = (watts * hours) / 1000;
+      const dailyCost = dailyKwh * price;
+      const monthlyKwh = dailyKwh * 30;
+      const monthlyCost = monthlyKwh * price;
+      const yearlyKwh = dailyKwh * 365;
+      const yearlyCost = yearlyKwh * price;
+      const hourlyCost = (watts / 1000) * price;
+
+      // Update results
+      resultElements.dailyKwh.textContent = `${formatNumber(dailyKwh, 3)} kWh`;
+      resultElements.dailyCost.textContent = formatCurrency(dailyCost);
+      resultElements.monthlyKwh.textContent = `${formatNumber(monthlyKwh, 1)} kWh`;
+      resultElements.monthlyCost.textContent = formatCurrency(monthlyCost);
+      resultElements.yearlyKwh.textContent = `${formatNumber(yearlyKwh, 0)} kWh`;
+      resultElements.yearlyCost.textContent = formatCurrency(yearlyCost);
+
+      resultElements.summaryDailyKwh.textContent = `${formatNumber(dailyKwh, 3)} kWh`;
+      resultElements.summaryDailyCost.textContent = formatCurrency(dailyCost);
+      resultElements.summaryMonthlyKwh.textContent = `${formatNumber(monthlyKwh, 1)} kWh`;
+      resultElements.summaryMonthlyCost.textContent = formatCurrency(monthlyCost);
+      resultElements.summaryYearlyKwh.textContent = `${formatNumber(yearlyKwh, 0)} kWh`;
+      resultElements.summaryYearlyCost.textContent = formatCurrency(yearlyCost);
+      resultElements.summaryHourlyCost.textContent = formatCurrency(hourlyCost);
+
+      // Show results
+      resultsDiv.classList.remove('hidden');
+      summaryDiv.classList.remove('hidden');
+
+      // Scroll to results smoothly
+      resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      // Store for copy
+      window.lastCalculation = { watts, hours, price, dailyKwh, dailyCost, monthlyKwh, monthlyCost, yearlyKwh, yearlyCost, hourlyCost };
+    }
+
+    function clearAll() {
+      wattsInput.value = '2000';
+      hoursInput.value = '8';
+      priceInput.value = '0.18';
+      resultsDiv.classList.add('hidden');
+      summaryDiv.classList.add('hidden');
+      window.lastCalculation = null;
+      wattsInput.focus();
+    }
+
+    function copyResult() {
+      const calc = window.lastCalculation;
+      if (!calc) return;
+
+      const text = `⚡ Calculadora Consumo Eléctrico - Resultados
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔌 Potencia: ${calc.watts} W
+⏱️ Uso diario: ${calc.hours} h
+💰 Precio kWh: ${calc.price.toFixed(3)} €/kWh
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊 Consumo diario: ${calc.dailyKwh.toFixed(3)} kWh → ${calc.dailyCost.toFixed(2)} €
+📅 Consumo mensual: ${calc.monthlyKwh.toFixed(1)} kWh → ${calc.monthlyCost.toFixed(2)} €
+📈 Consumo anual: ${calc.yearlyKwh.toFixed(0)} kWh → ${calc.yearlyCost.toFixed(2)} €
+⚡ Coste por hora: ${calc.hourlyCost.toFixed(4)} €/h
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔗 tu-dominio.pages.dev/calculadora-consumo-electrico/`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<svg class="inline h-4 w-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> ¡Copiado!';
+        copyBtn.classList.remove('bg-primary-600', 'hover:bg-primary-700');
+        copyBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+        setTimeout(() => {
+          copyBtn.innerHTML = originalText;
+          copyBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+          copyBtn.classList.add('bg-primary-600', 'hover:bg-primary-700');
+        }, 2000);
+      });
+    }
+
+    function copyWhatsApp() {
+      const calc = window.lastCalculation;
+      if (!calc) return;
+
+      const text = `⚡ *Calculadora Consumo Eléctrico*
+
+🔌 *Potencia:* ${calc.watts} W
+⏱️ *Uso diario:* ${calc.hours} h
+💰 *Precio kWh:* ${calc.price.toFixed(3)} €/kWh
+
+📊 *Diario:* ${calc.dailyKwh.toFixed(3)} kWh → ${calc.dailyCost.toFixed(2)} €
+📅 *Mensual:* ${calc.monthlyKwh.toFixed(1)} kWh → ${calc.monthlyCost.toFixed(2)} €
+📈 *Anual:* ${calc.yearlyKwh.toFixed(0)} kWh → ${calc.yearlyCost.toFixed(2)} €
+
+🔗 tu-dominio.pages.dev/calculadora-consumo-electrico/`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = copyWhatsAppBtn.innerHTML;
+        copyWhatsAppBtn.innerHTML = '<svg class="inline h-4 w-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> ¡Copiado para WhatsApp!';
+        copyWhatsAppBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+        copyWhatsAppBtn.classList.add('bg-primary-600', 'hover:bg-primary-700');
+        setTimeout(() => {
+          copyWhatsAppBtn.innerHTML = originalText;
+          copyWhatsAppBtn.classList.remove('bg-primary-600', 'hover:bg-primary-700');
+          copyWhatsAppBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+        }, 2000);
+      });
+    }
+
+    // Preset buttons
+    presetButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        wattsInput.value = btn.dataset.watts;
+        hoursInput.value = btn.dataset.hours;
+        // Update active state
+        presetButtons.forEach(b => {
+          b.classList.remove('border-primary-500', 'bg-primary-50', 'dark:bg-primary-900/30', 'ring-2', 'ring-primary-500');
+          b.setAttribute('tabindex', '-1');
+        });
+        btn.classList.add('border-primary-500', 'bg-primary-50', 'dark:bg-primary-900/30', 'ring-2', 'ring-primary-500');
+        btn.setAttribute('tabindex', '0');
+        wattsInput.focus();
+      });
+
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          const next = btn.nextElementSibling || presetButtons[0];
+          next.focus();
+          next.click();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          const prev = btn.previousElementSibling || presetButtons[presetButtons.length - 1];
+          prev.focus();
+          prev.click();
+        }
+      });
+    });
+
+    // Event listeners
+    calculateBtn.addEventListener('click', calculate);
+    clearBtn.addEventListener('click', clearAll);
+    copyBtn.addEventListener('click', copyResult);
+    copyWhatsAppBtn.addEventListener('click', copyWhatsApp);
+
+    // Enter key to calculate
+    [wattsInput, hoursInput, priceInput].forEach(input => {
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') calculate();
+      });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('[itemprop="mainEntity"] dt').forEach(dt => {
+      dt.addEventListener('click', () => {
+        const dd = dt.nextElementSibling;
+        const isOpen = dt.parentElement.classList.contains('open');
+        dt.parentElement.classList.toggle('open');
+        dt.setAttribute('aria-expanded', (!isOpen).toString());
+        if (!isOpen) {
+          dd.style.maxHeight = dd.scrollHeight + 'px';
+        } else {
+          dd.style.maxHeight = '0';
+        }
+      });
+      dt.setAttribute('tabindex', '0');
+      dt.setAttribute('role', 'button');
+      dt.setAttribute('aria-expanded', 'false');
+      dt.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          dt.click();
+        }
+      });
+    });
+
+    // Auto-calculate on load with defaults
+    calculate();
+  </script>
+</BaseLayout>

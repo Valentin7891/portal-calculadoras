@@ -1,0 +1,509 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import RelatedCalculators from '../../components/RelatedCalculators.astro';
+
+const SITE_URL = 'https://tu-dominio.pages.dev';
+const PAGE_URL = `${SITE_URL}/calculadora-porcentajes-descuentos/`;
+
+const faqSchema = [
+  {
+    question: '¿Cómo calcular qué porcentaje es X de Y?',
+    answer: 'La fórmula es: (X ÷ Y) × 100. Por ejemplo, para saber qué porcentaje es 25 de 200: (25 ÷ 200) × 100 = 12,5%. En la calculadora usa la pestaña "¿Qué % es X de Y?" e ingresa X=25, Y=200.',
+  },
+  {
+    question: '¿Cómo calcular el X% de una cantidad Y?',
+    answer: 'La fórmula es: (X ÷ 100) × Y. Por ejemplo, el 15% de 800: (15 ÷ 100) × 800 = 120. En la calculadora usa la pestaña "Calcular X% de Y" e ingresa el porcentaje y el valor base.',
+  },
+  {
+    question: '¿Cómo calcular un aumento o recargo porcentual?',
+    answer: 'Para aumentar un valor en X%: Valor_final = Valor_inicial × (1 + X/100). Ejemplo: 100€ con 21% IVA = 100 × 1,21 = 121€. La calculadora te da tanto el valor final como el importe del aumento por separado.',
+  },
+  {
+    question: '¿Cómo calcular el precio final con descuento?',
+    answer: 'Para aplicar descuento X%: Precio_final = Precio_original × (1 - X/100). Ejemplo: 200€ con 30% dto = 200 × 0,70 = 140€. La calculadora muestra precio final, importe descontado y ahorro. Útil para rebajas, cupones y ofertas.',
+  },
+];
+
+---
+
+<BaseLayout
+  title="Calculadora Porcentajes y Descuentos - 4 Cálculos en 1 | Calculadoras Prácticas"
+  description="Resuelve al instante los 4 cálculos de porcentaje más buscados: qué % es X de Y, cuánto es el X% de Y, aumento/recargo porcentual y descuento final. 100% gratis, instantáneo y privado."
+  canonicalURL={PAGE_URL}
+  faqSchema={faqSchema}
+  calculatorName="Calculadora Porcentajes y Descuentos"
+  calculatorDescription="4 calculadoras de porcentaje en 1: qué % es X de Y, X% de Y, aumento porcentual y descuento final"
+  calculatorCategory="Matemáticas y Finanzas"
+  calculatorApplicationCategory="BusinessApplication"
+  calculatorOperatingSystem="Web"
+  calculatorOffersPrice="0"
+  calculatorOffersCurrency="EUR"
+>
+  <Header currentPath="/calculadora-porcentajes-descuentos/" />
+
+  <main class="flex-1">
+    <article class="py-12 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <nav class="mb-8 text-sm" aria-label="Ruta de navegación">
+          <ol class="flex items-center gap-2 text-gray-500 dark:text-gray-400">
+            <li><a href="/" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Inicio</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="#categorias" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Matemáticas y Finanzas</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-gray-900 dark:text-gray-100 font-medium" aria-current="page">Porcentajes y Descuentos</li>
+          </ol>
+        </nav>
+
+        <header class="mb-10 text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 text-sm font-medium mb-4">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Matemáticas y Finanzas
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">Calculadora de Porcentajes y Descuentos</h1>
+          <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            Las 4 operaciones de porcentaje más usadas en una sola herramienta. Cambia de pestaña, ingresa tus valores y obtén el resultado al instante.
+          </p>
+        </header>
+
+        <!-- Tabs -->
+        <div class="mb-8" role="tablist" aria-label="Tipos de cálculo de porcentaje">
+          <div class="flex flex-wrap gap-2 bg-gray-100 dark:bg-gray-800 rounded-xl p-1" id="tabs">
+            <button role="tab" aria-selected="true" aria-controls="panel-1" id="tab-1" class="tab-btn flex-1 min-w-[140px] px-4 py-3 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 transition-colors bg-white dark:bg-gray-700 shadow-sm" data-panel="panel-1">¿Qué % es X de Y?</button>
+            <button role="tab" aria-selected="false" aria-controls="panel-2" id="tab-2" class="tab-btn flex-1 min-w-[140px] px-4 py-3 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 transition-colors" data-panel="panel-2">Calcular X% de Y</button>
+            <button role="tab" aria-selected="false" aria-controls="panel-3" id="tab-3" class="tab-btn flex-1 min-w-[140px] px-4 py-3 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 transition-colors" data-panel="panel-3">Aumento / Recargo %</button>
+            <button role="tab" aria-selected="false" aria-controls="panel-4" id="tab-4" class="tab-btn flex-1 min-w-[140px] px-4 py-3 rounded-lg text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 transition-colors" data-panel="panel-4">Descuento Final</button>
+          </div>
+        </div>
+
+        <!-- Panel 1: Qué % es X de Y -->
+        <div role="tabpanel" id="panel-1" aria-labelledby="tab-1" class="calculator-panel">
+          <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6 sm:p-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+              <div>
+                <label for="p1-x" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Valor X (parte)</label>
+                <input type="number" id="p1-x" step="any" value="25" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Ej: 25" required />
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">El valor que quieres expresar como porcentaje</p>
+              </div>
+              <div>
+                <label for="p1-y" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Valor Y (total)</label>
+                <input type="number" id="p1-y" step="any" value="200" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Ej: 200" required />
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">El valor total o base de referencia</p>
+              </div>
+            </div>
+            <div class="flex gap-4 mb-6">
+              <button id="p1-calc" class="flex-1 px-6 py-4 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">Calcular porcentaje</button>
+              <button id="p1-clear" class="flex-1 px-6 py-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">Limpiar</button>
+            </div>
+            <div id="p1-result" class="hidden bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-6 text-white text-center" role="status" aria-live="polite">
+              <div class="text-sm font-medium opacity-90 mb-1">Resultado</div>
+              <div id="p1-result-value" class="text-4xl font-bold mb-1">0%</div>
+              <div id="p1-result-detail" class="text-lg opacity-90">X es el 0% de Y</div>
+            </div>
+            <div id="p1-summary" class="hidden mt-6 bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+              <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Detalle del cálculo</h3>
+              <div class="font-mono text-lg bg-gray-900 dark:bg-gray-900 text-green-300 rounded-lg p-4 overflow-x-auto" id="p1-formula"></div>
+              <div class="mt-4 flex gap-2">
+                <button id="p1-copy" class="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors">Copiar resultado</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Calcular X% de Y -->
+        <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" class="calculator-panel hidden" hidden>
+          <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6 sm:p-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+              <div>
+                <label for="p2-percent" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Porcentaje (%)</label>
+                <div class="relative">
+                  <input type="number" id="p2-percent" step="any" value="15" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Ej: 15" required />
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg font-medium">%</span>
+                </div>
+              </div>
+              <div>
+                <label for="p2-value" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Valor base (Y)</label>
+                <input type="number" id="p2-value" step="any" value="800" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Ej: 800" required />
+              </div>
+            </div>
+            <div class="flex gap-4 mb-6">
+              <button id="p2-calc" class="flex-1 px-6 py-4 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">Calcular</button>
+              <button id="p2-clear" class="flex-1 px-6 py-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">Limpiar</button>
+            </div>
+            <div id="p2-result" class="hidden bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-6 text-white text-center" role="status" aria-live="polite">
+              <div class="text-sm font-medium opacity-90 mb-1">Resultado</div>
+              <div id="p2-result-value" class="text-4xl font-bold mb-1">0</div>
+              <div id="p2-result-detail" class="text-lg opacity-90">El 0% de 0 es 0</div>
+            </div>
+            <div id="p2-summary" class="hidden mt-6 bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+              <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Detalle del cálculo</h3>
+              <div class="font-mono text-lg bg-gray-900 dark:bg-gray-900 text-green-300 rounded-lg p-4 overflow-x-auto" id="p2-formula"></div>
+              <div class="mt-4 flex gap-2">
+                <button id="p2-copy" class="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors">Copiar resultado</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Aumento / Recargo % -->
+        <div role="tabpanel" id="panel-3" aria-labelledby="tab-3" class="calculator-panel hidden" hidden>
+          <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6 sm:p-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+              <div>
+                <label for="p3-base" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Valor base (inicial)</label>
+                <input type="number" id="p3-base" step="any" value="100" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Ej: 100" required />
+              </div>
+              <div>
+                <label for="p3-percent" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Porcentaje de aumento (%)</label>
+                <div class="relative">
+                  <input type="number" id="p3-percent" step="any" value="21" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Ej: 21" required />
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg font-medium">%</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex gap-4 mb-6">
+              <button id="p3-calc" class="flex-1 px-6 py-4 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">Calcular aumento</button>
+              <button id="p3-clear" class="flex-1 px-6 py-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">Limpiar</button>
+            </div>
+            <div id="p3-result" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6" role="status" aria-live="polite">
+              <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-6 text-white text-center">
+                <div class="text-sm font-medium opacity-90 mb-1">Valor final</div>
+                <div id="p3-final" class="text-3xl font-bold">0</div>
+              </div>
+              <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white text-center">
+                <div class="text-sm font-medium opacity-90 mb-1">Importe del aumento</div>
+                <div id="p3-increase" class="text-3xl font-bold">0</div>
+              </div>
+            </div>
+            <div id="p3-summary" class="hidden bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+              <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Detalle del cálculo</h3>
+              <div class="font-mono text-lg bg-gray-900 dark:bg-gray-900 text-green-300 rounded-lg p-4 overflow-x-auto" id="p3-formula"></div>
+              <div class="mt-4 flex gap-2">
+                <button id="p3-copy" class="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors">Copiar resultado</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Descuento Final -->
+        <div role="tabpanel" id="panel-4" aria-labelledby="tab-4" class="calculator-panel hidden" hidden>
+          <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6 sm:p-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+              <div>
+                <label for="p4-original" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Precio original</label>
+                <input type="number" id="p4-original" step="any" min="0" value="200" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Ej: 200" required />
+              </div>
+              <div>
+                <label for="p4-percent" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Descuento (%)</label>
+                <div class="relative">
+                  <input type="number" id="p4-percent" step="any" min="0" max="100" value="30" class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" placeholder="Ej: 30" required />
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg font-medium">%</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex gap-4 mb-6">
+              <button id="p4-calc" class="flex-1 px-6 py-4 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">Calcular descuento</button>
+              <button id="p4-clear" class="flex-1 px-6 py-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800">Limpiar</button>
+            </div>
+            <div id="p4-result" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6" role="status" aria-live="polite">
+              <div class="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-6 text-white text-center">
+                <div class="text-sm font-medium opacity-90 mb-1">Precio final</div>
+                <div id="p4-final" class="text-3xl font-bold">0</div>
+              </div>
+              <div class="bg-gradient-to-br from-red-500 to-red-600 rounded-xl p-6 text-white text-center">
+                <div class="text-sm font-medium opacity-90 mb-1">Descuento</div>
+                <div id="p4-discount" class="text-3xl font-bold">0</div>
+              </div>
+              <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white text-center">
+                <div class="text-sm font-medium opacity-90 mb-1">Ahorras</div>
+                <div id="p4-savings" class="text-3xl font-bold">0</div>
+              </div>
+            </div>
+            <div id="p4-summary" class="hidden bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+              <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Detalle del cálculo</h3>
+              <div class="font-mono text-lg bg-gray-900 dark:bg-gray-900 text-green-300 rounded-lg p-4 overflow-x-auto" id="p4-formula"></div>
+              <div class="mt-4 flex gap-2">
+                <button id="p4-copy" class="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors">Copiar resultado</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formula Explanation -->
+        <section class="mt-16" aria-labelledby="formula-heading">
+          <h2 id="formula-heading" class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6 flex items-center gap-3">
+            <svg class="h-7 w-7 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Fórmulas explicadas
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
+              <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3 text-green-700 dark:text-green-300">1. ¿Qué % es X de Y?</h3>
+              <div class="font-mono text-lg bg-gray-900 dark:bg-gray-900 text-green-300 rounded-lg p-4 overflow-x-auto mb-3">% = (X ÷ Y) × 100</div>
+              <p class="text-gray-600 dark:text-gray-300 text-sm">Divide la parte entre el total y multiplica por 100. Ej: (25 ÷ 200) × 100 = 12,5%</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
+              <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3 text-green-700 dark:text-green-300">2. Calcular X% de Y</h3>
+              <div class="font-mono text-lg bg-gray-900 dark:bg-gray-900 text-green-300 rounded-lg p-4 overflow-x-auto mb-3">Resultado = (X ÷ 100) × Y</div>
+              <p class="text-gray-600 dark:text-gray-300 text-sm">Convierte el porcentaje a decimal y multiplica por el valor base. Ej: (15 ÷ 100) × 800 = 120</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
+              <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3 text-green-700 dark:text-green-300">3. Aumento / Recargo %</h3>
+              <div class="font-mono text-lg bg-gray-900 dark:bg-gray-900 text-green-300 rounded-lg p-4 overflow-x-auto mb-3">Final = Base × (1 + %/100)</div>
+              <p class="text-gray-600 dark:text-gray-300 text-sm">Suma el porcentaje al 100% del valor original. Ej: 100 × 1,21 = 121 (IVA 21%)</p>
+            </div>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
+              <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3 text-green-700 dark:text-green-300">4. Descuento Final</h3>
+              <div class="font-mono text-lg bg-gray-900 dark:bg-gray-900 text-green-300 rounded-lg p-4 overflow-x-auto mb-3">Final = Original × (1 - %/100)</div>
+              <p class="text-gray-600 dark:text-gray-300 text-sm">Resta el porcentaje al 100%. Ej: 200 × 0,70 = 140 (descuento 30%)</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="mt-16" aria-labelledby="faq-heading">
+          <h2 id="faq-heading" class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6 flex items-center gap-3">
+            <svg class="h-7 w-7 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            Preguntas Frecuentes
+          </h2>
+          <dl class="space-y-4" role="list">
+            {faqSchema.map((faq, index) => (
+              <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+                <dt class="p-5 bg-gray-50 dark:bg-gray-700/50 cursor-pointer flex items-center gap-3" onclick="this.parentElement.classList.toggle('open')">
+                  <svg class="flex-shrink-0 h-5 w-5 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 15l7-7 7 7"/></svg>
+                  <span class="font-medium text-gray-900 dark:text-gray-100" itemprop="name">{faq.question}</span>
+                  <svg class="ml-auto h-5 w-5 text-gray-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </dt>
+                <dd class="max-h-0 overflow-hidden transition-all duration-300" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                  <div class="p-5 text-gray-600 dark:text-gray-300 leading-relaxed" itemprop="text">{faq.answer}</div>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <!-- Related -->
+        <RelatedCalculators currentPath="/calculadora-porcentajes-descuentos/" />
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+
+  <script is:inline>
+    // Tab switching
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.calculator-panel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => {
+          t.classList.remove('bg-white', 'dark:bg-gray-700', 'shadow-sm');
+          t.classList.add('text-gray-600', 'dark:text-gray-300');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('bg-white', 'dark:bg-gray-700', 'shadow-sm');
+        tab.classList.remove('text-gray-600', 'dark:text-gray-300');
+        tab.setAttribute('aria-selected', 'true');
+
+        panels.forEach(p => {
+          p.classList.add('hidden');
+          p.hidden = true;
+        });
+        const panelId = tab.dataset.panel;
+        const activePanel = document.getElementById(panelId);
+        activePanel.classList.remove('hidden');
+        activePanel.hidden = false;
+      });
+
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = tab.nextElementSibling || tabs[0];
+          next.focus();
+          next.click();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = tab.previousElementSibling || tabs[tabs.length - 1];
+          prev.focus();
+          prev.click();
+        }
+      });
+    });
+
+    // Formatter
+    function fmt(num, decimals = 2) {
+      return num.toLocaleString('es-ES', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+    function fmtCurr(num) {
+      return num.toLocaleString('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 });
+    }
+
+    // Panel 1: Qué % es X de Y
+    {
+      const x = document.getElementById('p1-x');
+      const y = document.getElementById('p1-y');
+      const calc = document.getElementById('p1-calc');
+      const clear = document.getElementById('p1-clear');
+      const result = document.getElementById('p1-result');
+      const resultVal = document.getElementById('p1-result-value');
+      const resultDet = document.getElementById('p1-result-detail');
+      const summary = document.getElementById('p1-summary');
+      const formula = document.getElementById('p1-formula');
+      const copy = document.getElementById('p1-copy');
+
+      function calculate() {
+        const xVal = parseFloat(x.value);
+        const yVal = parseFloat(y.value);
+        if (isNaN(xVal) || isNaN(yVal) || yVal === 0) return;
+        const pct = (xVal / yVal) * 100;
+        resultVal.textContent = fmt(pct) + '%';
+        resultDet.textContent = `${fmt(xVal)} es el ${fmt(pct)}% de ${fmt(yVal)}`;
+        formula.textContent = `(${fmt(xVal)} ÷ ${fmt(yVal)}) × 100 = ${fmt(pct)}%`;
+        result.classList.remove('hidden');
+        summary.classList.remove('hidden');
+        window.p1Result = { x: xVal, y: yVal, pct };
+      }
+      function clearAll() { x.value = '25'; y.value = '200'; result.classList.add('hidden'); summary.classList.add('hidden'); window.p1Result = null; x.focus(); }
+      function copyRes() {
+        const r = window.p1Result; if (!r) return;
+        navigator.clipboard.writeText(`¿Qué % es X de Y?\nX = ${fmt(r.x)}\nY = ${fmt(r.y)}\nResultado: ${fmt(r.pct)}%\nFórmula: (${fmt(r.x)} ÷ ${fmt(r.y)}) × 100 = ${fmt(r.pct)}%`).then(() => { copy.textContent = '¡Copiado!'; setTimeout(() => copy.textContent = 'Copiar resultado', 2000); });
+      }
+      calc.addEventListener('click', calculate);
+      clear.addEventListener('click', clearAll);
+      copy.addEventListener('click', copyRes);
+      [x, y].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') calculate(); }));
+    }
+
+    // Panel 2: X% de Y
+    {
+      const pct = document.getElementById('p2-percent');
+      const val = document.getElementById('p2-value');
+      const calc = document.getElementById('p2-calc');
+      const clear = document.getElementById('p2-clear');
+      const result = document.getElementById('p2-result');
+      const resultVal = document.getElementById('p2-result-value');
+      const resultDet = document.getElementById('p2-result-detail');
+      const summary = document.getElementById('p2-summary');
+      const formula = document.getElementById('p2-formula');
+      const copy = document.getElementById('p2-copy');
+
+      function calculate() {
+        const p = parseFloat(pct.value);
+        const v = parseFloat(val.value);
+        if (isNaN(p) || isNaN(v)) return;
+        const res = (p / 100) * v;
+        resultVal.textContent = fmt(res);
+        resultDet.textContent = `El ${fmt(p)}% de ${fmt(v)} es ${fmt(res)}`;
+        formula.textContent = `(${fmt(p)} ÷ 100) × ${fmt(v)} = ${fmt(res)}`;
+        result.classList.remove('hidden');
+        summary.classList.remove('hidden');
+        window.p2Result = { pct: p, val: v, res };
+      }
+      function clearAll() { pct.value = '15'; val.value = '800'; result.classList.add('hidden'); summary.classList.add('hidden'); window.p2Result = null; pct.focus(); }
+      function copyRes() {
+        const r = window.p2Result; if (!r) return;
+        navigator.clipboard.writeText(`Calcular X% de Y\nPorcentaje = ${fmt(r.pct)}%\nValor base = ${fmt(r.val)}\nResultado: ${fmt(r.res)}\nFórmula: (${fmt(r.pct)} ÷ 100) × ${fmt(r.val)} = ${fmt(r.res)}`).then(() => { copy.textContent = '¡Copiado!'; setTimeout(() => copy.textContent = 'Copiar resultado', 2000); });
+      }
+      calc.addEventListener('click', calculate);
+      clear.addEventListener('click', clearAll);
+      copy.addEventListener('click', copyRes);
+      [pct, val].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') calculate(); }));
+    }
+
+    // Panel 3: Aumento
+    {
+      const base = document.getElementById('p3-base');
+      const pct = document.getElementById('p3-percent');
+      const calc = document.getElementById('p3-calc');
+      const clear = document.getElementById('p3-clear');
+      const result = document.getElementById('p3-result');
+      const final = document.getElementById('p3-final');
+      const inc = document.getElementById('p3-increase');
+      const summary = document.getElementById('p3-summary');
+      const formula = document.getElementById('p3-formula');
+      const copy = document.getElementById('p3-copy');
+
+      function calculate() {
+        const b = parseFloat(base.value);
+        const p = parseFloat(pct.value);
+        if (isNaN(b) || isNaN(p)) return;
+        const increase = b * (p / 100);
+        const f = b + increase;
+        final.textContent = fmt(f);
+        inc.textContent = '+' + fmt(increase);
+        formula.textContent = `${fmt(b)} × (1 + ${fmt(p)}/100) = ${fmt(b)} × ${fmt(1 + p/100)} = ${fmt(f)}\nAumento: ${fmt(b)} × ${fmt(p)}/100 = ${fmt(increase)}`;
+        result.classList.remove('hidden');
+        summary.classList.remove('hidden');
+        window.p3Result = { base: b, pct: p, final: f, increase };
+      }
+      function clearAll() { base.value = '100'; pct.value = '21'; result.classList.add('hidden'); summary.classList.add('hidden'); window.p3Result = null; base.focus(); }
+      function copyRes() {
+        const r = window.p3Result; if (!r) return;
+        navigator.clipboard.writeText(`Aumento / Recargo %\nBase = ${fmt(r.base)}\n% = ${fmt(r.pct)}%\nValor final = ${fmt(r.final)}\nAumento = ${fmt(r.increase)}\nFórmula: ${fmt(r.base)} × (1 + ${fmt(r.pct)}/100) = ${fmt(r.final)}`).then(() => { copy.textContent = '¡Copiado!'; setTimeout(() => copy.textContent = 'Copiar resultado', 2000); });
+      }
+      calc.addEventListener('click', calculate);
+      clear.addEventListener('click', clearAll);
+      copy.addEventListener('click', copyRes);
+      [base, pct].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') calculate(); }));
+    }
+
+    // Panel 4: Descuento
+    {
+      const orig = document.getElementById('p4-original');
+      const pct = document.getElementById('p4-percent');
+      const calc = document.getElementById('p4-calc');
+      const clear = document.getElementById('p4-clear');
+      const result = document.getElementById('p4-result');
+      const final = document.getElementById('p4-final');
+      const disc = document.getElementById('p4-discount');
+      const sav = document.getElementById('p4-savings');
+      const summary = document.getElementById('p4-summary');
+      const formula = document.getElementById('p4-formula');
+      const copy = document.getElementById('p4-copy');
+
+      function calculate() {
+        const o = parseFloat(orig.value);
+        const p = parseFloat(pct.value);
+        if (isNaN(o) || isNaN(p) || p < 0 || p > 100) return;
+        const d = o * (p / 100);
+        const f = o - d;
+        final.textContent = fmt(f);
+        disc.textContent = '-' + fmt(d);
+        sav.textContent = fmt(d);
+        formula.textContent = `${fmt(o)} × (1 - ${fmt(p)}/100) = ${fmt(o)} × ${fmt(1 - p/100)} = ${fmt(f)}\nDescuento: ${fmt(o)} × ${fmt(p)}/100 = ${fmt(d)}`;
+        result.classList.remove('hidden');
+        summary.classList.remove('hidden');
+        window.p4Result = { orig: o, pct: p, final: f, discount: d };
+      }
+      function clearAll() { orig.value = '200'; pct.value = '30'; result.classList.add('hidden'); summary.classList.add('hidden'); window.p4Result = null; orig.focus(); }
+      function copyRes() {
+        const r = window.p4Result; if (!r) return;
+        navigator.clipboard.writeText(`Descuento Final\nPrecio original = ${fmt(r.orig)}\nDescuento = ${fmt(r.pct)}%\nPrecio final = ${fmt(r.final)}\nAhorro = ${fmt(r.discount)}\nFórmula: ${fmt(r.orig)} × (1 - ${fmt(r.pct)}/100) = ${fmt(r.final)}`).then(() => { copy.textContent = '¡Copiado!'; setTimeout(() => copy.textContent = 'Copiar resultado', 2000); });
+      }
+      calc.addEventListener('click', calculate);
+      clear.addEventListener('click', clearAll);
+      copy.addEventListener('click', copyRes);
+      [orig, pct].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') calculate(); }));
+    }
+
+    // FAQ accordion
+    document.querySelectorAll('[itemprop="mainEntity"] dt').forEach(dt => {
+      dt.addEventListener('click', () => {
+        const dd = dt.nextElementSibling;
+        const isOpen = dt.parentElement.classList.contains('open');
+        dt.parentElement.classList.toggle('open');
+        dt.setAttribute('aria-expanded', (!isOpen).toString());
+        if (!isOpen) dd.style.maxHeight = dd.scrollHeight + 'px';
+        else dd.style.maxHeight = '0';
+      });
+      dt.setAttribute('tabindex', '0');
+      dt.setAttribute('role', 'button');
+      dt.setAttribute('aria-expanded', 'false');
+      dt.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dt.click(); } });
+    });
+
+    // Auto-calculate first panel on load
+    document.getElementById('p1-calc').click();
+  </script>
+</BaseLayout>
