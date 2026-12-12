@@ -1,0 +1,445 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import RelatedCalculators from '../../components/RelatedCalculators.astro';
+
+const SITE_URL = 'https://portal-calculadoras.tovalentin03.workers.dev';
+const PAGE_URL = `${SITE_URL}/calculadora-aguinaldo-sueldo/`;
+
+const faqSchema = [
+  {
+    question: '¿Qué es el aguinaldo o SAC y cómo se calcula?',
+    answer: 'El aguinaldo (SAC en Argentina, Aguinaldo en México y otros países) es un pago adicional obligatorio equivalente a 1/12 del mejor salario mensual cobrado durante el año, por cada mes trabajado. Fórmula: Aguinaldo = (Mejor salario mensual ÷ 12) × meses trabajados en el semestre. Se paga en dos cuotas: la primera antes del 30 de junio y la segunda antes del 18 de diciembre (fechas de Argentina).',
+  },
+  {
+    question: '¿El aguinaldo tiene descuentos de jubilación y obra social?',
+    answer: 'Sí, en Argentina el aguinaldo sufre los mismos descuentos que el sueldo: aproximadamente 11% de jubilación (SIPA) y 3% de obra social (total ~14,5%, puede variar según convenio y aportes adicionales). En esta calculadora puedes activar o desactivar los descuentos para comparar el bruto y el neto.',
+  },
+  {
+    question: '¿Cómo se calcula si trabajé menos de 6 meses en el semestre?',
+    answer: 'Se calcula de forma proporcional: Aguinaldo = (Mejor salario mensual ÷ 12) × meses trabajados en el semestre. Por ejemplo, con un salario de 600.000 y 4 meses trabajados: (600.000 ÷ 12) × 4 = 200.000. Ingresando los meses trabajados en la calculadora obtienes el monto exacto.',
+  },
+  {
+    question: '¿El medio aguinaldo se cobra si dejé el trabajo?',
+    answer: 'Sí. Al terminar la relación laboral se liquidan los aguinaldos proporcionales pendientes de ambos semestres del año. Por ejemplo, si dejaste el trabajo en marzo, te corresponden los meses de enero a marzo del primer semestre y los meses de julio a diciembre del semestre anterior, cobrados en el liquidación final.',
+  },
+];
+---
+
+<BaseLayout
+  title="Calculadora de Aguinaldo y Sueldo - SAC y Salario Neto | Calculadoras Prácticas"
+  description="Calcula tu aguinaldo (SAC) y sueldo neto al instante. Ingresa tu salario bruto y meses trabajados: obtén el aguinaldo proporcional, descuentos de jubilación y obra social, y el neto a cobrar. Gratis, privado e instantáneo."
+  canonicalURL={PAGE_URL}
+  faqSchema={faqSchema}
+  calculatorName="Calculadora de Aguinaldo y Sueldo"
+  calculatorDescription="Calcula aguinaldo (SAC) proporcional y sueldo neto con descuentos de jubilación y obra social"
+  calculatorCategory="Trabajo y Dinero"
+  calculatorApplicationCategory="FinanceApplication"
+  calculatorOperatingSystem="Web"
+  calculatorOffersPrice="0"
+  calculatorOffersCurrency="ARS"
+>
+  <Header currentPath="/calculadora-aguinaldo-sueldo/" />
+
+  <main class="flex-1">
+    <article class="py-12 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <!-- Breadcrumb -->
+        <nav class="mb-8 text-sm" aria-label="Ruta de navegación">
+          <ol class="flex items-center gap-2 text-gray-500 dark:text-gray-400">
+            <li><a href="/" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Inicio</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/#categorias" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Trabajo y Dinero</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-gray-900 dark:text-gray-100 font-medium" aria-current="page">Aguinaldo y Sueldo</li>
+          </ol>
+        </nav>
+
+        <!-- Header -->
+        <header class="mb-10 text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-sm font-medium mb-4">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            Trabajo y Dinero
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">Calculadora de Aguinaldo y Sueldo</h1>
+          <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            Calcula al instante tu aguinaldo (SAC) proporcional según los meses trabajados y tu sueldo neto con los descuentos de jubilación y obra social.
+          </p>
+        </header>
+
+        <!-- Calculator Card -->
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6 sm:p-8 mb-8">
+          <!-- Inputs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+            <div>
+              <label for="salary" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Salario bruto mensual</label>
+              <div class="relative">
+                <input
+                  type="number"
+                  id="salary"
+                  min="1"
+                  max="100000000"
+                  step="1000"
+                  value="600000"
+                  class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+                  required
+                />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg font-medium">$</span>
+              </div>
+              <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Mejor salario bruto del semestre (antes de descuentos)</p>
+            </div>
+            <div>
+              <label for="months" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Meses trabajados en el semestre</label>
+              <div class="relative">
+                <input
+                  type="number"
+                  id="months"
+                  min="1"
+                  max="6"
+                  step="1"
+                  value="6"
+                  class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+                  required
+                />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg font-medium">meses</span>
+              </div>
+              <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">1º semestre: enero a junio · 2º semestre: julio a diciembre</p>
+            </div>
+          </div>
+
+          <!-- Deduction toggle -->
+          <div class="flex items-center gap-3 mb-8">
+            <input
+              type="checkbox"
+              id="apply-deductions"
+              checked
+              class="h-5 w-5 rounded border-gray-300 text-primary-600 focus:ring-primary-500 bg-gray-50 dark:bg-gray-700"
+            />
+            <label for="apply-deductions" class="text-sm font-medium text-gray-700 dark:text-gray-300">
+              Aplicar descuentos de jubilación (11%) y obra social (3%) — Argentina, en relación de dependencia
+            </label>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4 mb-8">
+            <button
+              type="button"
+              id="calculate-btn"
+              class="flex-1 px-6 py-4 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+            >
+              <svg class="inline h-5 w-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Calcular
+            </button>
+            <button
+              type="button"
+              id="clear-btn"
+              class="flex-1 px-6 py-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+            >
+              <svg class="inline h-5 w-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Limpiar
+            </button>
+          </div>
+
+          <!-- Results -->
+          <div id="results" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4" role="region" aria-label="Resultados del cálculo" aria-live="polite">
+            <div class="bg-gradient-to-br from-purple-500 to-violet-600 rounded-xl p-6 text-white">
+              <div class="text-sm font-medium opacity-90 mb-1">Aguinaldo bruto</div>
+              <div id="result-aguinaldo" class="text-2xl sm:text-3xl font-bold mb-1">$ 0</div>
+              <div class="text-sm opacity-90">Proporcional a meses trabajados</div>
+            </div>
+            <div class="bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl p-6 text-white">
+              <div class="text-sm font-medium opacity-90 mb-1">Descuentos</div>
+              <div id="result-deductions" class="text-2xl sm:text-3xl font-bold mb-1">$ 0</div>
+              <div class="text-sm opacity-90">Jubilación + obra social</div>
+            </div>
+            <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl p-6 text-white">
+              <div class="text-sm font-medium opacity-90 mb-1">Aguinaldo neto</div>
+              <div id="result-net" class="text-2xl sm:text-3xl font-bold mb-1">$ 0</div>
+              <div class="text-sm opacity-90">A cobrar</div>
+            </div>
+          </div>
+
+          <!-- Summary Card -->
+          <div id="summary" class="hidden bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 mt-6 border border-gray-200 dark:border-gray-600">
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center gap-2">
+              <svg class="h-5 w-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Resumen detallado
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Salario bruto:</span>
+                <span id="summary-salary" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">–</span>
+              </div>
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Meses trabajados:</span>
+                <span id="summary-months" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">–</span>
+              </div>
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Fórmula aplicada:</span>
+                <span id="summary-formula" class="ml-2 font-mono text-xs bg-gray-900 dark:bg-gray-900 text-purple-300 rounded px-2 py-1">(bruto ÷ 12) × meses</span>
+              </div>
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Jubilación (11%):</span>
+                <span id="summary-jubilacion" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">–</span>
+              </div>
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Obra social (3%):</span>
+                <span id="summary-obrasocial" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">–</span>
+              </div>
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Total a cobrar con el sueldo del mes:</span>
+                <span id="summary-total" class="ml-2 font-semibold text-green-600 dark:text-green-400">–</span>
+              </div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button
+                type="button"
+                id="copy-btn"
+                class="flex-1 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+              >
+                <svg class="inline h-4 w-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                Copiar resultado
+              </button>
+              <button
+                type="button"
+                id="copy-whatsapp-btn"
+                class="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+              >
+                <svg class="inline h-4 w-4 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.402h-.004a9.87 9.87 0 01-5.031-1.378 3.43 3.43 0 01-.947-2.437 9.86 9.86 0 012.454-8.373 3.43 3.43 0 013.287.68 10.4 10.4 0 012.688 5.102c.097.317.23.533.23.854v.35c0 .377-.087.847-.41 1.33-.299.485-1.215 1.58-2.015 2.273zm12.362-2.647a37.29 37.29 0 00-1.135-.58 3.43 3.43 0 00-2.043-.164 30.39 30.39 0 00-3.63 0 3.43 3.43 0 00-2.444 1.755 37.57 37.57 0 00-2.588 5.69c0 .287.086.71.188.84.102.13.19.35.19.455 0 .245-.325.65-.844 1.064-.52.415-1.443.953-2.36 1.372-.918.418-1.787.476-2.22.252-.39-.21-.752-.614-1.03-1.063-.26-.448-.595-1.248-.688-1.475a16.83 16.83 0 01.287-1.33c.18-.243.58-.626 1.043-1.09.476-.475.82-1.152.82-1.582 0-.394-.13-.752-.298-1.147-.186-.418-.65-1.07-.788-1.218-.138-.149-.51-.328-.808-.455-.298-.127-.835-.372-1.263-.57-.428-.198-1.017-.403-1.69-.403-.507 0-1.097.102-1.61.307-.51.205-.976.58-1.362 1.11-.385.53-.62 1.14-.62 1.71 0 .458.13.845.307 1.19.19.376.65.75 1.07 1.24.418.473.637.956.79 1.28.15.315.15.683.075 1.02-.074.348-.36.987-.655 1.342-.296.355-.67.67-1.1.947-.417.277-.885.48-1.372.606-.488.127-1.207.26-1.87.347-.662.087-1.557-.03-2.167-.372-.61-.343-1.1-.79-1.47-1.393-.37-.604-.52-1.328-.47-1.71.05-.382.34-.726.688-1.03.485-.415 1.31-.787 2.123-.787.56 0 1.05.06 1.473.21.425.15.81.418 1.14.798.33.38.47.88.52 1.206.05.328-.02.81-.15 1.19-.13.376-.39.9-.68 1.24-.29.34-.71.67-1.23.98-.52.31-1.177.544-1.83.68-.653.136-1.538.188-2.2.027-.66-.16-1.26-.547-1.697-1.09-.44-.543-.65-1.206-.65-1.765 0-.715.475-1.32 1.307-1.68.83-.36 1.773-.54 2.86-.54.934 0 1.84.15 2.627.457.785.307 1.44.745 1.94 1.31.5.565.76 1.28.76 2.145 0 .697-.18 1.31-.51 1.816"/></svg>
+                WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formula Explanation -->
+        <section class="mb-12" aria-labelledby="formula-heading">
+          <h2 id="formula-heading" class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6 flex items-center gap-3">
+            <svg class="h-7 w-7 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Fórmula y explicación
+          </h2>
+          <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 sm:p-8">
+            <div class="space-y-6">
+              <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+                <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3">Fórmula del aguinaldo proporcional</h3>
+                <div class="font-mono text-sm sm:text-base bg-gray-900 dark:bg-gray-900 text-purple-300 rounded-lg p-4 overflow-x-auto">
+                  Aguinaldo = (Mejor salario bruto ÷ 12) × meses trabajados en el semestre
+                </div>
+                <p class="mt-3 text-gray-600 dark:text-gray-300">
+                  Ejemplo: salario de $600.000 con 6 meses trabajados → (600.000 ÷ 12) × 6 = <strong>$300.000 brutos</strong>. Con 3 meses: (600.000 ÷ 12) × 3 = $150.000.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+                  <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3">Descuentos legales (Argentina)</h3>
+                  <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                    <li class="flex justify-between"><span>Jubilación (SIPA):</span> <strong>11%</strong></li>
+                    <li class="flex justify-between"><span>Obra social:</span> <strong>3%</strong></li>
+                    <li class="flex justify-between border-t border-gray-200 dark:border-gray-600 pt-2"><span>Total aprox.:</span> <strong>14%</strong></li>
+                  </ul>
+                  <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">Puede haber aportes adicionales según convenio colectivo, seguro de vida obligatorio o PAMI (3% a partir de ciertos ingresos).</p>
+                </div>
+
+                <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+                  <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3">Fechas de pago (Argentina)</h3>
+                  <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                    <li>• <strong>1º cuota:</strong> hasta el 30 de junio (corresponde a enero-junio)</li>
+                    <li>• <strong>2º cuota:</strong> hasta el 18 de diciembre (corresponde a julio-diciembre)</li>
+                    <li>• Si no se paga en término, el empleador debe indemnizar con intereses y multas (Ley 27.073).</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-6">
+                <h3 class="font-semibold text-amber-900 dark:text-amber-100 mb-3 flex items-center gap-2">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                  Consideraciones importantes
+                </h3>
+                <ul class="space-y-2 text-sm text-amber-800 dark:text-amber-200">
+                  <li>• Los porcentajes de aportes pueden variar según convenio colectivo, provincia y cambios legales: verifica tu recibo de sueldo.</li>
+                  <li>• El cálculo usa el mejor salario bruto del semestre (incluye comisiones, horas extra y bonos regulares según convenio).</li>
+                  <li>• En monotributo o trabajadores independientes, el aguinaldo no aplica como tal: los pagos dependen de tu esquema de facturación.</li>
+                  <li>• Esta calculadora es informativa: para temas legales específicos consultá a un contador o al área de RR. HH.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading" class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6 flex items-center gap-3">
+            <svg class="h-7 w-7 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            Preguntas Frecuentes
+          </h2>
+          <dl class="space-y-4" role="list">
+            {faqSchema.map((faq) => (
+              <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+                <dt class="p-5 bg-gray-50 dark:bg-gray-700/50 cursor-pointer flex items-center gap-3">
+                  <svg class="flex-shrink-0 h-5 w-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 15l7-7 7 7"/></svg>
+                  <span class="font-medium text-gray-900 dark:text-gray-100" itemprop="name">{faq.question}</span>
+                  <svg class="ml-auto h-5 w-5 text-gray-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </dt>
+                <dd class="max-h-0 overflow-hidden transition-all duration-300" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                  <div class="p-5 text-gray-600 dark:text-gray-300 leading-relaxed" itemprop="text">{faq.answer}</div>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <!-- Related Calculators -->
+        <RelatedCalculators currentPath="/calculadora-aguinaldo-sueldo/" />
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+
+  <script is:inline>
+    const salaryInput = document.getElementById('salary');
+    const monthsInput = document.getElementById('months');
+    const deductionsToggle = document.getElementById('apply-deductions');
+    const calculateBtn = document.getElementById('calculate-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const resultsDiv = document.getElementById('results');
+    const summaryDiv = document.getElementById('summary');
+    const copyBtn = document.getElementById('copy-btn');
+    const copyWhatsAppBtn = document.getElementById('copy-whatsapp-btn');
+
+    function fmt(n) { return Math.round(n).toLocaleString('es-AR'); }
+
+    function calculate() {
+      const salary = parseFloat(salaryInput.value) || 0;
+      const months = parseInt(monthsInput.value) || 0;
+      const applyDeductions = deductionsToggle.checked;
+
+      if (salary <= 0) {
+        alert('Por favor, ingresa un salario válido mayor a 0');
+        return;
+      }
+      if (months < 1 || months > 6) {
+        alert('Por favor, ingresa entre 1 y 6 meses trabajados');
+        return;
+      }
+
+      const aguinaldoBruto = (salary / 12) * months;
+      const deductions = applyDeductions ? aguinaldoBruto * 0.14 : 0;
+      const aguinaldoNeto = aguinaldoBruto - deductions;
+      const jubilacion = applyDeductions ? aguinaldoBruto * 0.11 : 0;
+      const obraSocial = applyDeductions ? aguinaldoBruto * 0.03 : 0;
+      const totalConSueldo = salary - (applyDeductions ? salary * 0.14 : 0) + aguinaldoNeto;
+
+      document.getElementById('result-aguinaldo').textContent = '$ ' + fmt(aguinaldoBruto);
+      document.getElementById('result-deductions').textContent = deductions > 0 ? '- $ ' + fmt(deductions) : 'Sin descuentos';
+      document.getElementById('result-net').textContent = '$ ' + fmt(aguinaldoNeto);
+
+      document.getElementById('summary-salary').textContent = '$ ' + fmt(salary);
+      document.getElementById('summary-months').textContent = months + (months === 1 ? ' mes' : ' meses');
+      document.getElementById('summary-jubilacion').textContent = applyDeductions ? '- $ ' + fmt(jubilacion) : 'No aplicado';
+      document.getElementById('summary-obrasocial').textContent = applyDeductions ? '- $ ' + fmt(obraSocial) : 'No aplicado';
+      document.getElementById('summary-total').textContent = '$ ' + fmt(totalConSueldo);
+
+      resultsDiv.classList.remove('hidden');
+      summaryDiv.classList.remove('hidden');
+      resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      window.lastCalculation = { salary, months, applyDeductions, aguinaldoBruto, deductions, aguinaldoNeto, totalConSueldo };
+    }
+
+    function clearAll() {
+      salaryInput.value = '600000';
+      monthsInput.value = '6';
+      deductionsToggle.checked = true;
+      resultsDiv.classList.add('hidden');
+      summaryDiv.classList.add('hidden');
+      window.lastCalculation = null;
+      salaryInput.focus();
+    }
+
+    function copyResult() {
+      const c = window.lastCalculation;
+      if (!c) return;
+
+      const text = `💰 Calculadora de Aguinaldo y Sueldo - Resultados
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💵 Salario bruto: $ ${fmt(c.salary)}
+📅 Meses trabajados: ${c.months}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎁 Aguinaldo bruto: $ ${fmt(c.aguinaldoBruto)}
+${c.applyDeductions ? `📉 Descuentos (14%): - $ ${fmt(c.deductions)}\n` : '📉 Descuentos: no aplicados\n'}✅ Aguinaldo neto: $ ${fmt(c.aguinaldoNeto)}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔗 portal-calculadoras.tovalentin03.workers.dev/calculadora-aguinaldo-sueldo/`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<svg class="inline h-4 w-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> ¡Copiado!';
+        copyBtn.classList.remove('bg-primary-600', 'hover:bg-primary-700');
+        copyBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+        setTimeout(() => {
+          copyBtn.innerHTML = originalText;
+          copyBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+          copyBtn.classList.add('bg-primary-600', 'hover:bg-primary-700');
+        }, 2000);
+      });
+    }
+
+    function copyWhatsApp() {
+      const c = window.lastCalculation;
+      if (!c) return;
+
+      const text = `💰 *Calculadora de Aguinaldo y Sueldo*
+
+💵 *Salario bruto:* $ ${fmt(c.salary)}
+📅 *Meses trabajados:* ${c.months}
+
+🎁 *Aguinaldo bruto:* $ ${fmt(c.aguinaldoBruto)}
+${c.applyDeductions ? `📉 *Descuentos:* - $ ${fmt(c.deductions)}\n` : ''}✅ *Aguinaldo neto:* $ ${fmt(c.aguinaldoNeto)}
+
+🔗 portal-calculadoras.tovalentin03.workers.dev/calculadora-aguinaldo-sueldo/`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = copyWhatsAppBtn.innerHTML;
+        copyWhatsAppBtn.innerHTML = '<svg class="inline h-4 w-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> ¡Copiado para WhatsApp!';
+        copyWhatsAppBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+        copyWhatsAppBtn.classList.add('bg-primary-600', 'hover:bg-primary-700');
+        setTimeout(() => {
+          copyWhatsAppBtn.innerHTML = originalText;
+          copyWhatsAppBtn.classList.remove('bg-primary-600', 'hover:bg-primary-700');
+          copyWhatsAppBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+        }, 2000);
+      });
+    }
+
+    calculateBtn.addEventListener('click', calculate);
+    clearBtn.addEventListener('click', clearAll);
+    copyBtn.addEventListener('click', copyResult);
+    copyWhatsAppBtn.addEventListener('click', copyWhatsApp);
+    deductionsToggle.addEventListener('change', () => { if (window.lastCalculation) calculate(); });
+
+    [salaryInput, monthsInput].forEach(input => {
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') calculate(); });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('[itemprop="mainEntity"] dt').forEach(dt => {
+      dt.setAttribute('tabindex', '0');
+      dt.setAttribute('role', 'button');
+      dt.setAttribute('aria-expanded', 'false');
+      dt.addEventListener('click', () => {
+        const dd = dt.nextElementSibling;
+        const isOpen = dt.parentElement.classList.contains('open');
+        dt.parentElement.classList.toggle('open');
+        dt.setAttribute('aria-expanded', (!isOpen).toString());
+        dd.style.maxHeight = !isOpen ? dd.scrollHeight + 'px' : '0';
+      });
+      dt.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dt.click(); }
+      });
+    });
+
+    calculate();
+  </script>
+</BaseLayout>

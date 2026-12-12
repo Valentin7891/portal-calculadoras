@@ -1,0 +1,540 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import RelatedCalculators from '../../components/RelatedCalculators.astro';
+
+const SITE_URL = 'https://portal-calculadoras.tovalentin03.workers.dev';
+const PAGE_URL = `${SITE_URL}/calculadora-interes-compuesto/`;
+
+const faqSchema = [
+  {
+    question: '¿Qué es el interés compuesto y cómo se calcula?',
+    answer: 'El interés compuesto es el interés que se genera sobre el capital inicial más los intereses acumulados de períodos anteriores. La fórmula es: VF = VP × (1 + i)^n, donde VF es el valor futuro, VP el capital inicial, i la tasa por período y n el número de períodos. Por ejemplo, $100.000 al 5% anual compuesto: 100.000 × (1,05)¹⁰ = $162.889 después de 10 años.',
+  },
+  {
+    question: '¿Qué diferencia hay entre interés simple y compuesto?',
+    answer: 'El interés simple siempre se calcula sobre el capital inicial ($100.000 al 5% simple por 10 años = $150.000). El compuesto reinvierte los intereses ganados, así cada período genera interés sobre un monto mayor ($162.889 en el mismo ejemplo). La diferencia se amplifica con el tiempo: a 30 años, simple = $250.000 vs compuesto = $432.194.',
+  },
+  {
+    question: '¿Cómo influyen los aportes mensuales en el resultado?',
+    answer: 'Los aportes mensuales aceleran enormemente el crecimiento. La fórmula para aportes regulares es: VF = A × [((1+i)^n - 1) / i], donde A es el aporte periódico. Aportar $50.000 mensuales al 5% anual (0,417% mensual) durante 10 años genera más de $7.7 millions, cuando el total aportado es de $6 millones: los intereses suman más de $1,7 millones.',
+  },
+  {
+    question: '¿La tasa efectiva anual o mensual? ¿Cómo convierto entre ellas?',
+    answer: 'La TEA (tasa efectiva anual) es el rendimiento total del año; la TEM (tasa efectiva mensual) es la del mes. Para convertir: TEM = (1 + TEA)^(1/12) - 1. Por ejemplo, una TEA del 48% equivale a una TEM de (1,48)^(1/12) - 1 ≈ 3,33% mensual. Esta calculadora te permite elegir entre ambas para mayor comodidad.',
+  },
+];
+---
+
+<BaseLayout
+  title="Calculadora de Interés Compuesto - Con Aportes Mensuales | Calculadoras Prácticas"
+  description="Calcula el crecimiento de tu dinero con interés compuesto. Ingresa capital inicial, aporte mensual, tasa de interés y período: obtén el valor final, total aportado e intereses ganados. Con proyección año por año. Gratis, privado e instantáneo."
+  canonicalURL={PAGE_URL}
+  faqSchema={faqSchema}
+  calculatorName="Calculadora de Interés Compuesto"
+  calculatorDescription="Calcula el valor futuro con interés compuesto incluyendo capital inicial, aportes periódicos y tasa de interés"
+  calculatorCategory="Matemáticas y Finanzas"
+  calculatorApplicationCategory="FinanceApplication"
+  calculatorOperatingSystem="Web"
+  calculatorOffersPrice="0"
+  calculatorOffersCurrency="EUR"
+>
+  <Header currentPath="/calculadora-interes-compuesto/" />
+
+  <main class="flex-1">
+    <article class="py-12 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <!-- Breadcrumb -->
+        <nav class="mb-8 text-sm" aria-label="Ruta de navegación">
+          <ol class="flex items-center gap-2 text-gray-500 dark:text-gray-400">
+            <li><a href="/" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Inicio</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/#categorias" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Matemáticas y Finanzas</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-gray-900 dark:text-gray-100 font-medium" aria-current="page">Interés Compuesto</li>
+          </ol>
+        </nav>
+
+        <!-- Header -->
+        <header class="mb-10 text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 text-sm font-medium mb-4">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+            Matemáticas y Finanzas
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">Calculadora de Interés Compuesto</h1>
+          <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            Descubre cuánto crece tu dinero: capital inicial + aportes mensuales + tasa de interés + tiempo. Con desglose de intereses ganados y proyección anual.
+          </p>
+        </header>
+
+        <!-- Calculator Card -->
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6 sm:p-8 mb-8">
+          <!-- Inputs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+            <div>
+              <label for="principal" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Capital inicial</label>
+              <div class="relative">
+                <input
+                  type="number"
+                  id="principal"
+                  min="0"
+                  max="1000000000"
+                  step="1000"
+                  value="100000"
+                  class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+                  required
+                />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg font-medium">$</span>
+              </div>
+            </div>
+            <div>
+              <label for="monthly" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Aporte mensual</label>
+              <div class="relative">
+                <input
+                  type="number"
+                  id="monthly"
+                  min="0"
+                  max="10000000"
+                  step="1000"
+                  value="10000"
+                  class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+                  required
+                />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg font-medium">$</span>
+              </div>
+            </div>
+            <div>
+              <label for="rate" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Tasa de interés</label>
+              <div class="flex gap-2">
+                <input
+                  type="number"
+                  id="rate"
+                  min="0"
+                  max="200"
+                  step="0.1"
+                  value="5"
+                  class="flex-1 px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+                  required
+                />
+                <select
+                  id="rate-type"
+                  class="px-3 py-3 text-base bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 transition-shadow"
+                >
+                  <option value="annual">% anual</option>
+                  <option value="monthly">% mensual</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="years" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Período</label>
+              <div class="relative">
+                <input
+                  type="number"
+                  id="years"
+                  min="1"
+                  max="50"
+                  step="1"
+                  value="10"
+                  class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+                  required
+                />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg font-medium">años</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4 mb-8">
+            <button
+              type="button"
+              id="calculate-btn"
+              class="flex-1 px-6 py-4 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+            >
+              <svg class="inline h-5 w-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Calcular
+            </button>
+            <button
+              type="button"
+              id="clear-btn"
+              class="flex-1 px-6 py-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+            >
+              <svg class="inline h-5 w-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Limpiar
+            </button>
+          </div>
+
+          <!-- Results -->
+          <div id="results" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4" role="region" aria-label="Resultados del cálculo" aria-live="polite">
+            <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl p-6 text-white">
+              <div class="text-sm font-medium opacity-90 mb-1">Valor final</div>
+              <div id="result-final" class="text-2xl sm:text-3xl font-bold mb-1">$ 0</div>
+              <div class="text-sm opacity-90">Al final del período</div>
+            </div>
+            <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white">
+              <div class="text-sm font-medium opacity-90 mb-1">Total aportado</div>
+              <div id="result-contributed" class="text-2xl sm:text-3xl font-bold mb-1">$ 0</div>
+              <div class="text-sm opacity-90">Capital + aportes</div>
+            </div>
+            <div class="bg-gradient-to-br from-purple-500 to-violet-600 rounded-xl p-6 text-white">
+              <div class="text-sm font-medium opacity-90 mb-1">Intereses ganados</div>
+              <div id="result-interest" class="text-2xl sm:text-3xl font-bold mb-1">$ 0</div>
+              <div id="result-interest-pct" class="text-sm opacity-90">0% del total</div>
+            </div>
+          </div>
+
+          <!-- Yearly Projection -->
+          <div id="projection" class="hidden mt-6">
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3 flex items-center gap-2">
+              <svg class="h-5 w-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+              Proyección año por año
+            </h3>
+            <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700">
+              <table class="w-full text-sm">
+                <thead class="bg-gray-50 dark:bg-gray-700/50">
+                  <tr>
+                    <th class="px-4 py-3 text-left font-medium text-gray-700 dark:text-gray-300">Año</th>
+                    <th class="px-4 py-3 text-right font-medium text-gray-700 dark:text-gray-300">Aportado</th>
+                    <th class="px-4 py-3 text-right font-medium text-gray-700 dark:text-gray-300">Intereses</th>
+                    <th class="px-4 py-3 text-right font-medium text-gray-700 dark:text-gray-300">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="projection-body" class="divide-y divide-gray-200 dark:divide-gray-700 bg-white dark:bg-gray-800">
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Summary Card -->
+          <div id="summary" class="hidden bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 mt-6 border border-gray-200 dark:border-gray-600">
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center gap-2">
+              <svg class="h-5 w-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Resumen detallado
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Capital inicial:</span>
+                <span id="summary-principal" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">–</span>
+              </div>
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Aporte mensual:</span>
+                <span id="summary-monthly" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">–</span>
+              </div>
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Tasa efectiva mensual aplicada:</span>
+                <span id="summary-tem" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">–</span>
+              </div>
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Período total:</span>
+                <span id="summary-period" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">–</span>
+              </div>
+              <div class="sm:col-span-2 pt-2 border-t border-gray-200 dark:border-gray-600">
+                <span class="text-gray-500 dark:text-gray-400">El interés compuesto multiplicó tu dinero:</span>
+                <span id="summary-multiplier" class="ml-2 font-semibold text-green-600 dark:text-green-400">–</span>
+              </div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button
+                type="button"
+                id="copy-btn"
+                class="flex-1 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+              >
+                <svg class="inline h-4 w-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                Copiar resultado
+              </button>
+              <button
+                type="button"
+                id="copy-whatsapp-btn"
+                class="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+              >
+                <svg class="inline h-4 w-4 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.402h-.004a9.87 9.87 0 01-5.031-1.378 3.43 3.43 0 01-.947-2.437 9.86 9.86 0 012.454-8.373 3.43 3.43 0 013.287.68 10.4 10.4 0 012.688 5.102c.097.317.23.533.23.854v.35c0 .377-.087.847-.41 1.33-.299.485-1.215 1.58-2.015 2.273zm12.362-2.647a37.29 37.29 0 00-1.135-.58 3.43 3.43 0 00-2.043-.164 30.39 30.39 0 00-3.63 0 3.43 3.43 0 00-2.444 1.755 37.57 37.57 0 00-2.588 5.69c0 .287.086.71.188.84.102.13.19.35.19.455 0 .245-.325.65-.844 1.064-.52.415-1.443.953-2.36 1.372-.918.418-1.787.476-2.22.252-.39-.21-.752-.614-1.03-1.063-.26-.448-.595-1.248-.688-1.475a16.83 16.83 0 01.287-1.33c.18-.243.58-.626 1.043-1.09.476-.475.82-1.152.82-1.582 0-.394-.13-.752-.298-1.147-.186-.418-.65-1.07-.788-1.218-.138-.149-.51-.328-.808-.455-.298-.127-.835-.372-1.263-.57-.428-.198-1.017-.403-1.69-.403-.507 0-1.097.102-1.61.307-.51.205-.976.58-1.362 1.11-.385.53-.62 1.14-.62 1.71 0 .458.13.845.307 1.19.19.376.65.75 1.07 1.24.418.473.637.956.79 1.28.15.315.15.683.075 1.02-.074.348-.36.987-.655 1.342-.296.355-.67.67-1.1.947-.417.277-.885.48-1.372.606-.488.127-1.207.26-1.87.347-.662.087-1.557-.03-2.167-.372-.61-.343-1.1-.79-1.47-1.393-.37-.604-.52-1.328-.47-1.71.05-.382.34-.726.688-1.03.485-.415 1.31-.787 2.123-.787.56 0 1.05.06 1.473.21.425.15.81.418 1.14.798.33.38.47.88.52 1.206.05.328-.02.81-.15 1.19-.13.376-.39.9-.68 1.24-.29.34-.71.67-1.23.98-.52.31-1.177.544-1.83.68-.653.136-1.538.188-2.2.027-.66-.16-1.26-.547-1.697-1.09-.44-.543-.65-1.206-.65-1.765 0-.715.475-1.32 1.307-1.68.83-.36 1.773-.54 2.86-.54.934 0 1.84.15 2.627.457.785.307 1.44.745 1.94 1.31.5.565.76 1.28.76 2.145 0 .697-.18 1.31-.51 1.816"/></svg>
+                WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formula Explanation -->
+        <section class="mb-12" aria-labelledby="formula-heading">
+          <h2 id="formula-heading" class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6 flex items-center gap-3">
+            <svg class="h-7 w-7 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Fórmula y explicación
+          </h2>
+          <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 sm:p-8">
+            <div class="space-y-6">
+              <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+                <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3">Fórmula del interés compuesto</h3>
+                <div class="font-mono text-sm sm:text-base bg-gray-900 dark:bg-gray-900 text-green-300 rounded-lg p-4 overflow-x-auto">
+                  VF = VP × (1 + i)^n
+                </div>
+                <p class="mt-3 text-gray-600 dark:text-gray-300">
+                  <strong>VF</strong> = valor futuro · <strong>VP</strong> = capital inicial · <strong>i</strong> = tasa por período · <strong>n</strong> = cantidad de períodos. La magia del compuesto está en el exponente: cuanto más tiempo, más acelerado crece.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+                  <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3">Con aportes periódicos</h3>
+                  <div class="font-mono text-sm bg-gray-900 dark:bg-gray-900 text-green-300 rounded-lg p-4 overflow-x-auto">
+                    VF = VP(1+i)^n + A × [((1+i)^n - 1) / i]
+                  </div>
+                  <p class="mt-3 text-sm text-gray-600 dark:text-gray-300">
+                    Cada aporte (A) capitaliza desde el momento en que se realiza. Esta calculadora aplica la tasa mensual y simula mes a mes para incluir los aportes con precisión.
+                  </p>
+                </div>
+
+                <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+                  <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3">Conversión de tasas</h3>
+                  <div class="font-mono text-sm bg-gray-900 dark:bg-gray-900 text-green-300 rounded-lg p-4 overflow-x-auto">
+                    TEM = (1 + TEA)^(1/12) - 1
+                  </div>
+                  <p class="mt-3 text-sm text-gray-600 dark:text-gray-300">
+                    Si ingresas la tasa anual, la convertimos a tasa efectiva mensual para capitalizar cada mes. Ejemplo: TEA 48% → TEM ≈ 3,33%.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-6">
+                <h3 class="font-semibold text-amber-900 dark:text-amber-100 mb-3 flex items-center gap-2">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                  Consideraciones importantes
+                </h3>
+                <ul class="space-y-2 text-sm text-amber-800 dark:text-amber-200">
+                  <li>• Esta proyección asume una tasa constante, algo que no ocurre en la práctica: ajusta escenarios con tasas conservadoras, medias y optimistas.</li>
+                  <li>• No considera inflación, impuestos (ganancias, Bienes Personales) ni comisiones: tu rendimiento real neto puede ser menor.</li>
+                  <li>• En Argentina, considera instrumentos indexados (LECER, dólar MEP, fondos T+1) y compara siempre contra la inflación esperada.</li>
+                  <li>• Esta herramienta es educativa, no es asesoramiento financiero: consultá con un asesor antes de invertir.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading" class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6 flex items-center gap-3">
+            <svg class="h-7 w-7 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            Preguntas Frecuentes
+          </h2>
+          <dl class="space-y-4" role="list">
+            {faqSchema.map((faq) => (
+              <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+                <dt class="p-5 bg-gray-50 dark:bg-gray-700/50 cursor-pointer flex items-center gap-3">
+                  <svg class="flex-shrink-0 h-5 w-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 15l7-7 7 7"/></svg>
+                  <span class="font-medium text-gray-900 dark:text-gray-100" itemprop="name">{faq.question}</span>
+                  <svg class="ml-auto h-5 w-5 text-gray-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </dt>
+                <dd class="max-h-0 overflow-hidden transition-all duration-300" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                  <div class="p-5 text-gray-600 dark:text-gray-300 leading-relaxed" itemprop="text">{faq.answer}</div>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <!-- Related Calculators -->
+        <RelatedCalculators currentPath="/calculadora-interes-compuesto/" />
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+
+  <script is:inline>
+    const principalInput = document.getElementById('principal');
+    const monthlyInput = document.getElementById('monthly');
+    const rateInput = document.getElementById('rate');
+    const rateTypeInput = document.getElementById('rate-type');
+    const yearsInput = document.getElementById('years');
+    const calculateBtn = document.getElementById('calculate-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const resultsDiv = document.getElementById('results');
+    const projectionDiv = document.getElementById('projection');
+    const projectionBody = document.getElementById('projection-body');
+    const summaryDiv = document.getElementById('summary');
+    const copyBtn = document.getElementById('copy-btn');
+    const copyWhatsAppBtn = document.getElementById('copy-whatsapp-btn');
+
+    function fmt(n) { return Math.round(n).toLocaleString('es-AR'); }
+
+    function calculate() {
+      const principal = parseFloat(principalInput.value) || 0;
+      const monthly = parseFloat(monthlyInput.value) || 0;
+      const rate = parseFloat(rateInput.value) || 0;
+      const rateType = rateTypeInput.value;
+      const years = parseInt(yearsInput.value) || 0;
+
+      if (principal < 0 || monthly < 0 || principal === 0 && monthly === 0) {
+        alert('Ingresa un capital inicial y/o un aporte mensual mayor a 0');
+        return;
+      }
+      if (rate <= 0 || rate > 200) {
+        alert('Ingresa una tasa de interés válida entre 0,1% y 200%');
+        return;
+      }
+      if (years < 1 || years > 50) {
+        alert('Ingresa un período entre 1 y 50 años');
+        return;
+      }
+
+      // Effective monthly rate
+      let tem;
+      if (rateType === 'annual') {
+        tem = Math.pow(1 + rate / 100, 1 / 12) - 1;
+      } else {
+        tem = rate / 100;
+      }
+
+      const months = years * 12;
+      let balance = principal;
+      let contributed = principal;
+
+      // Yearly projection data
+      const yearly = [];
+
+      for (let m = 1; m <= months; m++) {
+        balance = balance * (1 + tem) + monthly;
+        contributed += monthly;
+        if (m % 12 === 0) {
+          yearly.push({ year: m / 12, contributed, interest: balance - contributed, total: balance });
+        }
+      }
+
+      const interest = balance - contributed;
+      const interestPct = contributed > 0 ? (interest / balance) * 100 : 0;
+
+      document.getElementById('result-final').textContent = '$ ' + fmt(balance);
+      document.getElementById('result-contributed').textContent = '$ ' + fmt(contributed);
+      document.getElementById('result-interest').textContent = '$ ' + fmt(interest);
+      document.getElementById('result-interest-pct').textContent = interestPct.toFixed(1).replace('.', ',') + '% del total';
+
+      // Projection table
+      projectionBody.innerHTML = yearly.map(row => `
+        <tr>
+          <td class="px-4 py-2.5 font-medium text-gray-900 dark:text-gray-100">Año ${row.year}</td>
+          <td class="px-4 py-2.5 text-right text-gray-600 dark:text-gray-300">$ ${fmt(row.contributed)}</td>
+          <td class="px-4 py-2.5 text-right text-purple-600 dark:text-purple-400">$ ${fmt(row.interest)}</td>
+          <td class="px-4 py-2.5 text-right font-semibold text-green-600 dark:text-green-400">$ ${fmt(row.total)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('summary-principal').textContent = '$ ' + fmt(principal);
+      document.getElementById('summary-monthly').textContent = monthly > 0 ? '$ ' + fmt(monthly) : 'Sin aportes';
+      document.getElementById('summary-tem').textContent = (tem * 100).toFixed(2).replace('.', ',') + '% mensual';
+      document.getElementById('summary-period').textContent = years + ' años (' + months + ' meses)';
+      document.getElementById('summary-multiplier').textContent = '× ' + (contributed > 0 ? (balance / contributed).toFixed(2).replace('.', ',') : '—');
+
+      resultsDiv.classList.remove('hidden');
+      projectionDiv.classList.remove('hidden');
+      summaryDiv.classList.remove('hidden');
+      resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      window.lastCalculation = { principal, monthly, rate, rateType, years, balance, contributed, interest };
+    }
+
+    function clearAll() {
+      principalInput.value = '100000';
+      monthlyInput.value = '10000';
+      rateInput.value = '5';
+      rateTypeInput.value = 'annual';
+      yearsInput.value = '10';
+      resultsDiv.classList.add('hidden');
+      projectionDiv.classList.add('hidden');
+      summaryDiv.classList.add('hidden');
+      window.lastCalculation = null;
+      principalInput.focus();
+    }
+
+    function copyResult() {
+      const c = window.lastCalculation;
+      if (!c) return;
+
+      const rateLabel = c.rateType === 'annual' ? c.rate + '% anual' : c.rate + '% mensual';
+
+      const text = `📈 Calculadora de Interés Compuesto - Resultados
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💵 Capital inicial: $ ${fmt(c.principal)}
+📅 Aporte mensual: ${c.monthly > 0 ? '$ ' + fmt(c.monthly) : 'Sin aportes'}
+📊 Tasa: ${rateLabel}
+⏱️ Período: ${c.years} años
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💰 Valor final: $ ${fmt(c.balance)}
+📥 Total aportado: $ ${fmt(c.contributed)}
+✨ Intereses ganados: $ ${fmt(c.interest)}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔗 portal-calculadoras.tovalentin03.workers.dev/calculadora-interes-compuesto/`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<svg class="inline h-4 w-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> ¡Copiado!';
+        copyBtn.classList.remove('bg-primary-600', 'hover:bg-primary-700');
+        copyBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+        setTimeout(() => {
+          copyBtn.innerHTML = originalText;
+          copyBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+          copyBtn.classList.add('bg-primary-600', 'hover:bg-primary-700');
+        }, 2000);
+      });
+    }
+
+    function copyWhatsApp() {
+      const c = window.lastCalculation;
+      if (!c) return;
+
+      const rateLabel = c.rateType === 'annual' ? c.rate + '% anual' : c.rate + '% mensual';
+
+      const text = `📈 *Calculadora de Interés Compuesto*
+
+💵 *Capital inicial:* $ ${fmt(c.principal)}
+📅 *Aporte mensual:* ${c.monthly > 0 ? '$ ' + fmt(c.monthly) : 'Sin aportes'}
+📊 *Tasa:* ${rateLabel}
+⏱️ *Período:* ${c.years} años
+
+💰 *Valor final:* $ ${fmt(c.balance)}
+📥 *Total aportado:* $ ${fmt(c.contributed)}
+✨ *Intereses ganados:* $ ${fmt(c.interest)}
+
+🔗 portal-calculadoras.tovalentin03.workers.dev/calculadora-interes-compuesto/`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = copyWhatsAppBtn.innerHTML;
+        copyWhatsAppBtn.innerHTML = '<svg class="inline h-4 w-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> ¡Copiado para WhatsApp!';
+        copyWhatsAppBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+        copyWhatsAppBtn.classList.add('bg-primary-600', 'hover:bg-primary-700');
+        setTimeout(() => {
+          copyWhatsAppBtn.innerHTML = originalText;
+          copyWhatsAppBtn.classList.remove('bg-primary-600', 'hover:bg-primary-700');
+          copyWhatsAppBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+        }, 2000);
+      });
+    }
+
+    calculateBtn.addEventListener('click', calculate);
+    clearBtn.addEventListener('click', clearAll);
+    copyBtn.addEventListener('click', copyResult);
+    copyWhatsAppBtn.addEventListener('click', copyWhatsApp);
+
+    [principalInput, monthlyInput, rateInput, yearsInput].forEach(input => {
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') calculate(); });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('[itemprop="mainEntity"] dt').forEach(dt => {
+      dt.setAttribute('tabindex', '0');
+      dt.setAttribute('role', 'button');
+      dt.setAttribute('aria-expanded', 'false');
+      dt.addEventListener('click', () => {
+        const dd = dt.nextElementSibling;
+        const isOpen = dt.parentElement.classList.contains('open');
+        dt.parentElement.classList.toggle('open');
+        dt.setAttribute('aria-expanded', (!isOpen).toString());
+        dd.style.maxHeight = !isOpen ? dd.scrollHeight + 'px' : '0';
+      });
+      dt.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dt.click(); }
+      });
+    });
+
+    calculate();
+  </script>
+</BaseLayout>

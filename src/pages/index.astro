@@ -53,6 +53,51 @@ const calculators = [
     popular: false,
     keywords: ['asado', 'barbacoa', 'bbq', 'carne', 'achuras', 'chorizo', 'morcilla', 'pan', 'carbon', 'bebidas', 'cerveza', 'refresco', 'adultos', 'niños', 'invitados', 'cantidad', 'whatsapp', 'lista', 'compras', 'evento', 'fiesta', 'reunion'],
   },
+  {
+    title: 'IMC y Peso Ideal',
+    description: 'Calcula tu Índice de Masa Corporal (IMC), peso ideal y rango saludable según sexo, edad, altura y peso. Incluye fórmula Devine.',
+    href: '/calculadora-imc-peso-ideal/',
+    category: 'Salud',
+    icon: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>',
+    popular: true,
+    keywords: ['imc', 'indice', 'masa', 'corporal', 'peso', 'ideal', 'saludable', 'obesidad', 'sobrepeso', 'bmi', 'devine', 'salud', 'fitness', 'dieta', 'kilo', 'gramos', 'altura'],
+  },
+  {
+    title: 'Calorías y Macros',
+    description: 'Calcula tu TMB (tasa metabólica basal), calorías diarias y distribución de macros: proteínas, carbohidratos y grasas según tu objetivo.',
+    href: '/calculadora-calorias-macros/',
+    category: 'Salud',
+    icon: '<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
+    popular: true,
+    keywords: ['calorias', 'macros', 'macronutrientes', 'proteina', 'proteinas', 'carbohidratos', 'grasas', 'tmb', 'metabolismo', 'mifflin', 'st', 'jeor', 'dieta', 'nutricion', 'musculation', 'entrenamiento'],
+  },
+  {
+    title: 'Aguinaldo y Sueldo',
+    description: 'Calcula tu aguinaldo/SAC y sueldo neto con descuentos de jubilación, obra social y por años de antigüedad.',
+    href: '/calculadora-aguinaldo-sueldo/',
+    category: 'Trabajo y Freelance',
+    icon: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>',
+    popular: false,
+    keywords: ['aguinaldo', 'sac', 'sueldo', 'salario', 'neto', 'bruto', 'jubilacion', 'obra', 'social', 'descuentos', 'antiguedad', 'trabajo', 'empleado', 'nomina', 'pago', 'salud'],
+  },
+  {
+    title: 'Interés Compuesto',
+    description: 'Calcula cuánto crece tu dinero con interés compuesto: capital inicial, aportes mensuales, tasa y período de tiempo.',
+    href: '/calculadora-interes-compuesto/',
+    category: 'Matemáticas y Finanzas',
+    icon: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    popular: true,
+    keywords: ['interes', 'compuesto', 'inversion', 'ahorro', 'capital', 'aportes', 'mensual', 'tasa', 'periodo', 'rendimiento', 'plazo', 'fijo', 'plazo fijo', 'bonos', 'acciones', 'finanzas'],
+  },
+  {
+    title: 'Tiempo de Lectura',
+    description: 'Calcula cuánto tiempo lleva leer un texto: palabras, caracteres, páginas y tiempo estimado según velocidad de lectura.',
+    href: '/calculadora-tiempo-lectura/',
+    category: 'Estudio y Productividad',
+    icon: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    popular: false,
+    keywords: ['tiempo', 'lectura', 'reading', 'palabras', 'caracteres', 'paginas', 'parrafo', 'texto', 'velocidad', 'wpm', 'minutos', 'segundos', 'horas', 'libros', 'articulos', 'blog'],
+  },
 ];
 
 const faqSchema = [
@@ -79,7 +124,7 @@ const structuredData = {
   '@type': 'WebSite',
   name: 'Calculadoras Prácticas',
   url: SITE_URL,
-  description: 'Portal de micro-calculadoras prácticas, rápidas y gratuitas para consumo eléctrico, porcentajes, cuotas vs contado, tarifa freelancer, asados y más. 100% privado, sin servidor, Core Web Vitals 100/100.',
+  description: 'Portal de micro-calculadoras prácticas, rápidas y gratuitas: consumo eléctrico, porcentajes, cuotas vs contado, tarifa freelancer, asados, IMC, calorías, aguinaldo, interés compuesto y más. 100% privado, sin servidor, Core Web Vitals 100/100.',
   potentialAction: {
     '@type': 'SearchAction',
     target: {
@@ -93,7 +138,7 @@ const structuredData = {
 
 <BaseLayout
   title="Calculadoras Prácticas - Micro-calculadoras rápidas, gratuitas y privadas"
-  description="Portal de micro-calculadoras prácticas en español: consumo eléctrico, porcentajes y descuentos, cuotas vs contado, tarifa freelancer, asados y eventos. Cálculos instantáneos en tu navegador, 100% privados, sin registro. Core Web Vitals 100/100."
+  description="Portal de micro-calculadoras prácticas en español: consumo eléctrico, porcentajes y descuentos, cuotas vs contado, tarifa freelancer, asados y eventos, IMC, calorías y macros, aguinaldo, interés compuesto y tiempo de lectura. Cálculos instantáneos en tu navegador, 100% privados, sin registro. Core Web Vitals 100/100."
   canonicalURL={SITE_URL}
   faqSchema={faqSchema}
   calculatorName="Calculadoras Prácticas"
@@ -114,7 +159,7 @@ const structuredData = {
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto">
           <span class="inline-block px-4 py-1.5 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 text-sm font-medium mb-6">
-            ✨ Nuevo: 5 calculadoras esenciales para tu día a día
+            ✨ Nuevo: 10 calculadoras esenciales para tu día a día
           </span>
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-gray-100 tracking-tight mb-6">
             Calculadoras <span class="text-primary-600 dark:text-primary-400">Prácticas</span>
@@ -153,7 +198,7 @@ const structuredData = {
             <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Latencia</div>
           </div>
           <div class="p-4 rounded-xl bg-white/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700">
-            <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">5</div>
+            <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">10</div>
             <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Calculadoras</div>
           </div>
           <div class="p-4 rounded-xl bg-white/50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700">
@@ -223,7 +268,7 @@ const structuredData = {
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 xl:grid-cols-7 gap-4">
           <a href="/calculadora-consumo-electrico/" class="group p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-700 hover:shadow-lg transition-all duration-300 text-center">
             <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center text-primary-600 dark:text-primary-400 group-hover:scale-110 transition-transform">
               <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
@@ -258,6 +303,20 @@ const structuredData = {
             </div>
             <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-1 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors">Eventos y Ocio</h3>
             <p class="text-sm text-gray-500 dark:text-gray-400">Asados, barbacoas, fiestas</p>
+          </a>
+          <a href="/calculadora-imc-peso-ideal/" class="group p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-700 hover:shadow-lg transition-all duration-300 text-center">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-pink-100 dark:bg-pink-900/30 flex items-center justify-center text-pink-600 dark:text-pink-400 group-hover:scale-110 transition-transform">
+              <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-1 group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors">Salud</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">IMC, calorías, nutrición</p>
+          </a>
+          <a href="/calculadora-tiempo-lectura/" class="group p-6 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-700 hover:shadow-lg transition-all duration-300 text-center">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center text-teal-600 dark:text-teal-400 group-hover:scale-110 transition-transform">
+              <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-1 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">Estudio y Productividad</h3>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Lectura, textos</p>
           </a>
         </div>
       </div>

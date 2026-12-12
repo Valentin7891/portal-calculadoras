@@ -1,0 +1,502 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import RelatedCalculators from '../../components/RelatedCalculators.astro';
+
+const SITE_URL = 'https://portal-calculadoras.tovalentin03.workers.dev';
+const PAGE_URL = `${SITE_URL}/calculadora-imc-peso-ideal/`;
+
+const faqSchema = [
+  {
+    question: '¿Cómo se calcula el IMC?',
+    answer: 'El IMC (Índice de Masa Corporal) se calcula dividiendo tu peso en kilogramos por tu altura en metros al cuadrado: IMC = peso / altura². Por ejemplo, una persona de 70 kg y 1,75 m: IMC = 70 / (1,75 × 1,75) = 70 / 3,06 = 22,9, que está en el rango de peso normal (18,5-24,9).',
+  },
+  {
+    question: '¿Qué significan los rangos de IMC de la OMS?',
+    answer: 'Según la OMS: Bajo peso: IMC menor a 18,5. Peso normal: 18,5-24,9. Sobrepeso: 25-29,9. Obesidad grado I: 30-34,9. Obesidad grado II: 35-39,9. Obesidad grado III (mórbida): 40 o más. Estos rangos aplican para adultos de 20 a 65 años.',
+  },
+  {
+    question: '¿Cómo se calcula el peso ideal con la fórmula Devine?',
+    answer: 'La fórmula Devine: Hombres: 50 kg + 2,3 kg por cada cm que supere los 152,4 cm (5 pies). Mujeres: 45,5 kg + 2,3 kg por cada cm que supere los 152,4 cm. Por ejemplo, un hombre de 175 cm: 50 + 2,3 × ((175-152,4) / 2,54) ≈ 50 + 2,3 × 8,9 ≈ 70,5 kg.',
+  },
+  {
+    question: '¿El IMC es preciso para deportistas o adultos mayores?',
+    answer: 'El IMC tiene limitaciones: no distingue masa muscular de grasa, por lo que un deportista musculoso puede aparecer como "sobrepeso" sin tener exceso de grasa. En adultos mayores (65+), un IMC ligeramente mayor (23-29) puede ser más saludable. Para una evaluación completa, considera también el perímetro de cintura y el porcentaje de grasa corporal.',
+  },
+];
+---
+
+<BaseLayout
+  title="Calculadora de IMC y Peso Ideal - Índice de Masa Corporal | Calculadoras Prácticas"
+  description="Calcula tu IMC (Índice de Masa Corporal) y peso ideal al instante. Ingresa sexo, edad, altura y peso: obtén tu IMC con clasificación OMS, tu rango de peso saludable y el peso ideal según la fórmula Devine. Gratis, privado e instantáneo."
+  canonicalURL={PAGE_URL}
+  faqSchema={faqSchema}
+  calculatorName="Calculadora de IMC y Peso Ideal"
+  calculatorDescription="Calcula tu IMC con clasificación OMS, rango de peso saludable y peso ideal según fórmula Devine"
+  calculatorCategory="Salud"
+  calculatorApplicationCategory="HealthApplication"
+  calculatorOperatingSystem="Web"
+  calculatorOffersPrice="0"
+  calculatorOffersCurrency="EUR"
+>
+  <Header currentPath="/calculadora-imc-peso-ideal/" />
+
+  <main class="flex-1">
+    <article class="py-12 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <!-- Breadcrumb -->
+        <nav class="mb-8 text-sm" aria-label="Ruta de navegación">
+          <ol class="flex items-center gap-2 text-gray-500 dark:text-gray-400">
+            <li><a href="/" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Inicio</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/#categorias" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Salud</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-gray-900 dark:text-gray-100 font-medium" aria-current="page">IMC y Peso Ideal</li>
+          </ol>
+        </nav>
+
+        <!-- Header -->
+        <header class="mb-10 text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300 text-sm font-medium mb-4">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Salud y Bienestar
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">Calculadora de IMC y Peso Ideal</h1>
+          <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            Calcula al instante tu Índice de Masa Corporal con clasificación de la OMS, tu rango de peso saludable y tu peso ideal según la fórmula Devine.
+          </p>
+        </header>
+
+        <!-- Calculator Card -->
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6 sm:p-8 mb-8">
+          <!-- Inputs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div>
+              <label for="sex" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Sexo</label>
+              <select
+                id="sex"
+                class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+              >
+                <option value="male">Hombre</option>
+                <option value="female">Mujer</option>
+              </select>
+            </div>
+            <div>
+              <label for="age" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Edad</label>
+              <div class="relative">
+                <input
+                  type="number"
+                  id="age"
+                  min="18"
+                  max="120"
+                  step="1"
+                  value="30"
+                  class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+                  required
+                />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg font-medium">años</span>
+              </div>
+            </div>
+            <div>
+              <label for="height" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Altura</label>
+              <div class="relative">
+                <input
+                  type="number"
+                  id="height"
+                  min="120"
+                  max="230"
+                  step="1"
+                  value="175"
+                  class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+                  required
+                />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg font-medium">cm</span>
+              </div>
+            </div>
+            <div>
+              <label for="weight" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Peso</label>
+              <div class="relative">
+                <input
+                  type="number"
+                  id="weight"
+                  min="30"
+                  max="300"
+                  step="0.1"
+                  value="70"
+                  class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+                  required
+                />
+                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg font-medium">kg</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4 mb-8">
+            <button
+              type="button"
+              id="calculate-btn"
+              class="flex-1 px-6 py-4 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+            >
+              <svg class="inline h-5 w-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Calcular
+            </button>
+            <button
+              type="button"
+              id="clear-btn"
+              class="flex-1 px-6 py-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+            >
+              <svg class="inline h-5 w-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Limpiar
+            </button>
+          </div>
+
+          <!-- Results -->
+          <div id="results" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-4" role="region" aria-label="Resultados del cálculo" aria-live="polite">
+            <div class="bg-gradient-to-br from-pink-500 to-rose-600 rounded-xl p-6 text-white">
+              <div class="text-sm font-medium opacity-90 mb-1">Tu IMC</div>
+              <div id="result-imc" class="text-4xl font-bold mb-1">0</div>
+              <div id="result-category" class="text-sm font-semibold bg-white/20 rounded-full px-3 py-1 inline-block mt-1">–</div>
+            </div>
+            <div class="bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl p-6 text-white">
+              <div class="text-sm font-medium opacity-90 mb-1">Peso ideal (Devine)</div>
+              <div id="result-ideal" class="text-3xl font-bold mb-1">0 kg</div>
+              <div class="text-sm opacity-90">Estimación teórica</div>
+            </div>
+            <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl p-6 text-white">
+              <div class="text-sm font-medium opacity-90 mb-1">Rango saludable</div>
+              <div id="result-range" class="text-2xl font-bold mb-1">0 - 0 kg</div>
+              <div class="text-sm opacity-90">IMC 18,5 - 24,9</div>
+            </div>
+          </div>
+
+          <!-- Difference Card -->
+          <div id="difference" class="hidden mt-4 rounded-xl border p-6" role="status">
+            <h3 class="font-semibold mb-2 flex items-center gap-2">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Análisis
+            </h3>
+            <p id="difference-text" class="text-sm leading-relaxed">–</p>
+          </div>
+
+          <!-- Summary Card -->
+          <div id="summary" class="hidden bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 mt-6 border border-gray-200 dark:border-gray-600">
+            <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4 flex items-center gap-2">
+              <svg class="h-5 w-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              Resumen detallado
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Fórmula aplicada:</span>
+                <span id="summary-formula" class="ml-2 font-mono text-xs bg-gray-900 dark:bg-gray-900 text-pink-300 rounded px-2 py-1">IMC = kg / m²</span>
+              </div>
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Altura en metros:</span>
+                <span id="summary-height-m" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">–</span>
+              </div>
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">IMC calculado:</span>
+                <span id="summary-imc" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">–</span>
+              </div>
+              <div>
+                <span class="text-gray-500 dark:text-gray-400">Clasificación OMS:</span>
+                <span id="summary-category" class="ml-2 font-semibold text-primary-600 dark:text-primary-400">–</span>
+              </div>
+              <div class="sm:col-span-2 pt-2 border-t border-gray-200 dark:border-gray-600">
+                <span class="text-gray-500 dark:text-gray-400">Kilos hasta salir del rango saludable:</span>
+                <span id="summary-to-range" class="ml-2 font-semibold text-gray-900 dark:text-gray-100">–</span>
+              </div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button
+                type="button"
+                id="copy-btn"
+                class="flex-1 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+              >
+                <svg class="inline h-4 w-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                Copiar resultado
+              </button>
+              <button
+                type="button"
+                id="copy-whatsapp-btn"
+                class="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+              >
+                <svg class="inline h-4 w-4 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.402h-.004a9.87 9.87 0 01-5.031-1.378 3.43 3.43 0 01-.947-2.437 9.86 9.86 0 012.454-8.373 3.43 3.43 0 013.287.68 10.4 10.4 0 012.688 5.102c.097.317.23.533.23.854v.35c0 .377-.087.847-.41 1.33-.299.485-1.215 1.58-2.015 2.273zm12.362-2.647a37.29 37.29 0 00-1.135-.58 3.43 3.43 0 00-2.043-.164 30.39 30.39 0 00-3.63 0 3.43 3.43 0 00-2.444 1.755 37.57 37.57 0 00-2.588 5.69c0 .287.086.71.188.84.102.13.19.35.19.455 0 .245-.325.65-.844 1.064-.52.415-1.443.953-2.36 1.372-.918.418-1.787.476-2.22.252-.39-.21-.752-.614-1.03-1.063-.26-.448-.595-1.248-.688-1.475a16.83 16.83 0 01.287-1.33c.18-.243.58-.626 1.043-1.09.476-.475.82-1.152.82-1.582 0-.394-.13-.752-.298-1.147-.186-.418-.65-1.07-.788-1.218-.138-.149-.51-.328-.808-.455-.298-.127-.835-.372-1.263-.57-.428-.198-1.017-.403-1.69-.403-.507 0-1.097.102-1.61.307-.51.205-.976.58-1.362 1.11-.385.53-.62 1.14-.62 1.71 0 .458.13.845.307 1.19.19.376.65.75 1.07 1.24.418.473.637.956.79 1.28.15.315.15.683.075 1.02-.074.348-.36.987-.655 1.342-.296.355-.67.67-1.1.947-.417.277-.885.48-1.372.606-.488.127-1.207.26-1.87.347-.662.087-1.557-.03-2.167-.372-.61-.343-1.1-.79-1.47-1.393-.37-.604-.52-1.328-.47-1.71.05-.382.34-.726.688-1.03.485-.415 1.31-.787 2.123-.787.56 0 1.05.06 1.473.21.425.15.81.418 1.14.798.33.38.47.88.52 1.206.05.328-.02.81-.15 1.19-.13.376-.39.9-.68 1.24-.29.34-.71.67-1.23.98-.52.31-1.177.544-1.83.68-.653.136-1.538.188-2.2.027-.66-.16-1.26-.547-1.697-1.09-.44-.543-.65-1.206-.65-1.765 0-.715.475-1.32 1.307-1.68.83-.36 1.773-.54 2.86-.54.934 0 1.84.15 2.627.457.785.307 1.44.745 1.94 1.31.5.565.76 1.28.76 2.145 0 .697-.18 1.31-.51 1.816"/></svg>
+                WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formula Explanation -->
+        <section class="mb-12" aria-labelledby="formula-heading">
+          <h2 id="formula-heading" class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6 flex items-center gap-3">
+            <svg class="h-7 w-7 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Fórmula y explicación
+          </h2>
+          <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 sm:p-8">
+            <div class="space-y-6">
+              <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+                <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3">Fórmula del IMC</h3>
+                <div class="font-mono text-sm sm:text-base bg-gray-900 dark:bg-gray-900 text-pink-300 rounded-lg p-4 overflow-x-auto">
+                  IMC = peso (kg) / altura² (m²)
+                </div>
+                <p class="mt-3 text-gray-600 dark:text-gray-300">
+                  Ejemplo: 70 kg y 1,75 m → IMC = 70 / 3,06 = <strong>22,9</strong> (peso normal). El IMC es una medida de referencia poblacional, no un diagnóstico individual.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+                  <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3">Clasificación OMS</h3>
+                  <ul class="space-y-1.5 text-sm text-gray-600 dark:text-gray-300">
+                    <li class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-sky-400 inline-block"></span> Bajo peso: &lt; 18,5</li>
+                    <li class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-green-500 inline-block"></span> Peso normal: 18,5 - 24,9</li>
+                    <li class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-yellow-500 inline-block"></span> Sobrepeso: 25 - 29,9</li>
+                    <li class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-orange-500 inline-block"></span> Obesidad I: 30 - 34,9</li>
+                    <li class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-red-500 inline-block"></span> Obesidad II: 35 - 39,9</li>
+                    <li class="flex items-center gap-2"><span class="w-4 h-4 rounded bg-red-700 inline-block"></span> Obesidad III: ≥ 40</li>
+                  </ul>
+                </div>
+
+                <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+                  <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3">Peso ideal - Fórmula Devine (1974)</h3>
+                  <div class="font-mono text-sm bg-gray-900 dark:bg-gray-900 text-pink-300 rounded-lg p-4 overflow-x-auto">
+                    Hombres: 50 kg + 2,3 × (pulgadas sobre 5 pies)<br />
+                    Mujeres: 45,5 kg + 2,3 × (pulgadas sobre 5 pies)
+                  </div>
+                  <p class="mt-3 text-sm text-gray-600 dark:text-gray-300">
+                    Es la fórmula más usada en medicina para dosificar medicamentos según peso estimado ideal.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-6">
+                <h3 class="font-semibold text-amber-900 dark:text-amber-100 mb-3 flex items-center gap-2">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                  Consideraciones importantes
+                </h3>
+                <ul class="space-y-2 text-sm text-amber-800 dark:text-amber-200">
+                  <li>• El IMC no distingue músculo de grasa: deportistas pueden tener IMC alto sin exceso de grasa.</li>
+                  <li>• No aplica a niños, embarazadas ni personas con edema; usa tablas específicas de crecimiento pediátrico.</li>
+                  <li>• En adultos mayores de 65 años, un IMC entre 23 y 29 puede ser más saludable que el rango estándar.</li>
+                  <li>• El perímetro de cintura (&gt;94 cm hombres, &gt;80 cm mujeres) añade información sobre grasa abdominal y riesgo cardiometabólico.</li>
+                  <li>• Esta herramienta es informativa y no sustituye la valoración de un profesional de la salud.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading" class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6 flex items-center gap-3">
+            <svg class="h-7 w-7 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            Preguntas Frecuentes
+          </h2>
+          <dl class="space-y-4" role="list">
+            {faqSchema.map((faq) => (
+              <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+                <dt class="p-5 bg-gray-50 dark:bg-gray-700/50 cursor-pointer flex items-center gap-3">
+                  <svg class="flex-shrink-0 h-5 w-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 15l7-7 7 7"/></svg>
+                  <span class="font-medium text-gray-900 dark:text-gray-100" itemprop="name">{faq.question}</span>
+                  <svg class="ml-auto h-5 w-5 text-gray-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </dt>
+                <dd class="max-h-0 overflow-hidden transition-all duration-300" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                  <div class="p-5 text-gray-600 dark:text-gray-300 leading-relaxed" itemprop="text">{faq.answer}</div>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <!-- Related Calculators -->
+        <RelatedCalculators currentPath="/calculadora-imc-peso-ideal/" />
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+
+  <script is:inline>
+    const sexInput = document.getElementById('sex');
+    const ageInput = document.getElementById('age');
+    const heightInput = document.getElementById('height');
+    const weightInput = document.getElementById('weight');
+    const calculateBtn = document.getElementById('calculate-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const resultsDiv = document.getElementById('results');
+    const differenceDiv = document.getElementById('difference');
+    const differenceText = document.getElementById('difference-text');
+    const summaryDiv = document.getElementById('summary');
+    const copyBtn = document.getElementById('copy-btn');
+    const copyWhatsAppBtn = document.getElementById('copy-whatsapp-btn');
+
+    function getBmiCategory(imc) {
+      if (imc < 18.5) return { label: 'Bajo peso', color: 'sky' };
+      if (imc < 25) return { label: 'Peso normal', color: 'green' };
+      if (imc < 30) return { label: 'Sobrepeso', color: 'yellow' };
+      if (imc < 35) return { label: 'Obesidad grado I', color: 'orange' };
+      if (imc < 40) return { label: 'Obesidad grado II', color: 'red' };
+      return { label: 'Obesidad grado III', color: 'red' };
+    }
+
+    function calculate() {
+      const sex = sexInput.value;
+      const age = parseFloat(ageInput.value) || 0;
+      const heightCm = parseFloat(heightInput.value) || 0;
+      const weight = parseFloat(weightInput.value) || 0;
+
+      if (age < 18 || age > 120 || heightCm < 120 || heightCm > 230 || weight < 30 || weight > 300) {
+        alert('Por favor, ingresa valores válidos (edad 18-120, altura 120-230 cm, peso 30-300 kg)');
+        return;
+      }
+
+      const heightM = heightCm / 100;
+      const imc = weight / (heightM * heightM);
+      const category = getBmiCategory(imc);
+
+      // Rango saludable (IMC 18.5 - 24.9)
+      const rangeMin = 18.5 * heightM * heightM;
+      const rangeMax = 24.9 * heightM * heightM;
+
+      // Peso ideal Devine
+      const inchesOver5ft = (heightCm - 152.4) / 2.54;
+      const devineBase = sex === 'male' ? 50 : 45.5;
+      const idealWeight = devineBase + 2.3 * Math.max(inchesOver5ft, 0);
+
+      document.getElementById('result-imc').textContent = imc.toFixed(1);
+      document.getElementById('result-category').textContent = category.label;
+      document.getElementById('result-ideal').textContent = idealWeight.toFixed(1) + ' kg';
+      document.getElementById('result-range').textContent = rangeMin.toFixed(1) + ' - ' + rangeMax.toFixed(1) + ' kg';
+
+      // Análisis
+      let diffText;
+      if (imc < 18.5) {
+        const gain = rangeMin - weight;
+        diffText = `Tu IMC indica bajo peso. Para llegar al rango saludable necesitarías ganar aproximadamente <strong>${gain.toFixed(1)} kg</strong>. Te recomendamos consultar con un profesional de la salud para un plan de aumento de peso saludable.`;
+      } else if (imc < 25) {
+        diffText = `¡Tu IMC está dentro del rango saludable! Tu peso (${weight.toFixed(1)} kg) se encuentra entre ${rangeMin.toFixed(1)} y ${rangeMax.toFixed(1)} kg para tu altura. Mantener un estilo de vida activo y una alimentación equilibrada te ayudará a conservarlo.`;
+      } else {
+        const lose = weight - rangeMax;
+        diffText = `Tu IMC indica ${category.label.toLowerCase()}. Para entrar en el rango saludable necesitarías perder aproximadamente <strong>${lose.toFixed(1)} kg</strong> (llegar a ${rangeMax.toFixed(1)} kg). Pequeños cambios sostenibles en alimentación y actividad física son más efectivos que dietas extremas. Consulta a un profesional de la salud para un plan personalizado.`;
+      }
+      differenceText.innerHTML = diffText;
+
+      const diffColors = { green: 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800 text-green-900 dark:text-green-100', yellow: 'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800 text-yellow-900 dark:text-yellow-100', orange: 'bg-orange-50 dark:bg-orange-900/20 border-orange-200 dark:border-orange-800 text-orange-900 dark:text-orange-100', red: 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800 text-red-900 dark:text-red-100', sky: 'bg-sky-50 dark:bg-sky-900/20 border-sky-200 dark:border-sky-800 text-sky-900 dark:text-sky-100' };
+      differenceDiv.className = 'hidden mt-4 rounded-xl border p-6 ' + diffColors[category.color].replace('hidden ', '');
+
+      document.getElementById('summary-formula').textContent = `IMC = ${weight.toFixed(1)} / ${(heightM * heightM).toFixed(2)}`;
+      document.getElementById('summary-height-m').textContent = heightM.toFixed(2) + ' m';
+      document.getElementById('summary-imc').textContent = imc.toFixed(1);
+      document.getElementById('summary-category').textContent = category.label;
+      document.getElementById('summary-to-range').textContent = imc < 18.5 ? `+${(rangeMin - weight).toFixed(1)} kg` : imc > 24.9 ? `-${(weight - rangeMax).toFixed(1)} kg` : 'Ya estás en el rango ✓';
+
+      resultsDiv.classList.remove('hidden');
+      differenceDiv.classList.remove('hidden');
+      summaryDiv.classList.remove('hidden');
+      resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      window.lastCalculation = { sex, age, heightCm, weight, imc: imc.toFixed(1), category: category.label, idealWeight: idealWeight.toFixed(1), rangeMin: rangeMin.toFixed(1), rangeMax: rangeMax.toFixed(1) };
+    }
+
+    function clearAll() {
+      sexInput.value = 'male';
+      ageInput.value = '30';
+      heightInput.value = '175';
+      weightInput.value = '70';
+      resultsDiv.classList.add('hidden');
+      differenceDiv.classList.add('hidden');
+      summaryDiv.classList.add('hidden');
+      window.lastCalculation = null;
+      ageInput.focus();
+    }
+
+    function copyResult() {
+      const c = window.lastCalculation;
+      if (!c) return;
+
+      const text = `⚖️ Calculadora de IMC y Peso Ideal - Resultados
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+👤 ${c.sex === 'male' ? 'Hombre' : 'Mujer'}, ${c.age} años
+📏 Altura: ${c.heightCm} cm
+⚖️ Peso: ${c.weight} kg
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊 IMC: ${c.imc} → ${c.category}
+🎯 Peso ideal (Devine): ${c.idealWeight} kg
+✅ Rango saludable: ${c.rangeMin} - ${c.rangeMax} kg
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔗 portal-calculadoras.tovalentin03.workers.dev/calculadora-imc-peso-ideal/`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<svg class="inline h-4 w-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> ¡Copiado!';
+        copyBtn.classList.remove('bg-primary-600', 'hover:bg-primary-700');
+        copyBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+        setTimeout(() => {
+          copyBtn.innerHTML = originalText;
+          copyBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+          copyBtn.classList.add('bg-primary-600', 'hover:bg-primary-700');
+        }, 2000);
+      });
+    }
+
+    function copyWhatsApp() {
+      const c = window.lastCalculation;
+      if (!c) return;
+
+      const text = `⚖️ *Calculadora de IMC y Peso Ideal*
+
+👤 ${c.sex === 'male' ? 'Hombre' : 'Mujer'}, ${c.age} años
+📏 *Altura:* ${c.heightCm} cm
+⚖️ *Peso:* ${c.weight} kg
+
+📊 *IMC:* ${c.imc} → ${c.category}
+🎯 *Peso ideal (Devine):* ${c.idealWeight} kg
+✅ *Rango saludable:* ${c.rangeMin} - ${c.rangeMax} kg
+
+🔗 portal-calculadoras.tovalentin03.workers.dev/calculadora-imc-peso-ideal/`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = copyWhatsAppBtn.innerHTML;
+        copyWhatsAppBtn.innerHTML = '<svg class="inline h-4 w-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> ¡Copiado para WhatsApp!';
+        copyWhatsAppBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+        copyWhatsAppBtn.classList.add('bg-primary-600', 'hover:bg-primary-700');
+        setTimeout(() => {
+          copyWhatsAppBtn.innerHTML = originalText;
+          copyWhatsAppBtn.classList.remove('bg-primary-600', 'hover:bg-primary-700');
+          copyWhatsAppBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+        }, 2000);
+      });
+    }
+
+    calculateBtn.addEventListener('click', calculate);
+    clearBtn.addEventListener('click', clearAll);
+    copyBtn.addEventListener('click', copyResult);
+    copyWhatsAppBtn.addEventListener('click', copyWhatsApp);
+
+    [ageInput, heightInput, weightInput].forEach(input => {
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') calculate(); });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('[itemprop="mainEntity"] dt').forEach(dt => {
+      dt.setAttribute('tabindex', '0');
+      dt.setAttribute('role', 'button');
+      dt.setAttribute('aria-expanded', 'false');
+      dt.addEventListener('click', () => {
+        const dd = dt.nextElementSibling;
+        const isOpen = dt.parentElement.classList.contains('open');
+        dt.parentElement.classList.toggle('open');
+        dt.setAttribute('aria-expanded', (!isOpen).toString());
+        dd.style.maxHeight = !isOpen ? dd.scrollHeight + 'px' : '0';
+      });
+      dt.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dt.click(); }
+      });
+    });
+
+    calculate();
+  </script>
+</BaseLayout>

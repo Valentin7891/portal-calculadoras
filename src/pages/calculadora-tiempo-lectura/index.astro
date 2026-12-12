@@ -1,0 +1,473 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import RelatedCalculators from '../../components/RelatedCalculators.astro';
+
+const SITE_URL = 'https://portal-calculadoras.tovalentin03.workers.dev';
+const PAGE_URL = `${SITE_URL}/calculadora-tiempo-lectura/`;
+
+const faqSchema = [
+  {
+    question: '¿Cómo se calcula el tiempo de lectura de un texto?',
+    answer: 'La fórmula básica es: Tiempo (minutos) = Cantidad de palabras ÷ Velocidad de lectura (palabras por minuto, PPM). Por ejemplo, un texto de 1.000 palabras leído a 200 PPM lleva: 1.000 ÷ 200 = 5 minutos. La velocidad promedio de un adulto en lectura silenciosa es de 200-250 PPM en español.',
+  },
+  {
+    question: '¿Cuál es la velocidad de lectura promedio?',
+    answer: 'Lectura silenciosa en español: adulto promedio 200-250 PPM; lector rápido 300-400 PPM; lectura en voz alta 150-160 PPM; lectura profunda/estudio 100-150 PPM (con comprensión máxima). Los niños leen más lento (100-150 PPM según edad) y la velocidad varía según la complejidad del texto.',
+  },
+  {
+    question: '¿Cuántas palabras tiene una página promedio?',
+    answer: 'Depende del formato: página de libro impreso ≈ 250-300 palabras; página de novela (formato bolsillo) ≈ 300 palabras; página A4 a doble espacio ≈ 250 palabras; página A4 a espacio sencillo ≈ 500 palabras; post de blog típico ≈ 800-1.200 palabras; artículo académico ≈ 4.000-8.000 palabras.',
+  },
+  {
+    question: '¿Por qué los blogs muestran "X min de lectura"?',
+    answer: 'Es una métrica popularizada por Medium (usando 265 PPM) que ayuda al lector a decidir si tiene tiempo para leer el artículo. Los estudios muestran que mostrar el tiempo de lectura aumenta el engagement y reduce la tasa de rebote. WordPress y muchos CMS calculan automáticamente con ~200-250 PPM.',
+  },
+];
+---
+
+<BaseLayout
+  title="Calculadora de Tiempo de Lectura - Palabras a Minutos | Calculadoras Prácticas"
+  description="Calcula cuánto tiempo lleva leer un texto al instante. Pega el texto o ingresa la cantidad de palabras: obtén el tiempo de lectura según tu velocidad (PPM), el conteo de palabras, caracteres, frases y páginas equivalentes. Gratis, privado e instantáneo."
+  canonicalURL={PAGE_URL}
+  faqSchema={faqSchema}
+  calculatorName="Calculadora de Tiempo de Lectura"
+  calculatorDescription="Calcula el tiempo estimado de lectura de un texto según velocidad de lectura en palabras por minuto"
+  calculatorCategory="Estudio y Productividad"
+  calculatorApplicationCategory="UtilitiesApplication"
+  calculatorOperatingSystem="Web"
+  calculatorOffersPrice="0"
+  calculatorOffersCurrency="EUR"
+>
+  <Header currentPath="/calculadora-tiempo-lectura/" />
+
+  <main class="flex-1">
+    <article class="py-12 sm:py-16 lg:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <!-- Breadcrumb -->
+        <nav class="mb-8 text-sm" aria-label="Ruta de navegación">
+          <ol class="flex items-center gap-2 text-gray-500 dark:text-gray-400">
+            <li><a href="/" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Inicio</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/#categorias" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Estudio y Productividad</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="text-gray-900 dark:text-gray-100 font-medium" aria-current="page">Tiempo de Lectura</li>
+          </ol>
+        </nav>
+
+        <!-- Header -->
+        <header class="mb-10 text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 text-sm font-medium mb-4">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Estudio y Productividad
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-gray-100 mb-4">Calculadora de Tiempo de Lectura</h1>
+          <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+            Pega tu texto y descubre al instante cuánto tiempo lleva leerlo: palabras, caracteres, frases, páginas equivalentes y minutos según tu velocidad.
+          </p>
+        </header>
+
+        <!-- Calculator Card -->
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm p-6 sm:p-8 mb-8">
+          <!-- Inputs -->
+          <div class="space-y-6 mb-8">
+            <div>
+              <label for="text" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Pega tu texto aquí (opcional)</label>
+              <textarea
+                id="text"
+                rows="6"
+                placeholder="Pega aquí el artículo, ensayo, capítulo o texto que quieres analizar…"
+                class="w-full px-4 py-3 text-base bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow resize-y"
+              ></textarea>
+              <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Todo el procesamiento ocurre en tu navegador: tu texto nunca sale de tu dispositivo.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="manual-words" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">…o ingresa la cantidad de palabras</label>
+                <input
+                  type="number"
+                  id="manual-words"
+                  min="1"
+                  max="1000000"
+                  step="1"
+                  placeholder="Ej: 1500"
+                  class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+                />
+                <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Si pegas texto, este campo se ignora. Útil si solo sabes el número de palabras.</p>
+              </div>
+              <div>
+                <label for="wpm" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Velocidad de lectura</label>
+                <select
+                  id="wpm"
+                  class="w-full px-4 py-3 text-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-shadow"
+                >
+                  <option value="100">100 PPM · Estudio profundo</option>
+                  <option value="150">150 PPM · Voz alta / lectura lenta</option>
+                  <option value="200" selected>200 PPM · Adulto promedio</option>
+                  <option value="250">250 PPM · Lector habitual</option>
+                  <option value="300">300 PPM · Lector rápido</option>
+                  <option value="400">400 PPM · Lectura velocista</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-4 mb-8">
+            <button
+              type="button"
+              id="calculate-btn"
+              class="flex-1 px-6 py-4 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+            >
+              <svg class="inline h-5 w-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Calcular
+            </button>
+            <button
+              type="button"
+              id="clear-btn"
+              class="flex-1 px-6 py-4 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+            >
+              <svg class="inline h-5 w-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Limpiar
+            </button>
+          </div>
+
+          <!-- Main Result -->
+          <div id="results" class="hidden" role="region" aria-label="Resultados del cálculo" aria-live="polite">
+            <div class="bg-gradient-to-br from-teal-500 to-cyan-600 rounded-xl p-8 text-white text-center mb-4">
+              <div class="text-sm font-medium opacity-90 mb-2">Tiempo de lectura</div>
+              <div id="result-time" class="text-4xl sm:text-5xl font-bold mb-2">0 min</div>
+              <div id="result-words" class="text-lg opacity-90">0 palabras a 200 PPM</div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4">
+              <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4 text-center border border-gray-200 dark:border-gray-600">
+                <div class="text-2xl font-bold text-gray-900 dark:text-gray-100" id="stat-words">0</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">Palabras</div>
+              </div>
+              <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4 text-center border border-gray-200 dark:border-gray-600">
+                <div class="text-2xl font-bold text-gray-900 dark:text-gray-100" id="stat-chars">0</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">Caracteres</div>
+              </div>
+              <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4 text-center border border-gray-200 dark:border-gray-600">
+                <div class="text-2xl font-bold text-gray-900 dark:text-gray-100" id="stat-sentences">0</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">Frases</div>
+              </div>
+              <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4 text-center border border-gray-200 dark:border-gray-600">
+                <div class="text-2xl font-bold text-gray-900 dark:text-gray-100" id="stat-pages">0</div>
+                <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">Páginas (300 pal.)</div>
+              </div>
+            </div>
+
+            <!-- Speed comparison -->
+            <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+              <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-4">Comparación por velocidad de lectura</h3>
+              <div class="space-y-2" id="speed-comparison"></div>
+            </div>
+
+            <!-- Summary + copy -->
+            <div class="mt-6 flex gap-2">
+              <button
+                type="button"
+                id="copy-btn"
+                class="flex-1 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+              >
+                <svg class="inline h-4 w-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                Copiar resultado
+              </button>
+              <button
+                type="button"
+                id="copy-whatsapp-btn"
+                class="flex-1 px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800"
+              >
+                <svg class="inline h-4 w-4 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.402h-.004a9.87 9.87 0 01-5.031-1.378 3.43 3.43 0 01-.947-2.437 9.86 9.86 0 012.454-8.373 3.43 3.43 0 013.287.68 10.4 10.4 0 012.688 5.102c.097.317.23.533.23.854v.35c0 .377-.087.847-.41 1.33-.299.485-1.215 1.58-2.015 2.273zm12.362-2.647a37.29 37.29 0 00-1.135-.58 3.43 3.43 0 00-2.043-.164 30.39 30.39 0 00-3.63 0 3.43 3.43 0 00-2.444 1.755 37.57 37.57 0 00-2.588 5.69c0 .287.086.71.188.84.102.13.19.35.19.455 0 .245-.325.65-.844 1.064-.52.415-1.443.953-2.36 1.372-.918.418-1.787.476-2.22.252-.39-.21-.752-.614-1.03-1.063-.26-.448-.595-1.248-.688-1.475a16.83 16.83 0 01.287-1.33c.18-.243.58-.626 1.043-1.09.476-.475.82-1.152.82-1.582 0-.394-.13-.752-.298-1.147-.186-.418-.65-1.07-.788-1.218-.138-.149-.51-.328-.808-.455-.298-.127-.835-.372-1.263-.57-.428-.198-1.017-.403-1.69-.403-.507 0-1.097.102-1.61.307-.51.205-.976.58-1.362 1.11-.385.53-.62 1.14-.62 1.71 0 .458.13.845.307 1.19.19.376.65.75 1.07 1.24.418.473.637.956.79 1.28.15.315.15.683.075 1.02-.074.348-.36.987-.655 1.342-.296.355-.67.67-1.1.947-.417.277-.885.48-1.372.606-.488.127-1.207.26-1.87.347-.662.087-1.557-.03-2.167-.372-.61-.343-1.1-.79-1.47-1.393-.37-.604-.52-1.328-.47-1.71.05-.382.34-.726.688-1.03.485-.415 1.31-.787 2.123-.787.56 0 1.05.06 1.473.21.425.15.81.418 1.14.798.33.38.47.88.52 1.206.05.328-.02.81-.15 1.19-.13.376-.39.9-.68 1.24-.29.34-.71.67-1.23.98-.52.31-1.177.544-1.83.68-.653.136-1.538.188-2.2.027-.66-.16-1.26-.547-1.697-1.09-.44-.543-.65-1.206-.65-1.765 0-.715.475-1.32 1.307-1.68.83-.36 1.773-.54 2.86-.54.934 0 1.84.15 2.627.457.785.307 1.44.745 1.94 1.31.5.565.76 1.28.76 2.145 0 .697-.18 1.31-.51 1.816"/></svg>
+                WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formula Explanation -->
+        <section class="mb-12" aria-labelledby="formula-heading">
+          <h2 id="formula-heading" class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6 flex items-center gap-3">
+            <svg class="h-7 w-7 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Fórmula y explicación
+          </h2>
+          <div class="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 sm:p-8">
+            <div class="space-y-6">
+              <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+                <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3">Fórmula del tiempo de lectura</h3>
+                <div class="font-mono text-sm sm:text-base bg-gray-900 dark:bg-gray-900 text-teal-300 rounded-lg p-4 overflow-x-auto">
+                  Tiempo (min) = Palabras ÷ Velocidad (PPM)
+                </div>
+                <p class="mt-3 text-gray-600 dark:text-gray-300">
+                  Ejemplo: 1.500 palabras a 200 PPM → 1.500 ÷ 200 = <strong>7,5 minutos</strong> (≈ 8 min redondeado). PPM = palabras por minuto.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+                  <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3">Velocidades de referencia (PPM)</h3>
+                  <ul class="space-y-1.5 text-sm text-gray-600 dark:text-gray-300">
+                    <li>• <strong>100 PPM:</strong> estudio profundo, textos técnicos</li>
+                    <li>• <strong>150 PPM:</strong> lectura en voz alta</li>
+                    <li>• <strong>200 PPM:</strong> adulto promedio (silenciosa)</li>
+                    <li>• <strong>250 PPM:</strong> lector habitual (Medium usa 265)</li>
+                    <li>• <strong>300 PPM:</strong> lector rápido</li>
+                    <li>• <strong>400+ PPM:</strong> lectura velocista (comprensión reducida)</li>
+                  </ul>
+                </div>
+
+                <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-200 dark:border-gray-600">
+                  <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-3">Equivalencias útiles</h3>
+                  <ul class="space-y-1.5 text-sm text-gray-600 dark:text-gray-300">
+                    <li>• 1 página de libro ≈ 250-300 palabras</li>
+                    <li>• Post de blog típico ≈ 800-1.200 palabras</li>
+                    <li>• Tesis de grado ≈ 15.000-25.000 palabras</li>
+                    <li>• Novela promedio ≈ 80.000-100.000 palabras</li>
+                    <li>• Tweet ≈ 30 palabras · Mail ≈ 150 palabras</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-6">
+                <h3 class="font-semibold text-amber-900 dark:text-amber-100 mb-3 flex items-center gap-2">
+                  <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                  Consideraciones importantes
+                </h3>
+                <ul class="space-y-2 text-sm text-amber-800 dark:text-amber-200">
+                  <li>• La velocidad varía según la complejidad del texto: un texto técnico o con vocabulario difícil se lee 30-50% más lento.</li>
+                  <li>• El conteo de palabras de esta calculadora separa por espacios: fórmulas, tablas y código pueden alterar el resultado.</li>
+                  <li>• El tiempo estimado no incluye pausas, subrayado, relectura ni comprensión activa: para estudio, usa 100-150 PPM.</li>
+                  <li>• Tu texto se procesa 100% en tu navegador: no se envía a ningún servidor.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading" class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6 flex items-center gap-3">
+            <svg class="h-7 w-7 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            Preguntas Frecuentes
+          </h2>
+          <dl class="space-y-4" role="list">
+            {faqSchema.map((faq) => (
+              <div class="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
+                <dt class="p-5 bg-gray-50 dark:bg-gray-700/50 cursor-pointer flex items-center gap-3">
+                  <svg class="flex-shrink-0 h-5 w-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 15l7-7 7 7"/></svg>
+                  <span class="font-medium text-gray-900 dark:text-gray-100" itemprop="name">{faq.question}</span>
+                  <svg class="ml-auto h-5 w-5 text-gray-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                </dt>
+                <dd class="max-h-0 overflow-hidden transition-all duration-300" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                  <div class="p-5 text-gray-600 dark:text-gray-300 leading-relaxed" itemprop="text">{faq.answer}</div>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <!-- Related Calculators -->
+        <RelatedCalculators currentPath="/calculadora-tiempo-lectura/" />
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+
+  <script is:inline>
+    const textInput = document.getElementById('text');
+    const manualWordsInput = document.getElementById('manual-words');
+    const wpmInput = document.getElementById('wpm');
+    const calculateBtn = document.getElementById('calculate-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const resultsDiv = document.getElementById('results');
+    const copyBtn = document.getElementById('copy-btn');
+    const copyWhatsAppBtn = document.getElementById('copy-whatsapp-btn');
+
+    const SPEEDS = [
+      { wpm: 100, label: 'Estudio profundo' },
+      { wpm: 150, label: 'Voz alta' },
+      { wpm: 200, label: 'Adulto promedio' },
+      { wpm: 250, label: 'Lector habitual' },
+      { wpm: 300, label: 'Lector rápido' },
+      { wpm: 400, label: 'Velocista' },
+    ];
+
+    function fmt(n) { return Math.round(n).toLocaleString('es-AR'); }
+
+    function formatDuration(minutes) {
+      if (minutes < 1) return Math.round(minutes * 60) + ' seg';
+      if (minutes < 60) {
+        const m = Math.round(minutes);
+        return m + ' min';
+      }
+      const h = Math.floor(minutes / 60);
+      const m = Math.round(minutes % 60);
+      return m > 0 ? `${h} h ${m} min` : `${h} h`;
+    }
+
+    function countWords(text) {
+      const trimmed = text.trim();
+      if (!trimmed) return 0;
+      return trimmed.split(/\s+/).filter(Boolean).length;
+    }
+
+    function calculate() {
+      const text = textInput.value;
+      let words = 0;
+      let fromText = false;
+
+      if (text.trim()) {
+        words = countWords(text);
+        fromText = true;
+      } else if (manualWordsInput.value) {
+        words = parseInt(manualWordsInput.value) || 0;
+      }
+
+      if (words <= 0) {
+        alert('Pega un texto o ingresa la cantidad de palabras');
+        return;
+      }
+
+      const wpm = parseInt(wpmInput.value);
+      const minutes = words / wpm;
+
+      document.getElementById('result-time').textContent = formatDuration(minutes);
+      document.getElementById('result-words').textContent = fmt(words) + ' palabras a ' + wpm + ' PPM';
+
+      let chars = 0, sentences = 0;
+      if (fromText) {
+        chars = text.length;
+        sentences = (text.match(/[.!?…]+(\s|$)/g) || []).length || (text.trim() ? 1 : 0);
+      } else {
+        chars = Math.round(words * 5.8); // average Spanish word ≈ 5.8 chars with space
+        sentences = Math.max(Math.round(words / 15), 1);
+      }
+
+      document.getElementById('stat-words').textContent = fmt(words);
+      document.getElementById('stat-chars').textContent = fmt(chars);
+      document.getElementById('stat-sentences').textContent = fmt(sentences);
+      document.getElementById('stat-pages').textContent = (words / 300).toFixed(1).replace('.', ',');
+
+      // Speed comparison bars
+      const maxMinutes = words / 100;
+      document.getElementById('speed-comparison').innerHTML = SPEEDS.map(s => {
+        const m = words / s.wpm;
+        const pct = (m / maxMinutes) * 100;
+        const isCurrent = s.wpm === wpm;
+        return `
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="${isCurrent ? 'font-bold text-teal-600 dark:text-teal-400' : 'text-gray-500 dark:text-gray-400'}">${s.label} (${s.wpm} PPM)${isCurrent ? ' ← tu velocidad' : ''}</span>
+              <span class="font-medium text-gray-900 dark:text-gray-100">${formatDuration(m)}</span>
+            </div>
+            <div class="h-2 rounded-full bg-gray-200 dark:bg-gray-600 overflow-hidden">
+              <div class="h-full rounded-full ${isCurrent ? 'bg-teal-500' : 'bg-gray-400 dark:bg-gray-500'}" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      resultsDiv.classList.remove('hidden');
+      resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      window.lastCalculation = { words, wpm, minutes };
+    }
+
+    function clearAll() {
+      textInput.value = '';
+      manualWordsInput.value = '';
+      wpmInput.value = '200';
+      resultsDiv.classList.add('hidden');
+      window.lastCalculation = null;
+      textInput.focus();
+    }
+
+    function copyResult() {
+      const c = window.lastCalculation;
+      if (!c) return;
+
+      const text = `📖 Calculadora de Tiempo de Lectura - Resultados
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📝 Palabras: ${fmt(c.words)}
+⚡ Velocidad: ${c.wpm} PPM
+⏱️ Tiempo de lectura: ${formatDuration(c.minutes)}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔗 portal-calculadoras.tovalentin03.workers.dev/calculadora-tiempo-lectura/`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<svg class="inline h-4 w-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> ¡Copiado!';
+        copyBtn.classList.remove('bg-primary-600', 'hover:bg-primary-700');
+        copyBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+        setTimeout(() => {
+          copyBtn.innerHTML = originalText;
+          copyBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+          copyBtn.classList.add('bg-primary-600', 'hover:bg-primary-700');
+        }, 2000);
+      });
+    }
+
+    function copyWhatsApp() {
+      const c = window.lastCalculation;
+      if (!c) return;
+
+      const text = `📖 *Calculadora de Tiempo de Lectura*
+
+📝 *Palabras:* ${fmt(c.words)}
+⚡ *Velocidad:* ${c.wpm} PPM
+⏱️ *Tiempo de lectura:* ${formatDuration(c.minutes)}
+
+🔗 portal-calculadoras.tovalentin03.workers.dev/calculadora-tiempo-lectura/`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = copyWhatsAppBtn.innerHTML;
+        copyWhatsAppBtn.innerHTML = '<svg class="inline h-4 w-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> ¡Copiado para WhatsApp!';
+        copyWhatsAppBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+        copyWhatsAppBtn.classList.add('bg-primary-600', 'hover:bg-primary-700');
+        setTimeout(() => {
+          copyWhatsAppBtn.innerHTML = originalText;
+          copyWhatsAppBtn.classList.remove('bg-primary-600', 'hover:bg-primary-700');
+          copyWhatsAppBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+        }, 2000);
+      });
+    }
+
+    calculateBtn.addEventListener('click', calculate);
+    clearBtn.addEventListener('click', clearAll);
+    copyBtn.addEventListener('click', copyResult);
+    copyWhatsAppBtn.addEventListener('click', copyWhatsApp);
+
+    // Live word count while typing (debounced calculate)
+    let typingTimer;
+    textInput.addEventListener('input', () => {
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(calculate, 600);
+    });
+    wpmInput.addEventListener('change', () => { if (window.lastCalculation) calculate(); });
+
+    manualWordsInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') calculate(); });
+
+    // FAQ accordion
+    document.querySelectorAll('[itemprop="mainEntity"] dt').forEach(dt => {
+      dt.setAttribute('tabindex', '0');
+      dt.setAttribute('role', 'button');
+      dt.setAttribute('aria-expanded', 'false');
+      dt.addEventListener('click', () => {
+        const dd = dt.nextElementSibling;
+        const isOpen = dt.parentElement.classList.contains('open');
+        dt.parentElement.classList.toggle('open');
+        dt.setAttribute('aria-expanded', (!isOpen).toString());
+        dd.style.maxHeight = !isOpen ? dd.scrollHeight + 'px' : '0';
+      });
+      dt.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dt.click(); }
+      });
+    });
+  </script>
+</BaseLayout>
