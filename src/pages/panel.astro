@@ -1,0 +1,345 @@
+---
+// Panel de Control privado — excluido de SEO y sitemap
+// Contraseña por defecto: admin2026 (cambiar en PANEL_PASSWORD abajo)
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const PANEL_PASSWORD = 'admin2026';
+
+// ⚠️ Esta página está EXCLUIDA de SEO: noindex + nofollow, fuera del sitemap y robots.txt
+
+// Datos reales de las 10 calculadoras del portal (desde index.astro)
+const calculadoras = [
+  { nombre: 'Interés Compuesto', ruta: '/calculadora-interes-compuesto/', categoria: 'Matemáticas y Finanzas', cpc: 'Alto', potencial: 'Alto CPC — finanzas personales, leads valiosos para bancos/fintech', color: 'emerald' },
+  { nombre: 'Aguinaldo y Sueldo', ruta: '/calculadora-aguinaldo-sueldo/', categoria: 'Trabajo y Freelance', cpc: 'Alto', potencial: 'Alto CPC — búsquedas laborales/salariales con intención comercial', color: 'emerald' },
+  { nombre: 'Cuotas vs Contado', ruta: '/calculadora-cuotas-vs-contado/', categoria: 'Compras Inteligentes', cpc: 'Alto', potencial: 'Alto CPC — decisión de compra financiera, alto valor por click', color: 'emerald' },
+  { nombre: 'Tarifa Freelancer', ruta: '/calculadora-tarifa-freelancer/', categoria: 'Trabajo y Freelance', cpc: 'Alto', potencial: 'Alto CPC — freelancers calculando precios, audiencia comercial', color: 'emerald' },
+  { nombre: 'Calorías y Macros', ruta: '/calculadora-calorias-macros/', categoria: 'Salud', cpc: 'Medio', potencial: 'Medio CPC — tráfico con intención de compra (suplementos, dietas)', color: 'amber' },
+  { nombre: 'IMC y Peso Ideal', ruta: '/calculadora-imc-peso-ideal/', categoria: 'Salud', cpc: 'Medio', potencial: 'Medio CPC — alto volumen de búsquedas recurrentes', color: 'amber' },
+  { nombre: 'Consumo Eléctrico', ruta: '/calculadora-consumo-electrico/', categoria: 'Hogar y Energía', cpc: 'Medio', potencial: 'Medio CPC — hogares optimizando facturas, estacional', color: 'amber' },
+  { nombre: 'Porcentajes y Descuentos', ruta: '/calculadora-porcentajes-descuentos/', categoria: 'Matemáticas y Finanzas', cpc: 'Masivo', potencial: 'Tráfico Masivo — búsquedas educativas gigantes, monetizar por volumen', color: 'sky' },
+  { nombre: 'Tiempo de Lectura', ruta: '/calculadora-tiempo-lectura/', categoria: 'Estudio y Productividad', cpc: 'Masivo', potencial: 'Tráfico Masivo — estudiantes y bloggers, volumen constante', color: 'sky' },
+  { nombre: 'Asado y Eventos', ruta: '/calculadora-asado-y-eventos/', categoria: 'Eventos y Ocio', cpc: 'Masivo', potencial: 'Tráfico Masivo — picos estacionales (fiestas, vacaciones)', color: 'sky' },
+];
+
+const categoriesMap = {};
+calculadoras.forEach((c) => {
+  categoriesMap[c.categoria] = (categoriesMap[c.categoria] || 0) + 1;
+});
+const categoriasResumen = Object.entries(categoriesMap).map(([cat, cant]) => ({ cat, cant }));
+
+const checklistItems = [
+  'Página de Política de Privacidad publicada',
+  'Página de Términos y Condiciones publicada',
+  'Página de Contacto publicada',
+  'Primeras 100 visitas orgánicas mensuales',
+  'Solicitud de AdSense enviada y aprobada',
+];
+
+const metasExternos = [
+  { nombre: 'Cloudflare Analytics', url: 'https://dash.cloudflare.com', icono: '📊', desc: 'Métricas reales de tráfico' },
+  { nombre: 'Search Console', url: 'https://search.google.com/search-console', icono: '🔍', desc: 'Posiciones y clics en Google' },
+  { nombre: 'Google AdSense', url: 'https://adsense.google.com', icono: '💰', desc: 'Ingresos publicitarios' },
+  { nombre: 'PageSpeed Insights', url: 'https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fportal-calculadoras.tovalentin03.workers.dev%2F', icono: '⚡', desc: 'Velocidad del sitio' },
+];
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Panel de Control — Portal Calculadoras</title>
+    <style is:inline>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; padding: 2rem 1rem; }
+      .container { max-width: 1200px; margin: 0 auto; }
+      .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+      .card h2 { color: #38bdf8; font-size: 1.15rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+      .grid { display: grid; gap: 1rem; }
+      .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+      .stat { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 1rem; }
+      .stat .label { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+      .stat .value { font-size: 1.6rem; font-weight: 700; color: #38bdf8; margin-top: 0.25rem; }
+      .badge { display: inline-flex; align-items: center; gap: 0.35rem; background: #064e3b; color: #6ee7b7; padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+      .badge.gray { background: #1e293b; color: #94a3b8; border: 1px solid #334155; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid #334155; font-size: 0.9rem; }
+      th { color: #94a3b8; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+      a { color: #38bdf8; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      input[type="number"], input[type="text"] { background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #e2e8f0; padding: 0.5rem 0.75rem; width: 100%; font-size: 0.95rem; }
+      input[type="range"] { width: 100%; accent-color: #38bdf8; }
+      label { display: block; font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.4rem; font-weight: 600; }
+      button { background: #38bdf8; color: #0f172a; border: none; border-radius: 8px; padding: 0.6rem 1.2rem; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
+      button.ghost { background: transparent; border: 1px solid #334155; color: #94a3b8; }
+      button.ghost:hover { border-color: #38bdf8; color: #38bdf8; }
+      .btn-ext { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 1rem; cursor: pointer; transition: all 0.15s; text-align: center; }
+      .btn-ext:hover { border-color: #38bdf8; transform: translateY(-2px); }
+      .btn-ext .icono { font-size: 1.8rem; }
+      .btn-ext .nombre { font-weight: 700; color: #e2e8f0; font-size: 0.9rem; }
+      .btn-ext .desc { font-size: 0.75rem; color: #94a3b8; }
+      .meta-item { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #334155; font-size: 0.9rem; }
+      .check-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid #334155; cursor: pointer; }
+      .check-item input { width: 18px; height: 18px; accent-color: #10b981; cursor: pointer; }
+      .check-item.done span { text-decoration: line-through; color: #64748b; }
+      .progress-wrap { background: #0f172a; border-radius: 999px; height: 22px; overflow: hidden; position: relative; margin-top: 0.4rem; }
+      .progress-bar { height: 100%; background: linear-gradient(90deg, #10b981, #38bdf8); transition: width 0.4s; display: flex; align-items: center; justify-content: flex-end; padding-right: 0.6rem; font-size: 0.7rem; color: #0f172a; font-weight: 800; }
+      .goal-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: #94a3b8; margin-top: 0.3rem; }
+      .tag { padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+      .tag.alto { background: #064e3b; color: #6ee7b7; }
+      .tag.medio { background: #78350f; color: #fcd34d; }
+      .tag.masivo { background: #0c4a6e; color: #7dd3fc; }
+      /* Lock screen */
+      #lockscreen { position: fixed; inset: 0; background: #0f172a; display: flex; align-items: center; justify-content: center; z-index: 100; }
+      .lock-box { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 2.5rem; width: 100%; max-width: 380px; text-align: center; }
+      .lock-box h1 { font-size: 1.3rem; margin-bottom: 0.5rem; color: #e2e8f0; }
+      .lock-box p { font-size: 0.85rem; color: #94a3b8; margin-bottom: 1.5rem; }
+      .lock-box input { text-align: center; font-size: 1.1rem; letter-spacing: 0.15em; margin-bottom: 1rem; }
+      .error { color: #f87171; font-size: 0.8rem; margin-top: 0.75rem; display: none; }
+      .section-title { font-size: 0.8rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; margin: 1.5rem 0 0.5rem; }
+    </style>
+  </head>
+  <body>
+    <!-- Pantalla de bloqueo -->
+    <div id="lockscreen">
+      <div class="lock-box">
+        <h1>🔒 Panel de Control</h1>
+        <p>Acceso restringido al dueño del sitio</p>
+        <input type="password" id="pwd" placeholder="Contraseña" autocomplete="off" />
+        <button onclick="tryLogin()">Entrar</button>
+        <div class="error" id="error">Contraseña incorrecta. Intentá de nuevo.</div>
+      </div>
+    </div>
+
+    <!-- Panel principal -->
+    <div class="container" id="dashboard" style="display:none;">
+      <header style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <h1 style="font-size:1.6rem;">📈 Panel de Control</h1>
+          <p style="color:#94a3b8; font-size:0.85rem;">portal-calculadoras.tovalentin03.workers.dev — privado, no indexado</p>
+        </div>
+        <button class="ghost" onclick="logout()">Cerrar sesión</button>
+      </header>
+
+      <!-- Resumen del portal -->
+      <div class="card">
+        <h2>🗂️ Resumen del Portal</h2>
+        <div class="grid grid-4">
+          <div class="stat"><div class="label">Calculadoras publicadas</div><div class="value">10</div></div>
+          {categoriasResumen.map(({ cat, cant }) => (
+            <div class="stat"><div class="label">{cat}</div><div class="value">{cant}</div></div>
+          ))}
+        </div>
+        <div class="section-title">Estado técnico</div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <span class="badge">✓ Sitemap activo</span>
+          <span class="badge">✓ Schema JSON-LD activo</span>
+          <span class="badge">✓ Cloudflare Web Analytics activo</span>
+          <span class="badge">✓ SSL / Cloudflare Workers</span>
+          <span class="badge gray">🔓 Esta página: noindex, nofollow</span>
+        </div>
+      </div>
+
+      <!-- Proyector de ingresos -->
+      <div class="card">
+        <h2>💸 Proyector de Ingresos (AdSense + Afiliados)</h2>
+        <div class="grid grid-2">
+          <div>
+            <label for="visitas">Visitas diarias actuales</label>
+            <input type="number" id="visitas" value="100" min="0" oninput="calc()" />
+            <label for="crecimiento" style="margin-top:1rem;">Crecimiento mensual estimado: <span id="crecLabel" style="color:#38bdf8;">10%</span></label>
+            <input type="range" id="crecimiento" min="0" max="50" value="10" oninput="calc()" />
+            <label for="rpm" style="margin-top:1rem;">RPM promedio (USD / 1000 visitas)</label>
+            <input type="number" id="rpm" value="3" min="0" step="0.1" oninput="calc()" />
+            <div style="display:flex; gap:0.4rem; margin-top:0.5rem; flex-wrap:wrap;">
+              <button class="ghost" onclick="setRpm(1.5)">Latam ~$1.50</button>
+              <button class="ghost" onclick="setRpm(3)">Mixto ~$3.00</button>
+              <button class="ghost" onclick="setRpm(6)">Alto CPC ~$6.00</button>
+            </div>
+            <label for="conv" style="margin-top:1rem;">Tasa de conversión de afiliados (%)</label>
+            <input type="number" id="conv" value="1" min="0" step="0.1" oninput="calc()" />
+            <label for="commission" style="margin-top:1rem;">Comisión promedio por conversión (USD)</label>
+            <input type="number" id="commission" value="10" min="0" step="0.5" oninput="calc()" />
+          </div>
+          <div>
+            <div class="stat" style="margin-bottom:0.8rem;"><div class="label">Ingresos diarios</div><div class="value" id="resDiario">$0.00</div></div>
+            <div class="stat" style="margin-bottom:0.8rem;"><div class="label">Ingresos mensuales</div><div class="value" id="resMensual">$0.00</div></div>
+            <div class="stat" style="margin-bottom:0.8rem;"><div class="label">Ingresos anuales</div><div class="value" id="resAnual">$0.00</div></div>
+            <label for="tasaArs">Cambio USD → ARS (editable)</label>
+            <input type="number" id="tasaArs" value="1200" min="1" oninput="calc()" />
+            <div class="stat" style="margin-top:0.8rem;"><div class="label">Mensual en ARS</div><div class="value" id="resMensualArs" style="font-size:1.2rem;">$0</div></div>
+            <div class="section-title">Proyección con crecimiento</div>
+            <div class="stat" style="margin-bottom:0.5rem;"><div class="label">En 6 meses</div><div class="value" id="res6m" style="font-size:1.1rem;">$0.00</div></div>
+            <div class="stat"><div class="label">En 12 meses</div><div class="value" id="res12m" style="font-size:1.1rem;">$0.00</div></div>
+          </div>
+        </div>
+        <div class="section-title">Progreso hacia metas mensuales</div>
+        <div>
+          <div class="goal-label"><span>Meta $100 USD/mes</span><span id="pct100">0%</span></div>
+          <div class="progress-wrap"><div class="progress-bar" id="bar100" style="width:0%">0%</div></div>
+          <div class="goal-label" style="margin-top:0.8rem;"><span>Meta $500 USD/mes</span><span id="pct500">0%</span></div>
+          <div class="progress-wrap"><div class="progress-bar" id="bar500" style="width:0%">0%</div></div>
+          <div class="goal-label" style="margin-top:0.8rem;"><span>Meta $1,000 USD/mes</span><span id="pct1000">0%</span></div>
+          <div class="progress-wrap"><div class="progress-bar" id="bar1000" style="width:0%">0%</div></div>
+        </div>
+      </div>
+
+      <!-- Ranking de rentabilidad -->
+      <div class="card">
+        <h2>🏆 Ranking de Rentabilidad por Calculadora</h2>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Calculadora</th><th>Categoría</th><th>Potencial CPC/RPM</th><th>Notas</th><th></th></tr>
+            </thead>
+            <tbody>
+              {calculadoras.map((c) => (
+                <tr>
+                  <td><strong>{c.nombre}</strong></td>
+                  <td>{c.categoria}</td>
+                  <td><span class={`tag ${c.cpc === 'Alto' ? 'alto' : c.cpc === 'Medio' ? 'medio' : 'masivo'}`}>{c.cpc}</span></td>
+                  <td style="font-size:0.8rem; color:#94a3b8;">{c.potencial}</td>
+                  <td><a href={c.ruta} target="_blank">Abrir ↗</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Centro de mando -->
+      <div class="card">
+        <h2>🚀 Centro de Mando</h2>
+        <div class="grid grid-4">
+          {metasExternos.map((m) => (
+            <a href={m.url} target="_blank" rel="noopener" class="btn-ext">
+              <span class="icono">{m.icono}</span>
+              <span class="nombre">{m.nombre}</span>
+              <span class="desc">{m.desc}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Checklist de monetización -->
+      <div class="card">
+        <h2>✅ Checklist de Monetización (se guarda en tu navegador)</h2>
+        <div id="checklist">
+          {checklistItems.map((item, i) => (
+            <label class="check-item" data-key={`chk-${i}`}>
+              <input type="checkbox" onchange="toggleCheck(this)" />
+              <span>{item}</span>
+            </label>
+          ))}
+        </div>
+        <p style="font-size:0.75rem; color:#64748b; margin-top:0.75rem;">El estado se guarda en localStorage de este navegador.</p>
+      </div>
+
+      <footer style="text-align:center; color:#475569; font-size:0.75rem; padding:2rem 0;">
+        Panel privado — <span class="badge gray">noindex, nofollow</span> · excluido de sitemap y robots.txt
+      </footer>
+    </div>
+
+    <script is:inline define:vars={{ PANEL_PASSWORD }}>
+      const KEY = 'panel-auth';
+      const CHECK_KEY = 'panel-checklist';
+
+      function tryLogin() {
+        const val = document.getElementById('pwd').value;
+        if (val === PANEL_PASSWORD) {
+          sessionStorage.setItem(KEY, '1');
+          document.getElementById('lockscreen').style.display = 'none';
+          document.getElementById('dashboard').style.display = 'block';
+          calc();
+        } else {
+          document.getElementById('error').style.display = 'block';
+        }
+      }
+      function logout() {
+        sessionStorage.removeItem(KEY);
+        document.getElementById('dashboard').style.display = 'none';
+        document.getElementById('lockscreen').style.display = 'flex';
+      }
+      document.getElementById('pwd').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') tryLogin();
+      });
+      if (sessionStorage.getItem(KEY) === '1') {
+        document.getElementById('lockscreen').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+      }
+
+      function fmtUSD(n) {
+        return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
+      }
+      function setRpm(v) {
+        document.getElementById('rpm').value = v;
+        calc();
+      }
+      function calc() {
+        const visitas = +document.getElementById('visitas').value || 0;
+        const crec = (+document.getElementById('crecimiento').value || 0) / 100;
+        const rpm = +document.getElementById('rpm').value || 0;
+        const conv = (+document.getElementById('conv').value || 0) / 100;
+        const commission = +document.getElementById('commission').value || 0;
+        const tasaArs = +document.getElementById('tasaArs').value || 1;
+
+        document.getElementById('crecLabel').textContent = (crec * 100).toFixed(0) + '%';
+
+        // AdSense: visitas/1000 * RPM
+        const adsDiario = (visitas / 1000) * rpm;
+        // Afiliados: ~5% de las visitas hace click en enlace de afiliado, tasa de conversión aplica
+        const afilDiario = visitas * 0.05 * conv * commission;
+        const diario = adsDiario + afilDiario;
+        const mensual = diario * 30;
+        const anual = diario * 365;
+
+        document.getElementById('resDiario').textContent = fmtUSD(diario);
+        document.getElementById('resMensual').textContent = fmtUSD(mensual);
+        document.getElementById('resAnual').textContent = fmtUSD(anual);
+        document.getElementById('resMensualArs').textContent = '$' + Math.round(mensual * tasaArs).toLocaleString('es-AR');
+
+        // Proyección a 6 y 12 meses con crecimiento compuesto de visitas
+        let visitasSim = visitas, total6 = 0, total12 = 0;
+        for (let m = 1; m <= 12; m++) {
+          visitasSim *= (1 + crec);
+          const d = (visitasSim / 1000) * rpm + visitasSim * 0.05 * conv * commission;
+          if (m <= 6) total6 += d * 30;
+          total12 += d * 30;
+        }
+        document.getElementById('res6m').textContent = fmtUSD(total6);
+        document.getElementById('res12m').textContent = fmtUSD(total12);
+
+        // Metas
+        [['100', 100], ['500', 500], ['1000', 1000]].forEach(([id, goal]) => {
+          const pct = Math.min((mensual / goal) * 100, 100);
+          const pctR = pct.toFixed(1);
+          document.getElementById('pct' + id).textContent = pctR + '%';
+          document.getElementById('bar' + id).style.width = pct + '%';
+          document.getElementById('bar' + id).textContent = pct >= 8 ? pctR + '%' : '';
+        });
+      }
+
+      function toggleCheck(checkbox) {
+        const key = checkbox.parentElement.dataset.key;
+        const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}');
+        saved[key] = checkbox.checked;
+        localStorage.setItem(CHECK_KEY, JSON.stringify(saved));
+        checkbox.parentElement.classList.toggle('done', checkbox.checked);
+      }
+      (function loadChecks() {
+        const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}');
+        document.querySelectorAll('.check-item').forEach((el) => {
+          const key = el.dataset.key;
+          if (saved[key]) {
+            el.querySelector('input').checked = true;
+            el.classList.add('done');
+          }
+        });
+      })();
+
+      if (document.getElementById('dashboard').style.display === 'block') calc();
+    </script>
+  </body>
+</html>

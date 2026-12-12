@@ -6,7 +6,11 @@ const SITE_URL = 'https://portal-calculadoras.tovalentin03.workers.dev';
 
 export default defineConfig({
   site: SITE_URL,
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => !page.includes('/panel'),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

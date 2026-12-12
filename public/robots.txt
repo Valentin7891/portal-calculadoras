@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /panel/
 
 Sitemap: https://portal-calculadoras.tovalentin03.workers.dev/sitemap-index.xml
