@@ -108,7 +108,7 @@ const metasExternos = [
         <h1>🔒 Panel de Control</h1>
         <p>Acceso restringido al dueño del sitio</p>
         <input type="password" id="pwd" placeholder="Contraseña" autocomplete="off" />
-        <button onclick="tryLogin()">Entrar</button>
+        <button id="login-btn" onclick="tryLogin()">Entrar</button>
         <div class="error" id="error">Contraseña incorrecta. Intentá de nuevo.</div>
       </div>
     </div>
@@ -242,19 +242,24 @@ const metasExternos = [
       </footer>
     </div>
 
-    <script is:inline define:vars={{ PANEL_PASSWORD }}>
+    <script is:inline>
+      // Astro envuelve scripts inline en IIFE: sin window.x los onclick del HTML no ven las funciones.
+      const PANEL_PASSWORD = 'admin2026';
       const KEY = 'panel-auth';
       const CHECK_KEY = 'panel-checklist';
 
       function tryLogin() {
-        const val = document.getElementById('pwd').value;
+        const input = document.getElementById('pwd');
+        const val = (input && input.value ? input.value : '').trim();
         if (val === PANEL_PASSWORD) {
           sessionStorage.setItem(KEY, '1');
           document.getElementById('lockscreen').style.display = 'none';
           document.getElementById('dashboard').style.display = 'block';
+          document.getElementById('error').style.display = 'none';
           calc();
         } else {
           document.getElementById('error').style.display = 'block';
+          if (input) input.value = '';
         }
       }
       function logout() {
@@ -262,12 +267,33 @@ const metasExternos = [
         document.getElementById('dashboard').style.display = 'none';
         document.getElementById('lockscreen').style.display = 'flex';
       }
-      document.getElementById('pwd').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') tryLogin();
-      });
-      if (sessionStorage.getItem(KEY) === '1') {
-        document.getElementById('lockscreen').style.display = 'none';
-        document.getElementById('dashboard').style.display = 'block';
+      function fmtUSD(n) {
+        return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
+      }
+      function setRpm(v) {
+        document.getElementById('rpm').value = v;
+        calc();
+      }
+      // Exponer al scope global para los onclick del HTML
+      window.tryLogin = tryLogin;
+      window.logout = logout;
+      window.setRpm = setRpm;
+
+      function initPanel() {
+        document.getElementById('pwd').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') tryLogin();
+        });
+        document.getElementById('login-btn').addEventListener('click', tryLogin);
+        if (sessionStorage.getItem(KEY) === '1') {
+          document.getElementById('lockscreen').style.display = 'none';
+          document.getElementById('dashboard').style.display = 'block';
+          calc();
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initPanel);
+      } else {
+        initPanel();
       }
 
       function fmtUSD(n) {
@@ -321,6 +347,8 @@ const metasExternos = [
         });
       }
 
+      window.calc = calc;
+
       function toggleCheck(checkbox) {
         const key = checkbox.parentElement.dataset.key;
         const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}');
@@ -338,8 +366,6 @@ const metasExternos = [
           }
         });
       })();
-
-      if (document.getElementById('dashboard').style.display === 'block') calc();
     </script>
   </body>
 </html>
