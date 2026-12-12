@@ -121,5 +121,34 @@ if (faqSchema.length > 0) {
     </script>
     <slot />
     <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "38aaa9abc4c046069c5ef204c0091a84"}'></script><!-- End Cloudflare Web Analytics -->
+    <script is:inline>
+      // Tracker propio (sin cookies): cuenta visitas y usuarios online
+      (function () {
+        if (location.pathname.startsWith('/panel')) return;
+        try {
+          var sid = sessionStorage.getItem('v-id');
+          if (!sid) {
+            sid = Math.random().toString(36).slice(2) + Date.now().toString(36);
+            sessionStorage.setItem('v-id', sid);
+          }
+          var tracked = sessionStorage.getItem('v-tracked') === '1';
+          var track = function (isNew) {
+            var body = JSON.stringify({ path: location.pathname, sessionId: sid, isNewVisit: isNew });
+            if (navigator.sendBeacon) {
+              navigator.sendBeacon('/api/track', new Blob([body], { type: 'application/json' }));
+            } else {
+              fetch('/api/track', { method: 'POST', body: body, keepalive: true }).catch(function () {});
+            }
+          };
+          if (!tracked) {
+            sessionStorage.setItem('v-tracked', '1');
+            track(true);
+          }
+          setInterval(function () {
+            if (!document.hidden) track(false);
+          }, 60000);
+        } catch (e) {}
+      })();
+    </script>
   </body>
 </html>

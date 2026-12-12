@@ -99,6 +99,8 @@ const metasExternos = [
       .lock-box input { text-align: center; font-size: 1.1rem; letter-spacing: 0.15em; margin-bottom: 1rem; }
       .error { color: #f87171; font-size: 0.8rem; margin-top: 0.75rem; display: none; }
       .section-title { font-size: 0.8rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; margin: 1.5rem 0 0.5rem; }
+      .pulse-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; display: inline-block; animation: pulse 1.5s infinite; }
+      @keyframes pulse { 0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34,197,94,.5);} 50% { opacity:.6; box-shadow: 0 0 0 5px rgba(34,197,94,0);} }
     </style>
   </head>
   <body>
@@ -122,6 +124,48 @@ const metasExternos = [
         </div>
         <button class="ghost" onclick="logout()">Cerrar sesión</button>
       </header>
+
+      <!-- Tráfico en tiempo real -->
+      <div class="card" style="border-color:#10b981;">
+        <h2 style="justify-content:space-between; display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <span>🟢 Tráfico en Tiempo Real</span>
+          <button class="ghost" style="font-size:0.75rem; padding:0.35rem 0.8rem;" onclick="loadStats()">↻ Actualizar ahora</button>
+        </h2>
+        <div class="grid grid-4" style="margin-bottom:1rem;">
+          <div class="stat">
+            <div class="label" style="display:flex; align-items:center; gap:0.4rem;"><span class="pulse-dot"></span> Usuarios Online Ahora</div>
+            <div class="value" id="rtOnline">—</div>
+            <div style="font-size:0.7rem; color:#64748b;">últimos 5 minutos</div>
+          </div>
+          <div class="stat">
+            <div class="label">📅 Visitas Hoy</div>
+            <div class="value" id="rtToday">—</div>
+            <div style="font-size:0.7rem; color:#64748b;">conteo real del día</div>
+          </div>
+          <div class="stat">
+            <div class="label">📈 Visitas Totales</div>
+            <div class="value" id="rtTotal">—</div>
+            <div style="font-size:0.7rem; color:#64748b;">acumulado histórico</div>
+          </div>
+          <div class="stat">
+            <div class="label">🏆 Calculadora #1 Hoy</div>
+            <div class="value" id="rtTop" style="font-size:1rem;">—</div>
+            <div style="font-size:0.7rem; color:#64748b;" id="rtTopViews">&nbsp;</div>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Página</th><th>Visitas reales</th><th></th></tr>
+            </thead>
+            <tbody id="rtPages">
+              <tr><td colspan="3" style="color:#64748b;">Cargando…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <button style="margin-top:1rem;" onclick="loadRealVisits()">⬇ Cargar visitas reales en el simulador</button>
+        <span id="loadRealMsg" style="font-size:0.75rem; color:#6ee7b7; margin-left:0.5rem; display:none;">✓ Cargadas en el Proyector de Ingresos</span>
+      </div>
 
       <!-- Resumen del portal -->
       <div class="card">
@@ -366,6 +410,62 @@ const metasExternos = [
           }
         });
       })();
+
+      // === Tráfico en tiempo real ===
+      const STATS_KEY = 'panel-stats-key';
+      let realVisits = null;
+
+      async function loadStats() {
+        const key = localStorage.getItem(STATS_KEY) || PANEL_PASSWORD;
+        try {
+          const res = await fetch('/api/stats?key=' + encodeURIComponent(key));
+          if (res.status === 401) { setStatsError('Clave inválida'); return; }
+          const data = await res.json();
+          document.getElementById('rtOnline').textContent = data.onlineNow;
+          document.getElementById('rtToday').textContent = data.todayViews.toLocaleString('es-AR');
+          document.getElementById('rtTotal').textContent = data.totalViews.toLocaleString('es-AR');
+          const top = data.topPages && data.topPages[0];
+          document.getElementById('rtTop').textContent = top ? top.path.replace(/\/calculadora-|\/$/g, '').replace(/-/g, ' ') : 'Sin datos aún';
+          document.getElementById('rtTopViews').textContent = top ? top.views.toLocaleString('es-AR') + ' visitas' : ' ';
+          realVisits = data.topPages || [];
+          const tbody = document.getElementById('rtPages');
+          if (!realVisits.length) {
+            tbody.innerHTML = '<tr><td colspan="3" style="color:#64748b;">Sin visitas registradas todavía — se registrarán a medida que lleguen visitantes.</td></tr>';
+          } else {
+            tbody.innerHTML = realVisits.map((p) =>
+              '<tr><td><a href="' + p.path + '" target="_blank">' + p.path + '</a></td><td><strong>' + p.views.toLocaleString('es-AR') + '</strong></td><td style="font-size:0.75rem;color:#94a3b8;">' + (data.totalViews ? Math.round((p.views / data.totalViews) * 100) : 0) + '% del total</td></tr>'
+            ).join('');
+          }
+        } catch (e) {
+          setStatsError('Sin conexión con /api/stats');
+        }
+      }
+      function setStatsError(msg) {
+        document.getElementById('rtPages').innerHTML = '<tr><td colspan="3" style="color:#f87171;">' + msg + '</td></tr>';
+      }
+      window.loadStats = loadStats;
+
+      function loadRealVisits() {
+        if (!realVisits || !realVisits.length) { loadStats(); return; }
+        const total = realVisits.reduce((s, p) => s + p.views, 0);
+        if (!total) return;
+        document.getElementById('visitas').value = Math.max(1, Math.round(total / 30));
+        calc();
+        const msg = document.getElementById('loadRealMsg');
+        msg.style.display = 'inline';
+        setTimeout(() => { msg.style.display = 'none'; }, 3000);
+      }
+      window.loadRealVisits = loadRealVisits;
+
+      function initRealtime() {
+        loadStats();
+        setInterval(loadStats, 15000);
+      }
+      const prevInit = initPanel;
+      initPanel = function () {
+        prevInit();
+        initRealtime();
+      };
     </script>
   </body>
 </html>

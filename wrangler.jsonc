@@ -1,8 +1,13 @@
 {
   "name": "portal-calculadoras",
   "compatibility_date": "2026-12-01",
+  "main": "src/worker.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page"
-  }
+  },
+  "kv_namespaces": [
+    { "binding": "ANALYTICS_KV", "id": "6534ccf922ea4d4ca071f34cd244de7b" }
+  ]
 }
