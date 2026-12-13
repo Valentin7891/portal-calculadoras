@@ -1,32 +1,24 @@
 ---
-// Panel de Control privado — excluido de SEO y sitemap
-// Contraseña por defecto: admin2026 (cambiar en PANEL_PASSWORD abajo)
+// Panel de Control — Obsidian & Orange Edition
+// Contraseña por defecto: admin2026 (cambiar en PANEL_PASSWORD)
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const PANEL_PASSWORD = 'admin2026';
 
-// ⚠️ Esta página está EXCLUIDA de SEO: noindex + nofollow, fuera del sitemap y robots.txt
-
-// Datos reales de las 10 calculadoras del portal (desde index.astro)
+// Datos de las 10 calculadoras
 const calculadoras = [
-  { nombre: 'Interés Compuesto', ruta: '/calculadora-interes-compuesto/', categoria: 'Matemáticas y Finanzas', cpc: 'Alto', potencial: 'Alto CPC — finanzas personales, leads valiosos para bancos/fintech', color: 'emerald' },
-  { nombre: 'Aguinaldo y Sueldo', ruta: '/calculadora-aguinaldo-sueldo/', categoria: 'Trabajo y Freelance', cpc: 'Alto', potencial: 'Alto CPC — búsquedas laborales/salariales con intención comercial', color: 'emerald' },
-  { nombre: 'Cuotas vs Contado', ruta: '/calculadora-cuotas-vs-contado/', categoria: 'Compras Inteligentes', cpc: 'Alto', potencial: 'Alto CPC — decisión de compra financiera, alto valor por click', color: 'emerald' },
-  { nombre: 'Tarifa Freelancer', ruta: '/calculadora-tarifa-freelancer/', categoria: 'Trabajo y Freelance', cpc: 'Alto', potencial: 'Alto CPC — freelancers calculando precios, audiencia comercial', color: 'emerald' },
-  { nombre: 'Calorías y Macros', ruta: '/calculadora-calorias-macros/', categoria: 'Salud', cpc: 'Medio', potencial: 'Medio CPC — tráfico con intención de compra (suplementos, dietas)', color: 'amber' },
-  { nombre: 'IMC y Peso Ideal', ruta: '/calculadora-imc-peso-ideal/', categoria: 'Salud', cpc: 'Medio', potencial: 'Medio CPC — alto volumen de búsquedas recurrentes', color: 'amber' },
-  { nombre: 'Consumo Eléctrico', ruta: '/calculadora-consumo-electrico/', categoria: 'Hogar y Energía', cpc: 'Medio', potencial: 'Medio CPC — hogares optimizando facturas, estacional', color: 'amber' },
-  { nombre: 'Porcentajes y Descuentos', ruta: '/calculadora-porcentajes-descuentos/', categoria: 'Matemáticas y Finanzas', cpc: 'Masivo', potencial: 'Tráfico Masivo — búsquedas educativas gigantes, monetizar por volumen', color: 'sky' },
-  { nombre: 'Tiempo de Lectura', ruta: '/calculadora-tiempo-lectura/', categoria: 'Estudio y Productividad', cpc: 'Masivo', potencial: 'Tráfico Masivo — estudiantes y bloggers, volumen constante', color: 'sky' },
-  { nombre: 'Asado y Eventos', ruta: '/calculadora-asado-y-eventos/', categoria: 'Eventos y Ocio', cpc: 'Masivo', potencial: 'Tráfico Masivo — picos estacionales (fiestas, vacaciones)', color: 'sky' },
+  { nombre: 'Interés Compuesto', ruta: '/calculadora-interes-compuesto/', categoria: 'Matemáticas y Finanzas', cpc: 'Alto', potencial: 'Alto CPC — finanzas personales, leads valiosos para bancos/fintech' },
+  { nombre: 'Aguinaldo y Sueldo', ruta: '/calculadora-aguinaldo-sueldo/', categoria: 'Trabajo y Freelance', cpc: 'Alto', potencial: 'Alto CPC — búsquedas laborales/salariales con intención comercial' },
+  { nombre: 'Cuotas vs Contado', ruta: '/calculadora-cuotas-vs-contado/', categoria: 'Compras Inteligentes', cpc: 'Alto', potencial: 'Alto CPC — decisión de compra financiera, alto valor por click' },
+  { nombre: 'Tarifa Freelancer', ruta: '/calculadora-tarifa-freelancer/', categoria: 'Trabajo y Freelance', cpc: 'Alto', potencial: 'Alto CPC — freelancers calculando precios, audiencia comercial' },
+  { nombre: 'Calorías y Macros', ruta: '/calculadora-calorias-macros/', categoria: 'Salud', cpc: 'Medio', potencial: 'Medio CPC — tráfico con intención de compra (suplementos, dietas)' },
+  { nombre: 'IMC y Peso Ideal', ruta: '/calculadora-imc-peso-ideal/', categoria: 'Salud', cpc: 'Medio', potencial: 'Medio CPC — alto volumen de búsquedas recurrentes' },
+  { nombre: 'Consumo Eléctrico', ruta: '/calculadora-consumo-electrico/', categoria: 'Hogar y Energía', cpc: 'Medio', potencial: 'Medio CPC — hogares optimizando facturas, estacional' },
+  { nombre: 'Porcentajes y Descuentos', ruta: '/calculadora-porcentajes-descuentos/', categoria: 'Matemáticas y Finanzas', cpc: 'Masivo', potencial: 'Tráfico Masivo — búsquedas educativas gigantes, monetizar por volumen' },
+  { nombre: 'Tiempo de Lectura', ruta: '/calculadora-tiempo-lectura/', categoria: 'Estudio y Productividad', cpc: 'Masivo', potencial: 'Tráfico Masivo — estudiantes y bloggers, volumen constante' },
+  { nombre: 'Asado y Eventos', ruta: '/calculadora-asado-y-eventos/', categoria: 'Eventos y Ocio', cpc: 'Masivo', potencial: 'Tráfico Masivo — picos estacionales (fiestas, vacaciones)' },
 ];
-
-const categoriesMap = {};
-calculadoras.forEach((c) => {
-  categoriesMap[c.categoria] = (categoriesMap[c.categoria] || 0) + 1;
-});
-const categoriasResumen = Object.entries(categoriesMap).map(([cat, cant]) => ({ cat, cant }));
 
 const checklistItems = [
   'Página de Política de Privacidad publicada',
@@ -50,301 +42,875 @@ const metasExternos = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Panel de Control — Portal Calculadoras</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style is:inline>
-      * { margin: 0; padding: 0; box-sizing: border-box; }
-      body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; padding: 2rem 1rem; }
-      .container { max-width: 1200px; margin: 0 auto; }
-      .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
-      .card h2 { color: #38bdf8; font-size: 1.15rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+      :root {
+        --bg-deep: #070709;
+        --bg-card: #111114;
+        --bg-card-hover: #16161a;
+        --border: rgba(255,255,255,0.08);
+        --border-strong: rgba(255,255,255,0.14);
+        --orange: #F97316;
+        --orange-light: #FB923C;
+        --orange-glow: rgba(249, 115, 22, 0.4);
+        --orange-glow-strong: rgba(249, 115, 22, 0.6);
+        --amber: #FBBF24;
+        --text-primary: #FAFAFA;
+        --text-secondary: #A1A1AA;
+        --text-muted: #71717A;
+        --success: #22C55E;
+        --error: #EF4444;
+      }
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+      body {
+        font-family: 'Space Grotesk', system-ui, sans-serif;
+        background: var(--bg-deep);
+        color: var(--text-primary);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      .font-mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+      .container { max-width: 1400px; margin: 0 auto; padding: 0 1.5rem; }
+
+      /* Lock Screen */
+      #lockscreen {
+        position: fixed; inset: 0; z-index: 1000;
+        background: var(--bg-deep);
+        display: flex; align-items: center; justify-content: center;
+        overflow: hidden;
+      }
+      #lockscreen::before {
+        content: ''; position: absolute; inset: 0;
+        background:
+          radial-gradient(ellipse 80% 50% at 50% -10%, var(--orange-glow) 0%, transparent 60%),
+          radial-gradient(ellipse 60% 40% at 50% 110%, rgba(251, 146, 60, 0.15) 0%, transparent 50%);
+        pointer-events: none;
+      }
+      .lock-box {
+        position: relative; z-index: 1;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 3rem;
+        width: 100%; max-width: 420px;
+        text-align: center;
+        box-shadow:
+          0 0 0 1px var(--border),
+          0 25px 50px -12px rgba(0,0,0,0.8),
+          0 0 60px -20px var(--orange-glow);
+      }
+      .lock-box h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+      .lock-box .subtitle { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem; }
+      .lock-input-wrapper { position: relative; margin-bottom: 1.5rem; }
+      .lock-input {
+        width: 100%; padding: 1rem 1.25rem;
+        background: var(--bg-deep);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        color: var(--text-primary);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.25rem; letter-spacing: 0.2em; text-align: center;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        outline: none;
+      }
+      .lock-input:focus {
+        border-color: var(--orange);
+        box-shadow: 0 0 0 3px var(--orange-glow);
+      }
+      .lock-input::placeholder { color: var(--text-muted); letter-spacing: 0.1em; }
+      .btn-primary {
+        width: 100%;
+        padding: 1rem 1.5rem;
+        background: linear-gradient(135deg, var(--orange) 0%, var(--orange-light) 100%);
+        border: none; border-radius: 12px;
+        color: #070709; font-weight: 700; font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.15s, box-shadow 0.2s;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+      .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -10px var(--orange-glow-strong); }
+      .btn-primary:active { transform: translateY(0); }
+      .lock-error {
+        color: var(--error); font-size: 0.85rem; margin-top: 1rem;
+        display: none; animation: shake 0.4s ease;
+      }
+      @keyframes shake { 0%,100% {transform:translateX(0);} 25% {transform:translateX(-6px);} 75% {transform:translateX(6px);} }
+
+      /* Dashboard Layout */
+      #dashboard { display: none; min-height: 100vh; }
+      .dashboard-header {
+        position: sticky; top: 0; z-index: 100;
+        background: rgba(7, 7, 9, 0.85);
+        backdrop-filter: saturate(180%) blur(20px);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 1.5rem;
+      }
+      .header-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+      .logo { display: flex; align-items: center; gap: 0.75rem; }
+      .logo-mark {
+        width: 40px; height: 40px; border-radius: 10px;
+        background: linear-gradient(135deg, var(--orange) 0%, var(--orange-light) 100%);
+        display: flex; align-items: center; justify-content: center;
+      }
+      .logo-text { font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; }
+      .header-right { display: flex; align-items: center; gap: 0.75rem; }
+      .header-tag { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--orange); background: rgba(249,115,22,0.12); padding: 0.3rem 0.7rem; border-radius: 999px; }
+      .btn-ghost {
+        padding: 0.6rem 1rem; background: transparent; border: 1px solid var(--border);
+        color: var(--text-secondary); border-radius: 10px; font-weight: 600; font-size: 0.85rem;
+        cursor: pointer; transition: all 0.2s;
+      }
+      .btn-ghost:hover { border-color: var(--orange); color: var(--orange); background: rgba(249,115,22,0.08); }
+
+      /* Grid & Cards */
       .grid { display: grid; gap: 1rem; }
-      .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-      .grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-      .stat { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 1rem; }
-      .stat .label { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
-      .stat .value { font-size: 1.6rem; font-weight: 700; color: #38bdf8; margin-top: 0.25rem; }
-      .badge { display: inline-flex; align-items: center; gap: 0.35rem; background: #064e3b; color: #6ee7b7; padding: 0.3rem 0.7rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
-      .badge.gray { background: #1e293b; color: #94a3b8; border: 1px solid #334155; }
-      table { width: 100%; border-collapse: collapse; }
-      th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid #334155; font-size: 0.9rem; }
-      th { color: #94a3b8; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
-      a { color: #38bdf8; text-decoration: none; }
-      a:hover { text-decoration: underline; }
-      input[type="number"], input[type="text"] { background: #0f172a; border: 1px solid #334155; border-radius: 6px; color: #e2e8f0; padding: 0.5rem 0.75rem; width: 100%; font-size: 0.95rem; }
-      input[type="range"] { width: 100%; accent-color: #38bdf8; }
-      label { display: block; font-size: 0.85rem; color: #94a3b8; margin-bottom: 0.4rem; font-weight: 600; }
-      button { background: #38bdf8; color: #0f172a; border: none; border-radius: 8px; padding: 0.6rem 1.2rem; font-weight: 700; cursor: pointer; font-size: 0.9rem; }
-      button.ghost { background: transparent; border: 1px solid #334155; color: #94a3b8; }
-      button.ghost:hover { border-color: #38bdf8; color: #38bdf8; }
-      .btn-ext { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 1rem; cursor: pointer; transition: all 0.15s; text-align: center; }
-      .btn-ext:hover { border-color: #38bdf8; transform: translateY(-2px); }
-      .btn-ext .icono { font-size: 1.8rem; }
-      .btn-ext .nombre { font-weight: 700; color: #e2e8f0; font-size: 0.9rem; }
-      .btn-ext .desc { font-size: 0.75rem; color: #94a3b8; }
-      .meta-item { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #334155; font-size: 0.9rem; }
-      .check-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid #334155; cursor: pointer; }
-      .check-item input { width: 18px; height: 18px; accent-color: #10b981; cursor: pointer; }
-      .check-item.done span { text-decoration: line-through; color: #64748b; }
-      .progress-wrap { background: #0f172a; border-radius: 999px; height: 22px; overflow: hidden; position: relative; margin-top: 0.4rem; }
-      .progress-bar { height: 100%; background: linear-gradient(90deg, #10b981, #38bdf8); transition: width 0.4s; display: flex; align-items: center; justify-content: flex-end; padding-right: 0.6rem; font-size: 0.7rem; color: #0f172a; font-weight: 800; }
-      .goal-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: #94a3b8; margin-top: 0.3rem; }
-      .tag { padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
-      .tag.alto { background: #064e3b; color: #6ee7b7; }
-      .tag.medio { background: #78350f; color: #fcd34d; }
-      .tag.masivo { background: #0c4a6e; color: #7dd3fc; }
-      /* Lock screen */
-      #lockscreen { position: fixed; inset: 0; background: #0f172a; display: flex; align-items: center; justify-content: center; z-index: 100; }
-      .lock-box { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 2.5rem; width: 100%; max-width: 380px; text-align: center; }
-      .lock-box h1 { font-size: 1.3rem; margin-bottom: 0.5rem; color: #e2e8f0; }
-      .lock-box p { font-size: 0.85rem; color: #94a3b8; margin-bottom: 1.5rem; }
-      .lock-box input { text-align: center; font-size: 1.1rem; letter-spacing: 0.15em; margin-bottom: 1rem; }
-      .error { color: #f87171; font-size: 0.8rem; margin-top: 0.75rem; display: none; }
-      .section-title { font-size: 0.8rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 700; margin: 1.5rem 0 0.5rem; }
-      .pulse-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; display: inline-block; animation: pulse 1.5s infinite; }
-      @keyframes pulse { 0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34,197,94,.5);} 50% { opacity:.6; box-shadow: 0 0 0 5px rgba(34,197,94,0);} }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-1 { grid-template-columns: 1fr; }
+      @media (max-width: 1100px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 640px) { .grid-4, .grid-2 { grid-template-columns: 1fr; } }
+
+      .card {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.5rem;
+        transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      }
+      .card:hover { border-color: var(--border-strong); }
+      .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+      .card-title { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 0.5rem; }
+      .card-title .icon { font-size: 1rem; }
+
+      .kpi-card { position: relative; overflow: hidden; }
+      .kpi-card::before {
+        content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+        background: linear-gradient(90deg, var(--orange), var(--orange-light), var(--amber));
+        opacity: 0; transition: opacity 0.3s;
+      }
+      .kpi-card:hover::before { opacity: 1; }
+      .kpi-value { font-size: 2.5rem; font-weight: 700; line-height: 1.1; margin-bottom: 0.25rem; }
+      .kpi-value .unit { font-size: 1.5rem; font-weight: 500; opacity: 0.8; }
+      .kpi-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+      .kpi-sub { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.5rem; }
+      .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 12px var(--success); animation: pulse 2s infinite; }
+      @keyframes pulse { 0%,100% { opacity: 1; box-shadow: 0 0 12px var(--success); } 50% { opacity: 0.5; box-shadow: 0 0 24px var(--success); } }
+
+      /* Chart Card */
+      .chart-card { grid-column: 1 / -1; position: relative; min-height: 380px; }
+      .chart-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+      .chart-tabs { display: flex; gap: 0.25rem; background: var(--bg-deep); border: 1px solid var(--border); border-radius: 10px; padding: 0.25rem; }
+      .chart-tab { padding: 0.5rem 1rem; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); border-radius: 8px; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+      .chart-tab.active { background: linear-gradient(135deg, var(--orange), var(--orange-light)); color: #070709; }
+      .chart-tab:not(.active):hover { color: var(--text-secondary); }
+      .chart-wrapper { position: relative; height: 300px; width: 100%; }
+      .chart-svg { width: 100%; height: 100%; display: block; }
+      .chart-tooltip {
+        position: absolute; pointer-events: none; z-index: 20;
+        background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 10px;
+        padding: 0.75rem 1rem; box-shadow: 0 10px 40px -10px rgba(0,0,0,0.6);
+        transform: translate(-50%, -120%); opacity: 0; transition: opacity 0.15s;
+        font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; white-space: nowrap;
+      }
+      .chart-tooltip.visible { opacity: 1; }
+      .chart-tooltip .tooltip-date { color: var(--orange); font-weight: 700; margin-bottom: 0.25rem; }
+      .chart-tooltip .tooltip-value { color: var(--text-primary); }
+      .chart-legend { display: flex; gap: 1.5rem; margin-top: 1rem; font-size: 0.75rem; color: var(--text-muted); }
+      .chart-legend-item { display: flex; align-items: center; gap: 0.5rem; }
+      .chart-legend-color { width: 12px; height: 12px; border-radius: 3px; }
+
+      /* Tables */
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+      th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+      th { color: var(--text-muted); font-weight: 600; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; background: var(--bg-deep); }
+      td { color: var(--text-secondary); }
+      tr:last-child td { border-bottom: none; }
+      tr:hover td { color: var(--text-primary); background: rgba(255,255,255,0.02); }
+      .tag { padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+      .tag-alto { background: rgba(249,115,22,0.15); color: var(--orange-light); border: 1px solid rgba(249,115,22,0.3); }
+      .tag-medio { background: rgba(251,191,36,0.15); color: var(--amber); border: 1px solid rgba(251,191,36,0.3); }
+      .tag-masivo { background: rgba(56,189,248,0.15); color: #38BDF8; border: 1px solid rgba(56,189,248,0.3); }
+      .btn-link { color: var(--orange); font-weight: 600; font-size: 0.8rem; text-decoration: none; transition: opacity 0.2s; }
+      .btn-link:hover { opacity: 0.7; text-decoration: underline; }
+
+      /* Income Projector */
+      .projector-grid { display: grid; gap: 1.5rem; }
+      @media (min-width: 900px) { .projector-grid { grid-template-columns: 1fr 1fr; } }
+      .input-group { margin-bottom: 1rem; }
+      .input-label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+      .input-label .value { color: var(--orange); font-weight: 700; margin-left: 0.5rem; }
+      .input-field, .input-select {
+        width: 100%; padding: 0.75rem 1rem;
+        background: var(--bg-deep); border: 1px solid var(--border);
+        border-radius: 10px; color: var(--text-primary);
+        font-family: 'Space Grotesk', sans-serif; font-size: 1rem;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        outline: none;
+      }
+      .input-field:focus, .input-select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-glow); }
+      .input-field::placeholder { color: var(--text-muted); }
+      .input-range { width: 100%; accent-color: var(--orange); }
+      .btn-quick { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: var(--bg-deep); border: 1px solid var(--border); color: var(--text-secondary); border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+      .btn-quick:hover { border-color: var(--orange); color: var(--orange); background: rgba(249,115,22,0.08); }
+      .btn-quick.active { border-color: var(--orange); color: var(--orange); background: rgba(249,115,22,0.12); }
+      .quick-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+
+      .result-card { background: var(--bg-deep); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+      .result-label { font-size: 0.7rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.35rem; }
+      .result-value { font-size: 2rem; font-weight: 700; line-height: 1.2; font-family: 'JetBrains Mono', monospace; }
+      .result-value.ars { font-size: 1.5rem; color: var(--orange); }
+
+      .goals-section { margin-top: 1.5rem; }
+      .goal-row { margin-bottom: 1.25rem; }
+      .goal-header { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 0.5rem; }
+      .goal-label { color: var(--text-secondary); font-weight: 500; }
+      .goal-pct { color: var(--orange); font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+      .progress-bar-wrap { height: 10px; background: var(--bg-deep); border-radius: 999px; overflow: hidden; position: relative; }
+      .progress-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--orange), var(--orange-light)); transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); position: relative; }
+      .progress-bar-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); animation: shimmer 2s infinite; }
+      @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+      /* External Links */
+      .ext-grid { display: grid; gap: 1rem; grid-template-columns: repeat(4, 1fr); }
+      @media (max-width: 900px) { .ext-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 480px) { .ext-grid { grid-template-columns: 1fr; } }
+      .ext-card { background: var(--bg-deep); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; text-align: center; text-decoration: none; color: inherit; transition: all 0.2s; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+      .ext-card:hover { border-color: var(--orange); transform: translateY(-3px); box-shadow: 0 15px 30px -15px var(--orange-glow); }
+      .ext-icon { font-size: 2rem; }
+      .ext-name { font-weight: 700; font-size: 0.95rem; }
+      .ext-desc { font-size: 0.7rem; color: var(--text-muted); }
+
+      /* Checklist */
+      .checklist { display: flex; flex-direction: column; }
+      .check-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 0; border-bottom: 1px solid var(--border); cursor: pointer; transition: opacity 0.2s; }
+      .check-item:last-child { border-bottom: none; }
+      .check-item:hover { opacity: 0.8; }
+      .check-item input { width: 20px; height: 20px; accent-color: var(--orange); cursor: pointer; flex-shrink: 0; }
+      .check-item span { color: var(--text-secondary); font-size: 0.85rem; transition: all 0.2s; }
+      .check-item.done span { text-decoration: line-through; color: var(--text-muted); }
+      .check-item.done input { accent-color: var(--success); }
+
+      /* Section spacing */
+      .section { margin-top: 2rem; }
+      .section-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 2rem 0; }
+
+      /* Footer */
+      .dashboard-footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.75rem; border-top: 1px solid var(--border); margin-top: 1rem; }
+      .badge-inline { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.65rem; font-weight: 700; }
+      .badge-outline { background: transparent; border: 1px solid var(--border); color: var(--text-muted); }
+
+      /* Load message */
+      #loadRealMsg { display: none; color: var(--success); font-size: 0.75rem; font-weight: 600; margin-left: 0.75rem; animation: fadeIn 0.3s; }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar { width: 8px; height: 8px; }
+      ::-webkit-scrollbar-track { background: var(--bg-deep); }
+      ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: var(--orange); }
     </style>
   </head>
   <body>
-    <!-- Pantalla de bloqueo -->
+    <!-- Lock Screen -->
     <div id="lockscreen">
       <div class="lock-box">
-        <h1>🔒 Panel de Control</h1>
-        <p>Acceso restringido al dueño del sitio</p>
-        <input type="password" id="pwd" placeholder="Contraseña" autocomplete="off" />
-        <button id="login-btn" onclick="tryLogin()">Entrar</button>
-        <div class="error" id="error">Contraseña incorrecta. Intentá de nuevo.</div>
+        <div class="logo-mark" style="margin: 0 auto 1rem;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#070709" stroke-width="2.5" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M9 16h6M9 12h10M9 8h6" />
+          </svg>
+        </div>
+        <h1>Panel de Control</h1>
+        <p class="subtitle">Acceso restringido — Analytics en tiempo real</p>
+        <div class="lock-input-wrapper">
+          <input type="password" id="pwd" class="lock-input" placeholder="Contraseña" autocomplete="off" spellcheck="false" />
+        </div>
+        <button class="btn-primary" onclick="tryLogin()">Entrar al Panel</button>
+        <div class="lock-error" id="lockError">Contraseña incorrecta. Intentá de nuevo.</div>
+        <p style="margin-top: 1.5rem; font-size: 0.7rem; color: var(--text-muted);">Expiración de sesión: 30 días · Almacenamiento local</p>
       </div>
     </div>
 
-    <!-- Panel principal -->
-    <div class="container" id="dashboard" style="display:none;">
-      <header style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; flex-wrap:wrap; gap:1rem;">
-        <div>
-          <h1 style="font-size:1.6rem;">📈 Panel de Control</h1>
-          <p style="color:#94a3b8; font-size:0.85rem;">portal-calculadoras.tovalentin03.workers.dev — privado, no indexado</p>
+    <!-- Dashboard -->
+    <div id="dashboard">
+      <header class="dashboard-header">
+        <div class="header-inner">
+          <div class="logo">
+            <div class="logo-mark">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#070709" stroke-width="2.5" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M9 16h6M9 12h10M9 8h6" />
+              </svg>
+            </div>
+            <span class="logo-text">Portal Calculadoras</span>
+          </div>
+          <div class="header-right">
+            <span class="header-tag">Privado · No indexado</span>
+            <button class="btn-ghost" onclick="logout()">Cerrar sesión</button>
+          </div>
         </div>
-        <button class="ghost" onclick="logout()">Cerrar sesión</button>
       </header>
 
-      <!-- Tráfico en tiempo real -->
-      <div class="card" style="border-color:#10b981;">
-        <h2 style="justify-content:space-between; display:flex; flex-wrap:wrap; gap:0.5rem;">
-          <span>🟢 Tráfico en Tiempo Real</span>
-          <button class="ghost" style="font-size:0.75rem; padding:0.35rem 0.8rem;" onclick="loadStats()">↻ Actualizar ahora</button>
-        </h2>
-        <div class="grid grid-4" style="margin-bottom:1rem;">
-          <div class="stat">
-            <div class="label" style="display:flex; align-items:center; gap:0.4rem;"><span class="pulse-dot"></span> Usuarios Online Ahora</div>
-            <div class="value" id="rtOnline">—</div>
-            <div style="font-size:0.7rem; color:#64748b;">últimos 5 minutos</div>
-          </div>
-          <div class="stat">
-            <div class="label">📅 Visitas Hoy</div>
-            <div class="value" id="rtToday">—</div>
-            <div style="font-size:0.7rem; color:#64748b;">conteo real del día</div>
-          </div>
-          <div class="stat">
-            <div class="label">📈 Visitas Totales</div>
-            <div class="value" id="rtTotal">—</div>
-            <div style="font-size:0.7rem; color:#64748b;">acumulado histórico</div>
-          </div>
-          <div class="stat">
-            <div class="label">🏆 Calculadora #1 Hoy</div>
-            <div class="value" id="rtTop" style="font-size:1rem;">—</div>
-            <div style="font-size:0.7rem; color:#64748b;" id="rtTopViews">&nbsp;</div>
-          </div>
-        </div>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr><th>Página</th><th>Visitas reales</th><th></th></tr>
-            </thead>
-            <tbody id="rtPages">
-              <tr><td colspan="3" style="color:#64748b;">Cargando…</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <button style="margin-top:1rem;" onclick="loadRealVisits()">⬇ Cargar visitas reales en el simulador</button>
-        <span id="loadRealMsg" style="font-size:0.75rem; color:#6ee7b7; margin-left:0.5rem; display:none;">✓ Cargadas en el Proyector de Ingresos</span>
-      </div>
-
-      <!-- Resumen del portal -->
-      <div class="card">
-        <h2>🗂️ Resumen del Portal</h2>
-        <div class="grid grid-4">
-          <div class="stat"><div class="label">Calculadoras publicadas</div><div class="value">10</div></div>
-          {categoriasResumen.map(({ cat, cant }) => (
-            <div class="stat"><div class="label">{cat}</div><div class="value">{cant}</div></div>
-          ))}
-        </div>
-        <div class="section-title">Estado técnico</div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <span class="badge">✓ Sitemap activo</span>
-          <span class="badge">✓ Schema JSON-LD activo</span>
-          <span class="badge">✓ Cloudflare Web Analytics activo</span>
-          <span class="badge">✓ SSL / Cloudflare Workers</span>
-          <span class="badge gray">🔓 Esta página: noindex, nofollow</span>
-        </div>
-      </div>
-
-      <!-- Proyector de ingresos -->
-      <div class="card">
-        <h2>💸 Proyector de Ingresos (AdSense + Afiliados)</h2>
-        <div class="grid grid-2">
-          <div>
-            <label for="visitas">Visitas diarias actuales</label>
-            <input type="number" id="visitas" value="100" min="0" oninput="calc()" />
-            <label for="crecimiento" style="margin-top:1rem;">Crecimiento mensual estimado: <span id="crecLabel" style="color:#38bdf8;">10%</span></label>
-            <input type="range" id="crecimiento" min="0" max="50" value="10" oninput="calc()" />
-            <label for="rpm" style="margin-top:1rem;">RPM promedio (USD / 1000 visitas)</label>
-            <input type="number" id="rpm" value="3" min="0" step="0.1" oninput="calc()" />
-            <div style="display:flex; gap:0.4rem; margin-top:0.5rem; flex-wrap:wrap;">
-              <button class="ghost" onclick="setRpm(1.5)">Latam ~$1.50</button>
-              <button class="ghost" onclick="setRpm(3)">Mixto ~$3.00</button>
-              <button class="ghost" onclick="setRpm(6)">Alto CPC ~$6.00</button>
+      <main class="container" style="padding: 1.5rem 1.5rem 3rem;">
+        <!-- Live Traffic Section -->
+        <section class="card chart-card" aria-labelledby="live-traffic-title">
+          <div class="chart-header">
+            <h2 id="live-traffic-title" class="card-title"><span class="icon">📈</span> Tráfico en Tiempo Real</h2>
+            <div class="chart-tabs" role="tablist" aria-label="Vista del gráfico">
+              <button class="chart-tab active" role="tab" data-view="7d" aria-selected="true">Últimos 7 días</button>
+              <button class="chart-tab" role="tab" data-view="live" aria-selected="false">Pulso en vivo</button>
             </div>
-            <label for="conv" style="margin-top:1rem;">Tasa de conversión de afiliados (%)</label>
-            <input type="number" id="conv" value="1" min="0" step="0.1" oninput="calc()" />
-            <label for="commission" style="margin-top:1rem;">Comisión promedio por conversión (USD)</label>
-            <input type="number" id="commission" value="10" min="0" step="0.5" oninput="calc()" />
           </div>
-          <div>
-            <div class="stat" style="margin-bottom:0.8rem;"><div class="label">Ingresos diarios</div><div class="value" id="resDiario">$0.00</div></div>
-            <div class="stat" style="margin-bottom:0.8rem;"><div class="label">Ingresos mensuales</div><div class="value" id="resMensual">$0.00</div></div>
-            <div class="stat" style="margin-bottom:0.8rem;"><div class="label">Ingresos anuales</div><div class="value" id="resAnual">$0.00</div></div>
-            <label for="tasaArs">Cambio USD → ARS (editable)</label>
-            <input type="number" id="tasaArs" value="1200" min="1" oninput="calc()" />
-            <div class="stat" style="margin-top:0.8rem;"><div class="label">Mensual en ARS</div><div class="value" id="resMensualArs" style="font-size:1.2rem;">$0</div></div>
-            <div class="section-title">Proyección con crecimiento</div>
-            <div class="stat" style="margin-bottom:0.5rem;"><div class="label">En 6 meses</div><div class="value" id="res6m" style="font-size:1.1rem;">$0.00</div></div>
-            <div class="stat"><div class="label">En 12 meses</div><div class="value" id="res12m" style="font-size:1.1rem;">$0.00</div></div>
+
+          <!-- KPI Cards Row -->
+          <div class="grid grid-4" style="margin-bottom: 1.5rem;">
+            <div class="card kpi-card" style="padding: 1.25rem;">
+              <div class="kpi-label"><span class="pulse-dot" aria-hidden="true"></span> Usuarios Online Ahora</div>
+              <div class="kpi-value font-mono" id="rtOnline">—</div>
+              <div class="kpi-sub">últimos 5 minutos · actualización cada 15s</div>
+            </div>
+            <div class="card kpi-card" style="padding: 1.25rem;">
+              <div class="kpi-label">📅 Visitas Hoy</div>
+              <div class="kpi-value font-mono" id="rtToday">—</div>
+              <div class="kpi-sub">conteo real del día</div>
+            </div>
+            <div class="card kpi-card" style="padding: 1.25rem;">
+              <div class="kpi-label">📈 Visitas Totales</div>
+              <div class="kpi-value font-mono" id="rtTotal">—</div>
+              <div class="kpi-sub">acumulado histórico</div>
+            </div>
+            <div class="card kpi-card" style="padding: 1.25rem;">
+              <div class="kpi-label">🏆 Calculadora #1 Hoy</div>
+              <div class="kpi-value font-mono" id="rtTop" style="font-size: 1.5rem;">—</div>
+              <div class="kpi-sub" id="rtTopViews">—</div>
+            </div>
           </div>
-        </div>
-        <div class="section-title">Progreso hacia metas mensuales</div>
-        <div>
-          <div class="goal-label"><span>Meta $100 USD/mes</span><span id="pct100">0%</span></div>
-          <div class="progress-wrap"><div class="progress-bar" id="bar100" style="width:0%">0%</div></div>
-          <div class="goal-label" style="margin-top:0.8rem;"><span>Meta $500 USD/mes</span><span id="pct500">0%</span></div>
-          <div class="progress-wrap"><div class="progress-bar" id="bar500" style="width:0%">0%</div></div>
-          <div class="goal-label" style="margin-top:0.8rem;"><span>Meta $1,000 USD/mes</span><span id="pct1000">0%</span></div>
-          <div class="progress-wrap"><div class="progress-bar" id="bar1000" style="width:0%">0%</div></div>
-        </div>
-      </div>
 
-      <!-- Ranking de rentabilidad -->
-      <div class="card">
-        <h2>🏆 Ranking de Rentabilidad por Calculadora</h2>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr><th>Calculadora</th><th>Categoría</th><th>Potencial CPC/RPM</th><th>Notas</th><th></th></tr>
-            </thead>
-            <tbody>
-              {calculadoras.map((c) => (
-                <tr>
-                  <td><strong>{c.nombre}</strong></td>
-                  <td>{c.categoria}</td>
-                  <td><span class={`tag ${c.cpc === 'Alto' ? 'alto' : c.cpc === 'Medio' ? 'medio' : 'masivo'}`}>{c.cpc}</span></td>
-                  <td style="font-size:0.8rem; color:#94a3b8;">{c.potencial}</td>
-                  <td><a href={c.ruta} target="_blank">Abrir ↗</a></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+          <!-- Interactive Chart -->
+          <div class="chart-wrapper" role="img" aria-label="Gráfico de tráfico en tiempo real">
+            <svg class="chart-svg" id="trafficChart" aria-hidden="true"></svg>
+            <div class="chart-tooltip" id="chartTooltip" role="tooltip">
+              <div class="tooltip-date" id="tooltipDate"></div>
+              <div class="tooltip-value" id="TooltipValue"></div>
+            </div>
+          </div>
+          <div class="chart-legend">
+            <div class="chart-legend-item"><span class="chart-legend-color" style="background: linear-gradient(135deg, var(--orange), var(--orange-light));"></span> Visitas</div>
+            <div class="chart-legend-item"><span class="chart-legend-color" style="background: var(--orange-glow);"></span> Área</div>
+          </div>
 
-      <!-- Centro de mando -->
-      <div class="card">
-        <h2>🚀 Centro de Mando</h2>
-        <div class="grid grid-4">
-          {metasExternos.map((m) => (
-            <a href={m.url} target="_blank" rel="noopener" class="btn-ext">
-              <span class="icono">{m.icono}</span>
-              <span class="nombre">{m.nombre}</span>
-              <span class="desc">{m.desc}</span>
-            </a>
-          ))}
-        </div>
-      </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; flex-wrap: wrap; gap: 0.75rem;">
+            <button class="btn-ghost" onclick="loadRealVisits()" style="padding: 0.75rem 1.25rem;">⬇ Cargar visitas reales en el simulador</button>
+            <button class="btn-ghost" onclick="loadStats()" style="padding: 0.75rem 1.25rem;">↻ Actualizar ahora</button>
+            <span id="loadRealMsg">✓ Cargadas en el Proyector de Ingresos</span>
+          </div>
+        </section>
 
-      <!-- Checklist de monetización -->
-      <div class="card">
-        <h2>✅ Checklist de Monetización (se guarda en tu navegador)</h2>
-        <div id="checklist">
-          {checklistItems.map((item, i) => (
-            <label class="check-item" data-key={`chk-${i}`}>
-              <input type="checkbox" onchange="toggleCheck(this)" />
-              <span>{item}</span>
-            </label>
-          ))}
-        </div>
-        <p style="font-size:0.75rem; color:#64748b; margin-top:0.75rem;">El estado se guarda en localStorage de este navegador.</p>
-      </div>
+        <hr class="section-divider" />
 
-      <footer style="text-align:center; color:#475569; font-size:0.75rem; padding:2rem 0;">
-        Panel privado — <span class="badge gray">noindex, nofollow</span> · excluido de sitemap y robots.txt
-      </footer>
+        <!-- Income Projector -->
+        <section class="card section" aria-labelledby="projector-title">
+          <h2 id="projector-title" class="card-title"><span class="icon">💰</span> Proyector de Ingresos (AdSense + Afiliados)</h2>
+          <div class="projector-grid">
+            <div>
+              <div class="input-group">
+                <label class="input-label">Visitas diarias actuales <span class="value" id="visitasLabel">100</span></label>
+                <input type="range" id="visitas" class="input-range" min="0" max="10000" value="100" oninput="updateVisitasLabel(); calc()" />
+                <input type="number" id="visitasNum" class="input-field" value="100" min="0" oninput="syncVisitas(this.value); calc()" style="margin-top: 0.5rem;" placeholder="O ingresá valor exacto" />
+              </div>
+              <div class="input-group">
+                <label class="input-label">Crecimiento mensual estimado <span class="value" id="crecLabel">10%</span></label>
+                <input type="range" id="crecimiento" class="input-range" min="0" max="50" value="10" oninput="document.getElementById('crecLabel').textContent = this.value + '%'; calc()" />
+              </div>
+              <div class="input-group">
+                <label class="input-label">RPM promedio (USD / 1.000 visitas)</label>
+                <input type="number" id="rpm" class="input-field" value="3" min="0" step="0.1" oninput="calc()" />
+                <div class="quick-buttons" role="group" aria-label="Presets de RPM">
+                  <button class="btn-quick" onclick="setRpm(1.5)" data-rpm="1.5">Latam ~$1.50</button>
+                  <button class="btn-quick active" onclick="setRpm(3)" data-rpm="3">Mixto ~$3.00</button>
+                  <button class="btn-quick" onclick="setRpm(6)" data-rpm="6">Alto CPC ~$6.00</button>
+                </div>
+              </div>
+              <div class="input-group">
+                <label class="input-label">Tasa conversión afiliados (%)</label>
+                <input type="number" id="conv" class="input-field" value="1" min="0" step="0.1" oninput="calc()" />
+              </div>
+              <div class="input-group">
+                <label class="input-label">Comisión promedio por conversión (USD)</label>
+                <input type="number" id="commission" class="input-field" value="10" min="0" step="0.5" oninput="calc()" />
+              </div>
+            </div>
+            <div>
+              <div class="grid grid-2" style="margin-bottom: 1rem;">
+                <div class="result-card"><div class="result-label">Ingresos diarios</div><div class="result-value font-mono" id="resDiario">$0.00</div></div>
+                <div class="result-card"><div class="result-label">Ingresos mensuales</div><div class="result-value font-mono" id="resMensual">$0.00</div></div>
+                <div class="result-card"><div class="result-label">Ingresos anuales</div><div class="result-value font-mono" id="resAnual">$0.00</div></div>
+                <div class="result-card"><div class="result-label">Mensual en ARS</div><div class="result-value font-mono ars" id="resMensualArs">$0</div></div>
+              </div>
+              <div class="input-group" style="margin-bottom: 1rem;">
+                <label class="input-label">Cambio USD → ARS</label>
+                <input type="number" id="tasaArs" class="input-field" value="1200" min="1" oninput="calc()" />
+              </div>
+              <div class="result-card" style="margin-bottom: 1.5rem;"><div class="result-label">Proyección 6 meses (crec. compuesto)</div><div class="result-value font-mono" id="res6m">$0.00</div></div>
+              <div class="result-card"><div class="result-label">Proyección 12 meses</div><div class="result-value font-mono" id="res12m">$0.00</div></div>
+            </div>
+          </div>
+
+          <div class="goals-section" style="margin-top: 1.5rem;">
+            <h3 style="font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem;">Progreso hacia metas mensuales</h3>
+            <div class="goal-row">
+              <div class="goal-header"><span class="goal-label">Meta $100 USD/mes</span><span class="goal-pct" id="pct100">0%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="bar100" style="width: 0%"></div></div>
+            </div>
+            <div class="goal-row">
+              <div class="goal-header"><span class="goal-label">Meta $500 USD/mes</span><span class="goal-pct" id="pct500">0%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="bar500" style="width: 0%"></div></div>
+            </div>
+            <div class="goal-row">
+              <div class="goal-header"><span class="goal-label">Meta $1.000 USD/mes</span><span class="goal-pct" id="pct1000">0%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" id="bar1000" style="width: 0%"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="section-divider" />
+
+        <!-- Profitability Ranking -->
+        <section class="card section" aria-labelledby="ranking-title">
+          <h2 id="ranking-title" class="card-title"><span class="icon">🏆</span> Ranking de Rentabilidad por Calculadora</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Calculadora</th><th>Categoría</th><th>Potencial CPC</th><th>Notas</th><th></th></tr>
+              </thead>
+              <tbody id="rankingBody">
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <hr class="section-divider" />
+
+        <!-- Command Center -->
+        <section class="card section" aria-labelledby="cmd-title">
+          <h2 id="cmd-title" class="card-title"><span class="icon">🚀</span> Centro de Mando</h2>
+          <div class="ext-grid">
+            {metasExternos.map((m) => `
+              <a href="${m.url}" target="_blank" rel="noopener" class="ext-card">
+                <span class="ext-icon">${m.icono}</span>
+                <span class="ext-name">${m.nombre}</span>
+                <span class="ext-desc">${m.desc}</span>
+              </a>
+            `).join('')}
+          </div>
+        </section>
+
+        <hr class="section-divider" />
+
+        <!-- Monetization Checklist -->
+        <section class="card section" aria-labelledby="checklist-title">
+          <h2 id="checklist-title" class="card-title"><span class="icon">✅</span> Checklist de Monetización</h2>
+          <div class="checklist" id="checklist">
+            {checklistItems.map((item, i) => `
+              <label class="check-item" data-key="chk-${i}">
+                <input type="checkbox" onchange="toggleCheck(this)" />
+                <span>${item}</span>
+              </label>
+            `).join('')}
+          </div>
+          <p style="margin-top: 1rem; font-size: 0.7rem; color: var(--text-muted); text-align: center;">El estado se guarda en localStorage de este navegador.</p>
+        </section>
+
+        <footer class="dashboard-footer">
+          Panel privado · <span class="badge-inline badge-outline">noindex, nofollow</span> · Excluido de sitemap y robots.txt
+        </footer>
+      </main>
     </div>
 
-    <script is:inline>
-      // Astro envuelve scripts inline en IIFE: sin window.x los onclick del HTML no ven las funciones.
-      const PANEL_PASSWORD = 'admin2026';
-      const KEY = 'panel-auth';
-      const CHECK_KEY = 'panel-checklist';
+    <script is:inline define:vars={{ PANEL_PASSWORD }}>
+      // ===== CONFIG & STATE =====
+      const AUTH_KEY = 'panel_auth_expires';
+      const CHECK_KEY = 'panel_checklist_v2';
+      const STATS_KEY = 'panel_stats_key';
+      const LIVE_HISTORY_MAX = 120; // 2 horas de puntos a 1 min
 
+      let dailySeriesData = [];    // Datos de 7 días desde KV
+      let liveSeriesData = [];     // Puntos muestreados en vivo [{t, online, views}]
+      let realVisitsData = [];     // topPages para tabla y simulador
+      let currentChartView = '7d'; // '7d' | 'live'
+      let statsRefreshInterval = null;
+      let livePulseInterval = null;
+
+      const PANEL_PASSWORD = PANEL_PASSWORD;
+
+      // ===== UTILS =====
+      function fmtUSD(n) {
+        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(n);
+      }
+      function fmtARS(n) {
+        return '$' + new Intl.NumberFormat('es-AR').format(Math.round(n));
+      }
+      function fmtNum(n) {
+        return new Intl.NumberFormat('es-AR').format(n);
+      }
+      function nowISO() { return new Date().toISOString(); }
+      function timeLabel(iso) { return new Date(iso).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }); }
+      function dateLabel(iso) { return new Date(iso).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit' }); }
+
+      // ===== LOCK SCREEN / AUTH =====
       function tryLogin() {
         const input = document.getElementById('pwd');
-        const val = (input && input.value ? input.value : '').trim();
+        const val = (input?.value || '').trim();
         if (val === PANEL_PASSWORD) {
-          sessionStorage.setItem(KEY, '1');
+          const expires = Date.now() + 30 * 24 * 60 * 60 * 1000; // 30 días
+          localStorage.setItem(AUTH_KEY, String(expires));
           document.getElementById('lockscreen').style.display = 'none';
           document.getElementById('dashboard').style.display = 'block';
-          document.getElementById('error').style.display = 'none';
-          calc();
+          document.getElementById('lockError').style.display = 'none';
+          input.value = '';
+          initDashboard();
         } else {
-          document.getElementById('error').style.display = 'block';
-          if (input) input.value = '';
+          document.getElementById('lockError').style.display = 'block';
+          input.value = '';
+          input.focus();
         }
       }
       function logout() {
-        sessionStorage.removeItem(KEY);
+        localStorage.removeItem(AUTH_KEY);
         document.getElementById('dashboard').style.display = 'none';
         document.getElementById('lockscreen').style.display = 'flex';
+        clearInterval(statsRefreshInterval);
+        clearInterval(livePulseInterval);
       }
-      function fmtUSD(n) {
-        return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
+      function checkAuth() {
+        const exp = parseInt(localStorage.getItem(AUTH_KEY) || '0', 10);
+        return exp > Date.now();
       }
-      function setRpm(v) {
-        document.getElementById('rpm').value = v;
-        calc();
-      }
-      // Exponer al scope global para los onclick del HTML
-      window.tryLogin = tryLogin;
-      window.logout = logout;
-      window.setRpm = setRpm;
+      document.getElementById('pwd').addEventListener('keydown', (e) => { if (e.key === 'Enter') tryLogin(); });
 
-      function initPanel() {
-        document.getElementById('pwd').addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') tryLogin();
+      // ===== DASHBOARD INIT =====
+      function initDashboard() {
+        if (document.getElementById('dashboard').style.display !== 'block') return;
+        initTabs();
+        loadStats();
+        initLivePulse();
+        loadChecks();
+        calc();
+
+        statsRefreshInterval = setInterval(loadStats, 15000);
+      }
+
+      // ===== TABS =====
+      function initTabs() {
+        document.querySelectorAll('.chart-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.chart-tab').forEach(b => {
+              b.classList.remove('active');
+              b.setAttribute('aria-selected', 'false');
+            });
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+            currentChartView = btn.dataset.view;
+            renderChart();
+          });
         });
-        document.getElementById('login-btn').addEventListener('click', tryLogin);
-        if (sessionStorage.getItem(KEY) === '1') {
-          document.getElementById('lockscreen').style.display = 'none';
-          document.getElementById('dashboard').style.display = 'block';
-          calc();
+      }
+
+      // ===== STATS LOADING =====
+      async function loadStats() {
+        const key = localStorage.getItem(STATS_KEY) || PANEL_PASSWORD;
+        try {
+          const res = await fetch('/api/stats?key=' + encodeURIComponent(key));
+          if (res.status === 401) { setStatsError('Clave inválida'); return; }
+          const data = await res.json();
+
+          // KPIs
+          document.getElementById('rtOnline').textContent = fmtNum(data.onlineNow);
+          document.getElementById('rtToday').textContent = fmtNum(data.todayViews);
+          document.getElementById('rtTotal').textContent = fmtNum(data.totalViews);
+
+          const top = data.topPages?.[0];
+          document.getElementById('rtTop').textContent = top ? top.path.replace(/\/calculadora-|\/$/g, '').replace(/-/g, ' ') : 'Sin datos';
+          document.getElementById('rtTopViews').textContent = top ? fmtNum(top.views) + ' visitas' : '—';
+
+          // Data for chart & tables
+          dailySeriesData = data.dailySeries || [];
+          realVisitsData = data.topPages || [];
+
+          renderRanking();
+          renderChart();
+        } catch (e) {
+          setStatsError('Sin conexión con /api/stats');
         }
       }
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initPanel);
-      } else {
-        initPanel();
+      function setStatsError(msg) {
+        document.getElementById('rtOnline').textContent = '—';
+        document.getElementById('rtToday').textContent = '—';
+        document.getElementById('rtTotal').textContent = '—';
+        document.getElementById('rtTop').textContent = 'Error';
+        document.getElementById('rtTopViews').textContent = msg;
       }
 
-      function fmtUSD(n) {
-        return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
+      // ===== LIVE PULSE =====
+      async function initLivePulse() {
+        // Sample every 60s while panel open
+        livePulseInterval = setInterval(async () => {
+          if (document.hidden) return;
+          try {
+            const key = localStorage.getItem(STATS_KEY) || PANEL_PASSWORD;
+            const res = await fetch('/api/stats?key=' + encodeURIComponent(key));
+            if (res.ok) {
+              const data = await res.json();
+              liveSeriesData.push({ t: Date.now(), online: data.onlineNow, views: data.todayViews });
+              if (liveSeriesData.length > LIVE_HISTORY_MAX) liveSeriesData.shift();
+              if (currentChartView === 'live') renderChart();
+            }
+          } catch (e) {}
+        }, 60000);
+
+        // Initial sample
+        try {
+          const key = localStorage.getItem(STATS_KEY) || PANEL_PASSWORD;
+          const res = await fetch('/api/stats?key=' + encodeURIComponent(key));
+          if (res.ok) {
+            const data = await res.json();
+            liveSeriesData.push({ t: Date.now(), online: data.onlineNow, views: data.todayViews });
+          }
+        } catch (e) {}
+      }
+
+      // ===== CHART RENDERING =====
+      function renderChart() {
+        const svg = document.getElementById('trafficChart');
+        const wrapper = svg.parentElement;
+        const rect = wrapper.getBoundingClientRect();
+        const width = rect.width;
+        const height = 300;
+        const padding = { top: 20, right: 30, bottom: 40, left: 60 };
+        const innerW = width - padding.left - padding.right;
+        const innerH = height - padding.top - padding.bottom;
+
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+        svg.innerHTML = '';
+
+        let points = [];
+        let xLabels = [];
+        let yMax = 1;
+        let isLive = currentChartView === 'live';
+
+        if (isLive) {
+          // Live pulse view: use liveSeriesData (last 120 samples = 2h)
+          if (liveSeriesData.length < 2) {
+            svg.innerHTML = '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="var(--text-muted)" font-size="0.9rem">Esperando datos en vivo…</text>';
+            return;
+          }
+          points = liveSeriesData.map(d => d.views);
+          xLabels = liveSeriesData.map(d => timeLabel(new Date(d.t).toISOString()));
+          yMax = Math.max(...points, 1);
+        } else {
+          // 7-day view
+          if (dailySeriesData.length === 0) {
+            svg.innerHTML = '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="var(--text-muted)" font-size="0.9rem">Sin datos históricos disponibles</text>';
+            return;
+          }
+          points = dailySeriesData.map(d => d.views);
+          xLabels = dailySeriesData.map(d => d.date);
+          yMax = Math.max(...points, 1);
+        }
+
+        // Add 10% headroom
+        yMax *= 1.15;
+
+        // Scales
+        const xStep = innerW / Math.max(points.length - 1, 1);
+        const yScale = innerH / yMax;
+
+        // Grid lines (horizontal)
+        const gridLines = 4;
+        for (let i = 0; i <= gridLines; i++) {
+          const y = padding.top + (innerH / gridLines) * i;
+          const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', padding.left);
+          line.setAttribute('x2', width - padding.right);
+          line.setAttribute('y1', y);
+          line.setAttribute('y2', y);
+          line.setAttribute('stroke', 'rgba(255,255,255,0.04)');
+          line.setAttribute('stroke-width', '1');
+          svg.appendChild(line);
+
+          // Y-axis labels
+          const val = Math.round(yMax * (1 - i / gridLines));
+          const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          label.setAttribute('x', padding.left - 10);
+          label.setAttribute('y', y + 4);
+          label.setAttribute('text-anchor', 'end');
+          label.setAttribute('fill', 'var(--text-muted)');
+          label.setAttribute('font-size', '0.65rem');
+          label.setAttribute('font-family', 'JetBrains Mono, monospace');
+          label.textContent = fmtNum(val);
+          svg.appendChild(label);
+        }
+
+        // Area path (gradient fill)
+        let areaPath = `M ${padding.left} ${padding.top + innerH}`;
+        points.forEach((v, i) => {
+          const x = padding.left + i * xStep;
+          const y = padding.top + innerH - v * yScale;
+          if (i === 0) areaPath += ` L ${x} ${y}`;
+          else areaPath += ` L ${x} ${y}`;
+        });
+        areaPath += ` L ${padding.left + (points.length - 1) * xStep} ${padding.top + innerH} Z`;
+
+        const area = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        area.setAttribute('d', areaPath);
+        area.setAttribute('fill', 'url(#areaGradient)');
+        area.setAttribute('opacity', '0.6');
+        svg.appendChild(area);
+
+        // Line path
+        let linePath = '';
+        points.forEach((v, i) => {
+          const x = padding.left + i * xStep;
+          const y = padding.top + innerH - v * yScale;
+          linePath += (i === 0 ? 'M' : 'L') + ` ${x} ${y}`;
+        });
+
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        line.setAttribute('d', linePath);
+        line.setAttribute('stroke', 'var(--orange)');
+        line.setAttribute('stroke-width', '2.5');
+        line.setAttribute('fill', 'none');
+        line.setAttribute('stroke-linecap', 'round');
+        line.setAttribute('stroke-linejoin', 'round');
+        svg.appendChild(line);
+
+        // Points
+        points.forEach((v, i) => {
+          const x = padding.left + i * xStep;
+          const y = padding.top + innerH - v * yScale;
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', x);
+          circle.setAttribute('cy', y);
+          circle.setAttribute('r', '4');
+          circle.setAttribute('fill', 'var(--orange)');
+          circle.setAttribute('stroke', 'var(--bg-deep)');
+          circle.setAttribute('stroke-width', '2');
+          circle.setAttribute('data-index', i);
+          circle.setAttribute('data-value', v);
+          circle.setAttribute('data-label', xLabels[i]);
+          circle.style.cursor = 'crosshair';
+          circle.style.transition = 'r 0.15s, transform 0.15s';
+          svg.appendChild(circle);
+        });
+
+        // X-axis labels
+        const labelStep = Math.max(1, Math.floor(points.length / 7));
+        points.forEach((v, i) => {
+          if (i % labelStep === 0 || i === points.length - 1) {
+            const x = padding.left + i * xStep;
+            const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            label.setAttribute('x', x);
+            label.setAttribute('y', height - padding.bottom + 18);
+            label.setAttribute('text-anchor', i === 0 ? 'start' : (i === points.length - 1 ? 'end' : 'middle'));
+            label.setAttribute('fill', 'var(--text-muted)');
+            label.setAttribute('font-size', '0.65rem');
+            label.setAttribute('font-family', 'JetBrains Mono, monospace');
+            label.textContent = xLabels[i];
+            svg.appendChild(label);
+          }
+        });
+
+        // Defs for gradient
+        const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+        const grad = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient');
+        grad.setAttribute('id', 'areaGradient');
+        grad.setAttribute('x1', '0%'); grad.setAttribute('y1', '0%');
+        grad.setAttribute('x2', '0%'); grad.setAttribute('y2', '100%');
+        const stop1 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+        stop1.setAttribute('offset', '0%'); stop1.setAttribute('stop-color', 'var(--orange)'); stop1.setAttribute('stop-opacity', '0.35');
+        const stop2 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
+        stop2.setAttribute('offset', '100%'); stop2.setAttribute('stop-color', 'var(--orange)'); stop2.setAttribute('stop-opacity', '0');
+        grad.appendChild(stop1); grad.appendChild(stop2);
+        defs.appendChild(grad);
+        svg.appendChild(defs);
+
+        // Tooltip interactions
+        setupTooltip(svg, points, xLabels, padding, innerH, yScale, xStep, yMax);
+      }
+
+      function setupTooltip(svg, points, xLabels, padding, innerH, yScale, xStep, yMax) {
+        const tooltip = document.getElementById('chartTooltip');
+        const tooltipDate = document.getElementById('tooltipDate');
+        const tooltipValue = document.getElementById('TooltipValue');
+        const wrapper = svg.parentElement;
+
+        // Use a single mousemove listener on wrapper
+        wrapper.onmousemove = (e) => {
+          const rect = wrapper.getBoundingClientRect();
+          const mouseX = e.clientX - rect.left;
+
+          // Find closest point
+          let closestIdx = 0;
+          let minDist = Infinity;
+          points.forEach((v, i) => {
+            const x = padding.left + i * xStep;
+            const dist = Math.abs(mouseX - x);
+            if (dist < minDist) { minDist = dist; closestIdx = i; }
+          });
+
+          // Show tooltip near point
+          const pointX = padding.left + closestIdx * xStep;
+          const pointY = padding.top + innerH - points[closestIdx] * yScale;
+
+          tooltipDate.textContent = currentChartView === 'live' ? `Hora: ${xLabels[closestIdx]}` : `Fecha: ${xLabels[closestIdx]}`;
+          tooltipValue.textContent = `Visitas: ${fmtNum(points[closestIdx])}`;
+
+          tooltip.style.left = `${pointX}px`;
+          tooltip.style.top = `${pointY}px`;
+          tooltip.classList.add('visible');
+        };
+
+        wrapper.onmouseleave = () => {
+          tooltip.classList.remove('visible');
+        };
+      }
+
+      // ===== RANKING TABLE =====
+      function renderRanking() {
+        const tbody = document.getElementById('rankingBody');
+        if (!realVisitsData.length) {
+          tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted); text-align:center; padding:2rem;">Sin visitas registradas todavía</td></tr>';
+          return;
+        }
+        tbody.innerHTML = realVisitsData.map(p => `
+          <tr>
+            <td><strong>${p.path.replace(/\/calculadora-|\/$/g, '').replace(/-/g, ' ')}</strong></td>
+            <td>${calculadoras.find(c => c.ruta === p.path)?.categoria || '—'}</td>
+            <td><span class="tag ${p.path.includes('interes') || p.path.includes('aguinaldo') || p.path.includes('cuotas') || p.path.includes('tarifa') ? 'tag-alto' : p.path.includes('calorias') || p.path.includes('imc') || p.path.includes('consumo') ? 'tag-medio' : 'tag-masivo'}">${calculadoras.find(c => c.ruta === p.path)?.cpc || 'Masivo'}</span></td>
+            <td style="font-size:0.75rem; color:var(--text-muted);">${calculadoras.find(c => c.ruta === p.path)?.potencial || '—'}</td>
+            <td><a href="${p.path}" target="_blank" class="btn-link">Abrir ↗</a></td>
+          </tr>
+        `).join('');
+      }
+
+      // ===== INCOME PROJECTOR =====
+      function updateVisitasLabel() {
+        document.getElementById('visitasLabel').textContent = document.getElementById('visitas').value;
+        document.getElementById('visitasNum').value = document.getElementById('visitas').value;
+      }
+      function syncVisitas(v) {
+        document.getElementById('visitas').value = v;
+        document.getElementById('visitasLabel').textContent = v;
       }
       function setRpm(v) {
         document.getElementById('rpm').value = v;
+        document.querySelectorAll('.btn-quick').forEach(b => {
+          b.classList.toggle('active', parseFloat(b.dataset.rpm) === v);
+        });
         calc();
       }
       function calc() {
@@ -355,11 +921,7 @@ const metasExternos = [
         const commission = +document.getElementById('commission').value || 0;
         const tasaArs = +document.getElementById('tasaArs').value || 1;
 
-        document.getElementById('crecLabel').textContent = (crec * 100).toFixed(0) + '%';
-
-        // AdSense: visitas/1000 * RPM
         const adsDiario = (visitas / 1000) * rpm;
-        // Afiliados: ~5% de las visitas hace click en enlace de afiliado, tasa de conversión aplica
         const afilDiario = visitas * 0.05 * conv * commission;
         const diario = adsDiario + afilDiario;
         const mensual = diario * 30;
@@ -368,9 +930,8 @@ const metasExternos = [
         document.getElementById('resDiario').textContent = fmtUSD(diario);
         document.getElementById('resMensual').textContent = fmtUSD(mensual);
         document.getElementById('resAnual').textContent = fmtUSD(anual);
-        document.getElementById('resMensualArs').textContent = '$' + Math.round(mensual * tasaArs).toLocaleString('es-AR');
+        document.getElementById('resMensualArs').textContent = fmtARS(mensual * tasaArs);
 
-        // Proyección a 6 y 12 meses con crecimiento compuesto de visitas
         let visitasSim = visitas, total6 = 0, total12 = 0;
         for (let m = 1; m <= 12; m++) {
           visitasSim *= (1 + crec);
@@ -381,75 +942,23 @@ const metasExternos = [
         document.getElementById('res6m').textContent = fmtUSD(total6);
         document.getElementById('res12m').textContent = fmtUSD(total12);
 
-        // Metas
         [['100', 100], ['500', 500], ['1000', 1000]].forEach(([id, goal]) => {
           const pct = Math.min((mensual / goal) * 100, 100);
-          const pctR = pct.toFixed(1);
-          document.getElementById('pct' + id).textContent = pctR + '%';
+          document.getElementById('pct' + id).textContent = pct.toFixed(1) + '%';
           document.getElementById('bar' + id).style.width = pct + '%';
-          document.getElementById('bar' + id).textContent = pct >= 8 ? pctR + '%' : '';
         });
       }
-
       window.calc = calc;
+      window.setRpm = setRpm;
 
-      function toggleCheck(checkbox) {
-        const key = checkbox.parentElement.dataset.key;
-        const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}');
-        saved[key] = checkbox.checked;
-        localStorage.setItem(CHECK_KEY, JSON.stringify(saved));
-        checkbox.parentElement.classList.toggle('done', checkbox.checked);
-      }
-      (function loadChecks() {
-        const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}');
-        document.querySelectorAll('.check-item').forEach((el) => {
-          const key = el.dataset.key;
-          if (saved[key]) {
-            el.querySelector('input').checked = true;
-            el.classList.add('done');
-          }
-        });
-      })();
-
-      // === Tráfico en tiempo real ===
-      const STATS_KEY = 'panel-stats-key';
-      let realVisits = null;
-
-      async function loadStats() {
-        const key = localStorage.getItem(STATS_KEY) || PANEL_PASSWORD;
-        try {
-          const res = await fetch('/api/stats?key=' + encodeURIComponent(key));
-          if (res.status === 401) { setStatsError('Clave inválida'); return; }
-          const data = await res.json();
-          document.getElementById('rtOnline').textContent = data.onlineNow;
-          document.getElementById('rtToday').textContent = data.todayViews.toLocaleString('es-AR');
-          document.getElementById('rtTotal').textContent = data.totalViews.toLocaleString('es-AR');
-          const top = data.topPages && data.topPages[0];
-          document.getElementById('rtTop').textContent = top ? top.path.replace(/\/calculadora-|\/$/g, '').replace(/-/g, ' ') : 'Sin datos aún';
-          document.getElementById('rtTopViews').textContent = top ? top.views.toLocaleString('es-AR') + ' visitas' : ' ';
-          realVisits = data.topPages || [];
-          const tbody = document.getElementById('rtPages');
-          if (!realVisits.length) {
-            tbody.innerHTML = '<tr><td colspan="3" style="color:#64748b;">Sin visitas registradas todavía — se registrarán a medida que lleguen visitantes.</td></tr>';
-          } else {
-            tbody.innerHTML = realVisits.map((p) =>
-              '<tr><td><a href="' + p.path + '" target="_blank">' + p.path + '</a></td><td><strong>' + p.views.toLocaleString('es-AR') + '</strong></td><td style="font-size:0.75rem;color:#94a3b8;">' + (data.totalViews ? Math.round((p.views / data.totalViews) * 100) : 0) + '% del total</td></tr>'
-            ).join('');
-          }
-        } catch (e) {
-          setStatsError('Sin conexión con /api/stats');
-        }
-      }
-      function setStatsError(msg) {
-        document.getElementById('rtPages').innerHTML = '<tr><td colspan="3" style="color:#f87171;">' + msg + '</td></tr>';
-      }
-      window.loadStats = loadStats;
-
+      // ===== LOAD REAL VISITS =====
       function loadRealVisits() {
-        if (!realVisits || !realVisits.length) { loadStats(); return; }
-        const total = realVisits.reduce((s, p) => s + p.views, 0);
+        if (!realVisitsData?.length) { loadStats(); return; }
+        const total = realVisitsData.reduce((s, p) => s + p.views, 0);
         if (!total) return;
         document.getElementById('visitas').value = Math.max(1, Math.round(total / 30));
+        document.getElementById('visitasNum').value = Math.max(1, Math.round(total / 30));
+        document.getElementById('visitasLabel').textContent = Math.max(1, Math.round(total / 30));
         calc();
         const msg = document.getElementById('loadRealMsg');
         msg.style.display = 'inline';
@@ -457,15 +966,31 @@ const metasExternos = [
       }
       window.loadRealVisits = loadRealVisits;
 
-      function initRealtime() {
-        loadStats();
-        setInterval(loadStats, 15000);
+      // ===== CHECKLIST =====
+      function toggleCheck(cb) {
+        const key = cb.parentElement.dataset.key;
+        const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}');
+        saved[key] = cb.checked;
+        localStorage.setItem(CHECK_KEY, JSON.stringify(saved));
+        cb.parentElement.classList.toggle('done', cb.checked);
       }
-      const prevInit = initPanel;
-      initPanel = function () {
-        prevInit();
-        initRealtime();
-      };
+      function loadChecks() {
+        const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}');
+        document.querySelectorAll('.check-item').forEach(el => {
+          const key = el.dataset.key;
+          if (saved[key]) {
+            el.querySelector('input').checked = true;
+            el.classList.add('done');
+          }
+        });
+      }
+
+      // ===== BOOT =====
+      if (checkAuth()) {
+        document.getElementById('lockscreen').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+        initDashboard();
+      }
     </script>
   </body>
 </html>

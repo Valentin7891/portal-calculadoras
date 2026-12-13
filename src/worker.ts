@@ -11,6 +11,25 @@ function todayKey(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
+function formatDateDDMM(date: Date): string {
+  const d = date.getDate().toString().padStart(2, '0');
+  const m = (date.getMonth() + 1).toString().padStart(2, '0');
+  return `${d}/${m}`;
+}
+
+async function getDailySeries(kv: KVNamespace): Promise<{ date: string; views: number }[]> {
+  const series: { date: string; views: number }[] = [];
+  const now = new Date();
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(now);
+    d.setDate(now.getDate() - i);
+    const key = `views:${d.toISOString().slice(0, 10)}`;
+    const val = parseInt((await kv.get(key)) || '0', 10);
+    series.push({ date: formatDateDDMM(d), views: val });
+  }
+  return series;
+}
+
 async function increment(kv: KVNamespace, key: string): Promise<void> {
   const current = parseInt((await kv.get(key)) || '0', 10);
   await kv.put(key, String(current + 1));
@@ -57,11 +76,12 @@ export default {
       }
       const day = todayKey();
 
-      const [online, todayViews, totalViews, pageKeys] = await Promise.all([
+      const [online, todayViews, totalViews, pageKeys, dailySeries] = await Promise.all([
         env.ANALYTICS_KV.list({ prefix: 'online:' }),
         env.ANALYTICS_KV.get(`views:${day}`),
         env.ANALYTICS_KV.get('views:total'),
         env.ANALYTICS_KV.list({ prefix: 'page:' }),
+        getDailySeries(env.ANALYTICS_KV),
       ]);
 
       const pages = await Promise.all(
@@ -78,6 +98,7 @@ export default {
           todayViews: parseInt(todayViews || '0', 10),
           totalViews: parseInt(totalViews || '0', 10),
           topPages: pages,
+          dailySeries,
         }),
         { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } }
       );
