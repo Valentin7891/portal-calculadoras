@@ -5,7 +5,7 @@ interface Env {
   ANALYTICS_KV: KVNamespace;
 }
 
-const ADMIN_KEY = 'admin2026';
+const ADMIN_KEY = '1597';
 
 function todayKey(): string {
   return new Date().toISOString().slice(0, 10);
