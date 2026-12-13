@@ -577,6 +577,39 @@ const metasExternos = [
     </div>
 
     <script is:inline>
+      // ===== CALCULADORAS DICTIONARY (available in browser script scope) =====
+      const calculadoras = {
+        '/': 'Portada (/)',
+        '/calculadora-interes-compuesto/': 'Interés Compuesto',
+        '/calculadora-aguinaldo-sueldo/': 'Aguinaldo y Sueldo',
+        '/calculadora-cuotas-vs-contado/': 'Cuotas vs Contado',
+        '/calculadora-tarifa-freelancer/': 'Tarifa Freelancer',
+        '/calculadora-calorias-macros/': 'Calorías y Macros',
+        '/calculadora-imc-peso-ideal/': 'IMC y Peso Ideal',
+        '/calculadora-consumo-electrico/': 'Consumo Eléctrico',
+        '/calculadora-porcentajes-descuentos/': 'Porcentajes y Descuentos',
+        '/calculadora-tiempo-lectura/': 'Tiempo de Lectura',
+        '/calculadora-asado-y-eventos/': 'Asado y Eventos',
+        '/privacidad/': 'Privacidad',
+        '/terminos/': 'Términos',
+        '/sobre-nosotros/': 'Sobre Nosotros',
+        '/contacto/': 'Contacto',
+      };
+
+      // Also keep metadata map for ranking table
+      const calculadorasMeta = {
+        '/calculadora-interes-compuesto/': { categoria: 'Matemáticas y Finanzas', cpc: 'Alto', tagClass: 'tag-alto', potencial: 'Alto CPC — finanzas personales, leads valiosos para bancos/fintech' },
+        '/calculadora-aguinaldo-sueldo/': { categoria: 'Trabajo y Freelance', cpc: 'Alto', tagClass: 'tag-alto', potencial: 'Alto CPC — búsquedas laborales/salariales con intención comercial' },
+        '/calculadora-cuotas-vs-contado/': { categoria: 'Compras Inteligentes', cpc: 'Alto', tagClass: 'tag-alto', potencial: 'Alto CPC — decisión de compra financiera, alto valor por click' },
+        '/calculadora-tarifa-freelancer/': { categoria: 'Trabajo y Freelance', cpc: 'Alto', tagClass: 'tag-alto', potencial: 'Alto CPC — freelancers calculando precios, audiencia comercial' },
+        '/calculadora-calorias-macros/': { categoria: 'Salud', cpc: 'Medio', tagClass: 'tag-medio', potencial: 'Medio CPC — tráfico con intención de compra (suplementos, dietas)' },
+        '/calculadora-imc-peso-ideal/': { categoria: 'Salud', cpc: 'Medio', tagClass: 'tag-medio', potencial: 'Medio CPC — alto volumen de búsquedas recurrentes' },
+        '/calculadora-consumo-electrico/': { categoria: 'Hogar y Energía', cpc: 'Medio', tagClass: 'tag-medio', potencial: 'Medio CPC — hogares optimizando facturas, estacional' },
+        '/calculadora-porcentajes-descuentos/': { categoria: 'Matemáticas y Finanzas', cpc: 'Masivo', tagClass: 'tag-masivo', potencial: 'Tráfico Masivo — búsquedas educativas gigantes, monetizar por volumen' },
+        '/calculadora-tiempo-lectura/': { categoria: 'Estudio y Productividad', cpc: 'Masivo', tagClass: 'tag-masivo', potencial: 'Tráfico Masivo — estudiantes y bloggers, volumen constante' },
+        '/calculadora-asado-y-eventos/': { categoria: 'Eventos y Ocio', cpc: 'Masivo', tagClass: 'tag-masivo', potencial: 'Tráfico Masivo — picos estacionales (fiestas, vacaciones)' },
+      };
+
       // ===== ROBUST LOGIN SYSTEM (defined FIRST) =====
       window.unlockPanel = function() {
         const input = document.getElementById('panel-password');
@@ -1030,15 +1063,18 @@ const metasExternos = [
           tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-muted); text-align:center; padding:2rem;">Sin visitas registradas todavía</td></tr>';
           return;
         }
-        tbody.innerHTML = realVisitsData.map(p => `
+        tbody.innerHTML = realVisitsData.map(p => {
+          const meta = calculadorasMeta[p.path] || { categoria: '—', cpc: 'Masivo', tagClass: 'tag-masivo', potencial: '—' };
+          const label = calculadoras[p.path] || p.path.replace(/\/calculadora-|\/$/g, '').replace(/-/g, ' ');
+          return `
           <tr>
-            <td><strong>${p.path.replace(/\/calculadora-|\/$/g, '').replace(/-/g, ' ')}</strong></td>
-            <td>${calculadoras.find(c => c.ruta === p.path)?.categoria || '—'}</td>
-            <td><span class="tag ${p.path.includes('interes') || p.path.includes('aguinaldo') || p.path.includes('cuotas') || p.path.includes('tarifa') ? 'tag-alto' : p.path.includes('calorias') || p.path.includes('imc') || p.path.includes('consumo') ? 'tag-medio' : 'tag-masivo'}">${calculadoras.find(c => c.ruta === p.path)?.cpc || 'Masivo'}</span></td>
-            <td style="font-size:0.75rem; color:var(--text-muted);">${calculadoras.find(c => c.ruta === p.path)?.potencial || '—'}</td>
+            <td><strong>${label}</strong></td>
+            <td>${meta.categoria}</td>
+            <td><span class="tag ${meta.tagClass}">${meta.cpc}</span></td>
+            <td style="font-size:0.75rem; color:var(--text-muted);">${meta.potencial}</td>
             <td><a href="${p.path}" target="_blank" class="btn-link">Abrir ↗</a></td>
           </tr>
-        `).join('');
+        `}).join('');
       }
 
       // ===== INCOME PROJECTOR =====
