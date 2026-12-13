@@ -714,29 +714,60 @@ const metasExternos = [
           if (res.status === 401) { setStatsError('Clave inválida (401)'); return; }
           const data = await res.json();
 
-          document.getElementById('rtOnline').textContent = fmtNum(data.onlineNow);
-          document.getElementById('rtToday').textContent = fmtNum(data.todayViews);
-          document.getElementById('rtTotal').textContent = fmtNum(data.totalViews);
+          // Safe parsing with nullish coalescing
+          const onlineNow = data.onlineNow ?? 0;
+          const todayViews = data.todayViews ?? 0;
+          const totalViews = data.totalViews ?? 0;
 
+          const elOnline = document.getElementById('rtOnline');
+          const elToday = document.getElementById('rtToday');
+          const elTotal = document.getElementById('rtTotal');
+          if (elOnline) elOnline.textContent = fmtNum(onlineNow);
+          if (elToday) elToday.textContent = fmtNum(todayViews);
+          if (elTotal) elTotal.textContent = fmtNum(totalViews);
+
+          // Top page: handle "/" -> "Portada (/)", clean calculator paths
           const top = data.topPages?.[0];
-          document.getElementById('rtTop').textContent = top ? top.path.replace(/\/calculadora-|\/$/g, '').replace(/-/g, ' ') : 'Sin datos';
-          document.getElementById('rtTopViews').textContent = top ? fmtNum(top.views) + ' visitas' : '—';
+          const elTop = document.getElementById('rtTop');
+          const elTopViews = document.getElementById('rtTopViews');
+          if (top?.path) {
+            let label = top.path;
+            if (label === '/') {
+              label = 'Portada (/)';
+            } else {
+              label = label.replace(/^\/calculadora-/, '').replace(/\/$/, '').replace(/-/g, ' ');
+              // Capitalize first letter of each word
+              label = label.replace(/\b\w/g, c => c.toUpperCase());
+            }
+            if (elTop) elTop.textContent = label;
+            if (elTopViews) elTopViews.textContent = fmtNum(top.views ?? 0) + ' visitas';
+          } else {
+            if (elTop) elTop.textContent = 'Sin datos aún';
+            if (elTopViews) elTopViews.textContent = '—';
+          }
 
-          dailySeriesData = data.dailySeries || [];
-          realVisitsData = data.topPages || [];
+          // Ensure arrays are valid
+          dailySeriesData = Array.isArray(data.dailySeries) ? data.dailySeries : [];
+          realVisitsData = Array.isArray(data.topPages) ? data.topPages : [];
 
           renderRanking();
           renderChart();
         } catch (e) {
-          setStatsError('Error conexión /api/stats');
+          console.error('[panel] loadStats error:', e);
+          setStatsError('Error: ' + (e?.message || 'desconocido'));
         }
       };
       function setStatsError(msg) {
-        document.getElementById('rtOnline').textContent = '—';
-        document.getElementById('rtToday').textContent = '—';
-        document.getElementById('rtTotal').textContent = '—';
-        document.getElementById('rtTop').textContent = 'Error';
-        document.getElementById('rtTopViews').textContent = msg;
+        const elOnline = document.getElementById('rtOnline');
+        const elToday = document.getElementById('rtToday');
+        const elTotal = document.getElementById('rtTotal');
+        const elTop = document.getElementById('rtTop');
+        const elTopViews = document.getElementById('rtTopViews');
+        if (elOnline) elOnline.textContent = '—';
+        if (elToday) elToday.textContent = '—';
+        if (elTotal) elTotal.textContent = '—';
+        if (elTop) elTop.textContent = 'Error';
+        if (elTopViews) elTopViews.textContent = msg;
       }
 
       // ===== LIVE PULSE =====
