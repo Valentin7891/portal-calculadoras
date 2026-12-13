@@ -206,8 +206,8 @@ const metasExternos = [
       .chart-tab { padding: 0.5rem 1rem; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); border-radius: 8px; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
       .chart-tab.active { background: linear-gradient(135deg, var(--orange), var(--orange-light)); color: #070709; }
       .chart-tab:not(.active):hover { color: var(--text-secondary); }
-      .chart-wrapper { position: relative; height: 300px; width: 100%; }
-      .chart-svg { width: 100%; height: 100%; display: block; }
+      .chart-wrapper { position: relative; height: 300px; width: 100%; overflow: visible; }
+      .chart-svg { width: 100%; height: 100%; display: block; overflow: visible; }
       .chart-tooltip {
         position: absolute; pointer-events: none; z-index: 20;
         background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 10px;
@@ -221,6 +221,24 @@ const metasExternos = [
       .chart-legend { display: flex; gap: 1.5rem; margin-top: 1rem; font-size: 0.75rem; color: var(--text-muted); }
       .chart-legend-item { display: flex; align-items: center; gap: 0.5rem; }
       .chart-legend-color { width: 12px; height: 12px; border-radius: 3px; }
+
+      /* Animated live point (pelotita) */
+      .chart-live-point {
+        filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.9));
+        transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .chart-live-point .live-core {
+        r: 6;
+      }
+      .chart-live-point .live-ring {
+        animation: liveRingPulse 1.8s ease-out infinite;
+        transform-origin: center;
+        transform-box: fill-box;
+      }
+      @keyframes liveRingPulse {
+        0% { r: 6; opacity: 0.8; }
+        100% { r: 15.6; opacity: 0; }
+      }
 
       /* Tables */
       .table-wrap { overflow-x: auto; }
@@ -495,32 +513,59 @@ const metasExternos = [
 
         <hr class="section-divider" />
 
-        <!-- Command Center -->
+        <!-- Command Center - HTML nativo (no string escapado) -->
         <section class="card section" aria-labelledby="cmd-title">
           <h2 id="cmd-title" class="card-title"><span class="icon">🚀</span> Centro de Mando</h2>
           <div class="ext-grid">
-            {metasExternos.map((m) => `
-              <a href="${m.url}" target="_blank" rel="noopener" class="ext-card">
-                <span class="ext-icon">${m.icono}</span>
-                <span class="ext-name">${m.nombre}</span>
-                <span class="ext-desc">${m.desc}</span>
-              </a>
-            `).join('')}
+            <a href="https://dash.cloudflare.com" target="_blank" rel="noopener" class="ext-card">
+              <span class="ext-icon">📊</span>
+              <span class="ext-name">Cloudflare Analytics</span>
+              <span class="ext-desc">Métricas reales de tráfico</span>
+            </a>
+            <a href="https://search.google.com/search-console" target="_blank" rel="noopener" class="ext-card">
+              <span class="ext-icon">🔍</span>
+              <span class="ext-name">Search Console</span>
+              <span class="ext-desc">Posiciones y clics en Google</span>
+            </a>
+            <a href="https://adsense.google.com" target="_blank" rel="noopener" class="ext-card">
+              <span class="ext-icon">💰</span>
+              <span class="ext-name">Google AdSense</span>
+              <span class="ext-desc">Ingresos publicitarios</span>
+            </a>
+            <a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fportal-calculadoras.tovalentin03.workers.dev%2F" target="_blank" rel="noopener" class="ext-card">
+              <span class="ext-icon">⚡</span>
+              <span class="ext-name">PageSpeed Insights</span>
+              <span class="ext-desc">Velocidad del sitio</span>
+            </a>
           </div>
         </section>
 
         <hr class="section-divider" />
 
-        <!-- Monetization Checklist -->
+        <!-- Monetization Checklist - HTML nativo (no string escapado) -->
         <section class="card section" aria-labelledby="checklist-title">
           <h2 id="checklist-title" class="card-title"><span class="icon">✅</span> Checklist de Monetización</h2>
           <div class="checklist" id="checklist">
-            {checklistItems.map((item, i) => `
-              <label class="check-item" data-key="chk-${i}">
-                <input type="checkbox" onchange="window.toggleCheck(this)" />
-                <span>${item}</span>
-              </label>
-            `).join('')}
+            <label class="check-item" data-key="chk-0">
+              <input type="checkbox" onchange="window.toggleCheck(this)" />
+              <span>Página de Política de Privacidad publicada</span>
+            </label>
+            <label class="check-item" data-key="chk-1">
+              <input type="checkbox" onchange="window.toggleCheck(this)" />
+              <span>Página de Términos y Condiciones publicada</span>
+            </label>
+            <label class="check-item" data-key="chk-2">
+              <input type="checkbox" onchange="window.toggleCheck(this)" />
+              <span>Página de Contacto publicada</span>
+            </label>
+            <label class="check-item" data-key="chk-3">
+              <input type="checkbox" onchange="window.toggleCheck(this)" />
+              <span>Primeras 100 visitas orgánicas mensuales</span>
+            </label>
+            <label class="check-item" data-key="chk-4">
+              <input type="checkbox" onchange="window.toggleCheck(this)" />
+              <span>Solicitud de AdSense enviada y aprobada</span>
+            </label>
           </div>
           <p style="margin-top: 1rem; font-size: 0.7rem; color: var(--text-muted); text-align: center;">El estado se guarda en localStorage de este navegador.</p>
         </section>
@@ -822,23 +867,60 @@ const metasExternos = [
         line.setAttribute('stroke-linejoin', 'round');
         svg.appendChild(line);
 
-        // Points
+        // Points (last one gets animated live-point class)
         points.forEach((v, i) => {
           const x = padding.left + i * xStep;
           const y = padding.top + innerH - v * yScale;
-          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-          circle.setAttribute('cx', x);
-          circle.setAttribute('cy', y);
-          circle.setAttribute('r', '4');
-          circle.setAttribute('fill', 'var(--orange)');
-          circle.setAttribute('stroke', 'var(--bg-deep)');
-          circle.setAttribute('stroke-width', '2');
-          circle.setAttribute('data-index', i);
-          circle.setAttribute('data-value', v);
-          circle.setAttribute('data-label', xLabels[i]);
-          circle.style.cursor = 'crosshair';
-          circle.style.transition = 'r 0.15s, transform 0.15s';
-          svg.appendChild(circle);
+          const isLast = i === points.length - 1;
+
+          if (isLast) {
+            // Animated live point group
+            const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            g.setAttribute('class', 'chart-live-point');
+            g.setAttribute('data-index', i);
+            g.setAttribute('data-value', v);
+            g.setAttribute('data-label', xLabels[i]);
+            g.style.cursor = 'crosshair';
+
+            // Outer ring (animated)
+            const ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            ring.setAttribute('class', 'live-ring');
+            ring.setAttribute('cx', x);
+            ring.setAttribute('cy', y);
+            ring.setAttribute('r', '6');
+            ring.setAttribute('fill', 'none');
+            ring.setAttribute('stroke', 'var(--orange)');
+            ring.setAttribute('stroke-width', '2');
+            g.appendChild(ring);
+
+            // Core circle
+            const core = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            core.setAttribute('class', 'live-core');
+            core.setAttribute('cx', x);
+            core.setAttribute('cy', y);
+            core.setAttribute('r', '6');
+            core.setAttribute('fill', '#FFF7ED');
+            core.setAttribute('stroke', 'var(--orange)');
+            core.setAttribute('stroke-width', '2.5');
+            g.appendChild(core);
+
+            svg.appendChild(g);
+          } else {
+            // Regular point
+            const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            circle.setAttribute('cx', x);
+            circle.setAttribute('cy', y);
+            circle.setAttribute('r', '4');
+            circle.setAttribute('fill', 'var(--orange)');
+            circle.setAttribute('stroke', 'var(--bg-deep)');
+            circle.setAttribute('stroke-width', '2');
+            circle.setAttribute('data-index', i);
+            circle.setAttribute('data-value', v);
+            circle.setAttribute('data-label', xLabels[i]);
+            circle.style.cursor = 'crosshair';
+            circle.style.transition = 'r 0.15s, transform 0.15s';
+            svg.appendChild(circle);
+          }
         });
 
         // X-axis labels
