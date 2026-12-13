@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const canonicalURL = 'https://portal-calculadoras.tovalentin03.workers.dev/sobre-nosotros/';
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    'description': 'Sobre este sitio de calculadoras: misión, privacidad del procesamiento, cómo se mantienen las fórmulas.',
+  },
+];
+---
+
+<BaseLayout
+  title="Sobre Nosotros — Calculadoras Prácticas"
+  description="Misión del portal de calculadoras: ofrecer micro-calculadoras rápidas, precisas, 100% gratuitas, sin registro y con todo el procesamiento privado en el navegador."
+  canonicalURL={canonicalURL}
+  calculatorName="Sobre Nosotros"
+  calculatorDescription="Información institucional del sitio de calculadoras"
+  calculatorCategory="Organización"
+  calculatorApplicationCategory="WebApplication"
+  calculatorOperatingSystem="Web"
+  calculatorOffersPrice="0"
+  calculatorOffersCurrency="EUR"
+>
+
+<main class="flex flex-col items-center px-8 py-12 lg:px-20">
+  <div class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+      Sobre Nosotros
+    </h1>
+
+    <div class="prose dark:prose-invert max-w-none">
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
+          Nuestra misión
+        </h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+          <strong>portal-calculadoras</strong> es un proyecto dedicado a ofrecer herramientas de cálculo rápidas y exactas para el día a día. Nuestra prioridad es:
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2">
+          <li><strong>Velocidad</strong> — resultados en milisegundos, sin esperar cargas</li>
+          <li><strong>Exactitud</strong> — fórmulas verificadas de fuentes oficiales</li>
+          <li><strong>Gratuidad</strong> — acceso 100% gratuito, sin registro ni suscripciones</li>
+          <li><strong>Privacidad</strong> — todo el procesamiento ocurre en el navegador</li>
+        </ul>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
+          ¿Cómo funcionan las calculadoras?
+        </h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+          Cada calculadora del sitio trabaja de la siguiente manera:
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2">
+          <li><strong>Procesamiento local</strong> — la fórmula JavaScript se ejecuta en tu navegador</li>
+          <li><strong>Sin servidor</strong> — no hay petición HTTP al servidor</li>
+          <li><strong>Offline</strong> — puedes usarlas aunque no tengas conexión (una vez cargadas)</li>
+          <li><strong>Transparencia</strong> — el código JavaScript está disponible para verificar</li>
+        </ul>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
+          ¿Por qué utilizar on-line?
+        </h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+          Aunque el cálculo ocurre localmente, el sitio también ofrece:
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2">
+          <li><strong>Consistencia</strong> — todas las calculadoras usan el mismo diseño y UX</li>
+          <li><strong>Agregación</strong> — conteo de visitas para entender mejor qué herramientas se usan más</li>
+          <li><strong>Diseño responsivo</strong> — funciona en móvil, tablet y escritorio</li>
+          <li><strong>Modo Oscuro</strong> — interfaz adaptativa para ahorrar batería en pantallas OLED</li>
+        </ul>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
+          Mantenimiento de las fórmulas
+        </h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+          Las fórmulas de los cálculos se mantienen actualizadas siguiendo la regla de <strong>no actualización automática sustraída</strong> de fuentes:
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2">
+          <li>Por seguridad manual: <strong>JAMÁS permitimos actualizaciones remotas</strong></li>
+          <li>Las fórmulas se actualizan solo cuando cambian las normativa internas oficiales</li>
+          <li>Todo el código JavaScript está expuesto en el repositorio para auditoría pública</li>
+          <li>Documentamos la fuente de cada fórmula en la etiqueta &lt;title&gt; de cada calculadora</li>
+        </ul>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mt-4">
+          Esto garantiza que CÁLCULADORas nunca cambien por scripts externos sin tu conocimiento.
+        </p>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
+          Privacidad del procesamiento
+        </h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+          No como diríamos "servidor": NO hay almacenamiento de VUESTRO ingreso ni datos. Las calculadoras:
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2">
+          <li>NO guardan lo que escribís en ningún campo de entrada</li>
+          <li>NO envían los resultados al servidor</li>
+          <li>NO usan cookies para recordar tus input</li>
+          <li>PUEDEN trabajar offline una vez se ha cargado la página</li>
+        </ul>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
+          Despliegue
+        </h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+          Este sitio está desplegado en <strong>Cloudflare Workers</strong> como activo estático, disponible en <a href="https://portal-calculadoras.tovalentin03.workers.dev" target="_blank" rel="noopener" class="text-primary-600 dark:text-primary-400 underline">portal-calculadoras.tovalentin03.workers.dev</a>.
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2 mt-4">
+          <li>Infraestructura segura: SSL/TLS y uso de deep connection</li>
+          <li>Latencia mínima: activos servidos cerca del usuario</li>
+          <li>Uptime garantizado a través de Edge Network</li>
+        </ul>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
+          Soporte y sugerencias
+        </h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+          Creemos que las mejores herramientas nacen de la comunidad. Si tenéis sugerencias o queréis proponer una nueva calculadora:
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2">
+          <li>Visitad la página de <strong>Contacto</strong></li>
+          <li>El formulario os permite proponer nuevas herramientas</li>
+          <li>Si encontráis algún error, nos ayudáis a mejorar mediante tu reporte</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+</BaseLayout>

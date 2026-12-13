@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const canonicalURL = 'https://portal-calculadoras.tovalentin03.workers.dev/terminos/';
+
+const faqSchema = [
+  {
+    question: '¿Las calculadoras son gratuitas?',
+    answer: 'Sí, todas las calculadoras de este portal son 100% gratuitas. No requieren registro, ni pagos, ni instrucciones de contacto para usarlas.',
+  },
+  {
+    question: '¿Ofrecen asesoramiento profesional?',
+    answer: 'No. Las calculadoras tienen fines estrictamente informativos, educativos y orientativos. N.D. constituye asesoramiento financiero, contable, médico ni legal profesional. Consultad siempre a un profesional cualificado para cualquier decisión importante.',
+  },
+  {
+    question: '¿Puedo usar las calculadoras para negocios?',
+    answer: 'Sí, podeis usar estas herramientas para análiticos internos y básicos. Para servicios profesionales con obligaciones legales, consultad a un experto en la materia para validar y asegurar cumplimiento con la normativa vigente.',
+  },
+  {
+    question: '¿Actualizáis las fórmulas reglamentariamente?',
+    answer: 'JAMÁS actualizamos automáticamente las fórmulas. La seguridad es nuestra prioridad:产业的ado manual siempre necesario. CÁLCULADORas y fórmulas JS están abiertas y verificables.',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WPSideBar',
+    'name': 'Términos y Condiciones de Uso',
+    'description': 'Términos y condiciones donde nuestra misión es ofrecer micro-calculadoras gratuitas sin asesoramiento profesional opcional.',
+  },
+];
+---
+
+<BaseLayout
+  title="Términos y Condiciones — Calculadoras Prácticas"
+  description="Términos y condiciones: las calculadoras son 100% gratuitas con fines informativos y educativos. No constituyen asesoramiento profesional; fórmulas actualizadas manualmente."
+  canonicalURL={canonicalURL}
+  faqSchema={faqSchema}
+  calculatorName="Términos y Condiciones"
+  calculatorDescription="Términos legales del sitio de calculadoras"
+  calculatorCategory="Legal"
+  calculatorApplicationCategory="ProfessionalService"
+  calculatorOperatingSystem="Web"
+  calculatorOffersPrice="0"
+  calculatorOffersCurrency="EUR"
+>
+
+<main class="flex flex-col items-center px-8 py-12 lg:px-20">
+  <div class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+      Términos y Condiciones de Uso
+    </h1>
+
+    <p class="text-lg text-gray-600 dark:text-gray-300 mb-8">
+      Última actualización: 13 de diciembre de 2026
+    </p>
+
+    <div class="prose dark:prose-invert max-w-none">
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. Aceptación de términos</h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+          Al acceder y utilizar el sitio <strong>portal-calculadoras.tovalentin03.workers.dev</strong>, aceptáis cumplir estos términos y condiciones completos.
+        </p>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mt-4">
+          Aunque algunas calculadoras se pueden usar sin registro, el servicio en su conjunto está sujeto a estos términos.
+        </p>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. Propósito y uso</h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+          El propósito de este sitio es ofrecer meso-calculadoras académicas públicas para usuario final:
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2">
+          <li><strong>Fin</strong>: informativo → educativo → orientativo</li>
+          <li><strong>No</strong>: asesoramiento profesional financiero, contable, médico, legal</li>
+          <li><strong>Precio</strong>: 100% gratuito, sin registro, sin impuestos provistos por el servidor</li>
+        </ul>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mt-4">
+          Estas herramientas se diseñaron para uso personal y datos no se almacenan en ningún servidor persistente — el procesamiento ocurre completamente en el navegador del usuario.
+        </p>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">3. Limitación de responsabilidad</h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+          JAMÁS envidiáis ningún resultado calculado como consejo profesional de un profesional cualificado en la materia correspondiente.
+        </p>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+          Siempre comprobad:
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2">
+          <li>Fuentes oficiales y normativa vigente</li>
+          <li>Asesoría profesional antes de decisiones importantes</li>
+          <li>Normativas específicas de vuestra jurisdicción</li>
+        </ul>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">4. Responsabilidad mediante publicidad</h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+          Las calculadoras del sitio suelen estar acompañadas de publicidad de terceros. JAMÁS aceptemos responsabilidad por:
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2">
+          <li>Calidad, fiabilidad o imagen de productos anunciados</li>
+          <li>Contenido de páginas enlazadas mediante banners de afiliación</li>
+          <li>Impresiones publicitarias que pueden cambiar periodos o marcados</li>
+        </ul>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+          El contenido del sitio (métodos de cálculo y fórmulas JavaScript) se mantiene aislado y es cosa del usuario.
+        </p>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">5. Responsabilidad de las fórmulas</h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+          <strong>JAMÁS actualizáis automáticamente las fórmulas</strong> a través de scripts o modificaciones remotas.
+        </p>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+          La seguridad y exactitud del contenido se garantizan mediante:
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2">
+          <li>Código fuente JavaScript expuesto para auditoría</li>
+          <li>Procesamiento completo en el navegador sin conexión remota al servidor</li>
+          <li>Código JavaScript no alterable desde el cliente del usuario</li>
+        </ul>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mt-4">
+          Las fórmulas se pueden modificar unicamente mediante cambios directos en el repositorio de código y nueva implementación.
+        </p>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">6. Propiedad intelectual</h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+          Todo el contenido, diseño, código y funcionalidad del sitio son propiedad exclusiva del titular.
+        </p>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mt-4">
+          D.D.N. pueden usarse espectivamente bajo permudiante licencia:
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2">
+          <li>Las calculadoras para uso personal y comercial</li>
+          <li>Las imágenes/gráficos (si se incluyen) con permiso explícito del autor</li>
+          <li>Librerías JavaScript de terceros bajo sus respectivas licencias</li>
+        </ul>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">7. Modificaciones</h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+          Reservamos el derecho de modificar estos términos en cualquier momento, mediante actualización de la fecha.
+        </p>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mt-4">
+          Cúmpreiros de comprobar la fecha de última actualización.
+        </p>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">8. Renuncia</h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+          La exclusión de responsabilidad en cualquier sección de estos términos no afecta a cualquier disposición inherente a vuestro estricto derecho.
+        </p>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">9. Jurisdicción</h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+          Estos términos se interpretan según la legislación española aplicable. Cualquier disputa quedará sujeta exclusivamente a los tribunales competentes en España.
+        </p>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">10. Contacto</h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+          Para consultas legales u oficializadas:
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2">
+          <li>Contacto: /contacto/</li>
+          <li>Jurisdicción: tribunales competentes en España</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+</BaseLayout>

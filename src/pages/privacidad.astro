@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const canonicalURL = 'https://portal-calculadoras.tovalentin03.workers.dev/privacidad/';
+
+const faqSchema = [
+  {
+    question: '¿Qué datos se recopilan de mí?',
+    answer: 'No almacenamos información personal ni cookies persistentes. Utilizamos Cloudflare Web Analytics para contar visitas de forma agregada y una sesión ID temporal (sessionStorage) para rastrear usuarios online en tiempo real. Los datos de visitas se eliminan automáticamente después de 24 horas cuando ya no son necesarios para el conteo histórico.',
+  },
+  {
+    question: '¿Usáis cookies para la publicidad?',
+    answer: 'Si aceptais la política de cookies de los anunciantes de terceros (Google AdSense/DART), se pueden utilizar cookies para mostrar anuncios relevantes a vuestros intereses. Podéis gestionar o eliminar estas cookies desde la Configuración de Anuncios de Google o desde las preferencias de privacidad de los navegadores móviles. Este sitio no utiliza cookies invasivas propias.',
+  },
+  {
+    question: '¿Tengo opción de bloquear el rastreo?',
+    answer: 'Sí. Los navegadores modernos permiten bloquear scripts de terceros (que usamos para Analytics) y rastreo con ID de dispositivo. Esto no afecta el funcionamiento de las calculadoras (son 100% locales) pero puede reducir la exactitud del contador de visitas en tiempo real.',
+  },
+];
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WPSideBar',
+    'name': 'Política de Privacidad',
+    'description': 'Política de privacidad del portal de calculadoras: qué datos se recopilan, uso de cookies y opciones de control.',
+  },
+];
+---
+
+<BaseLayout
+  title="Política de Privacidad — Calculadoras Prácticas"
+  description="Política de privacidad: no almacenamos información personal ni cookies persistentes. Cloudflare Web Analytics conteo agregado; opciones de control de cookies y rastreo disponibles."
+  canonicalURL={canonicalURL}
+  faqSchema={faqSchema}
+  calculatorName="Política de Privacidad"
+  calculatorDescription="Política de privacidad del sitio portal-calculadoras"
+  calculatorCategory="Legal"
+  calculatorApplicationCategory="ProfessionalService"
+  calculatorOperatingSystem="Web"
+  calculatorOffersPrice="0"
+  calculatorOffersCurrency="EUR"
+>
+
+<main class="flex flex-col items-center px-8 py-12 lg:px-20">
+  <div class="max-w-3xl">
+    <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-gray-100 mb-6">
+      Política de Privacidad
+    </h1>
+
+    <p class="text-lg text-gray-600 dark:text-gray-300 mb-8">
+      Última actualización: 13 de diciembre de 2026
+    </p>
+
+    <div class="prose dark:prose-invert max-w-none">
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">1. Responsable del sitio</h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+          El sitio <strong>portal-calculadoras.tovalentin03.workers.dev</strong> (en adelante, "el sitio") es una plataforma de micro-calculadoras diseñada con fines estrictamente informativos, educativos y orientativos.
+        </p>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">2. Datos que recopilamos</h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+          No recopilamos ni almacenamos:
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2">
+          <li>Nombres completos ni_emails</li>
+          <li>Direcciones IP</li>
+          <li>Información de ubicación</li>
+          <li>Preferencias personales detalladas</li>
+          <li>Ninguna cookie persistente</li>
+        </ul>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mt-4">
+          Utilizamos <strong>Cloudflare Web Analytics</strong> para contar visitas de forma agregada y preventiva. Los contadores incluyen:
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2">
+          <li>Visitas del día actual (views:YYYY-MM-DD)</li>
+          <li>Visitas totales acumuladas (views:total)</li>
+          <li>Conteo por ruta de página (page:/ruta/)</li>
+          <li>Usuarios online en tiempo real (online:&lt;sessionId&gt;, TTL 5 minutos)</li>
+        </ul>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mt-4">
+          Estos datos son <strong>anónimos y agregados</strong>. No se puede identificar a ningún visitante individual mediante esta información.
+        </p>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">
+          3. Publicidad de terceros y Google AdSense
+        </h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+          Este sitio puede mostrar anuncios de terceros, principalmente a través de <strong>Google AdSense</strong>. Google puede utilizar <strong>cookies y otros tecnologías</strong> (como DART) para mostrar anuncios relevantes basándose en las visitas previas o interacciones con el sitio.
+        </p>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+          <strong>Efecto en este sitio:</strong> La opción para que los anunciantes muestren anuncios no personalizados está disponible en las herramientas de configuración de AdSense. Cuando esta opción está activada, los anuncios que se muestran no se personalizan en función de vuestro historial personal.
+        </p>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+          <strong>Opciones de control:</strong> Podéis gestionar o eliminar las cookies de los anunciantes individualmente desde:
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2">
+          <li><em>Google Ads Settings</em> — https://settings.google.com/adssettings</li>
+          <li><em>Configuración de Anuncios de Google</em></li>
+          <li><em>Preferencias de privacidad de navegadores móviles</em></li>
+        </ul>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mt-4">
+          <strong>Notificación explícita:</strong> Cuando accedáis a una calculadora determinada por primera vez, solicitamos VUESTRO reconocimiento y aceptación de la política de cookies de los anunciantes de terceros si decidís continuar visualizando anuncios.
+        </p>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">4. Cookies de rastreo remoto</h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+          Utilizamos <strong>banner de aceptación de cookies de anunciantes de terceros</strong> en la interactuación con anuncios. Esto NO significa que este sitio instale cookies en VUESTRO dispositivo para rastrearos de manera persistente.
+        </p>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+          Los scripts de terceros (incluidos para Cloudflare Web Analytics) cumplen con la Directiva GDPR/CPRA y la Ley de Privacidad Digital España.
+        </p>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">5. Seguridad y almacenamiento</h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+          Para el análisis de tráfico, utilizamos <strong>Cloudflare KV</strong> con las siguientes características:
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2">
+          <li>Almacenamiento anónimo sin identificación de usuarios</li>
+          <li>Las claves de usuario online expiran automáticamente en reciente minutos</li>
+          <li>Ventas de contabilidad histórica expiran después de 90 días</li>
+          <li>Todos los datos se encuentran en un entorno cifrado HTTPS</li>
+        </ul>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">6. Vuestros derechos</h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+          Si tenéis cualquier consulta o temas sobre la recopilación o uso de información, por favor contactad con nosotros a través de la página de Contacto.
+        </p>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+          Según vuestras jurisdicciones:
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2">
+          <li>Derecho a acceso a los datos</li>
+          <li>Derecho al olvido</li>
+          <li>Derecho a derecho de rectificación</li>
+          <li>Derecho a presentar una queja ante las autoridades competentes</li>
+        </ul>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">7. Cesión de datos</h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+          Los datos de visitas hasta rastreo aportados para Google AdSense se permiten exclusivamente en cumplimiento con las políticas de Google y están sujeto a las políticas de privacidad de Google. No cesionamos estas impersonales datos más allá del marcado de terceros.
+        </p>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">8. Cambios a esta política</h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+          Nos reservamos el derecho de modificar esta política en cualquier momento. Cualquier cambio significativo se notificará en esta página mediante la actualización de la fecha de última actualización. El uso continuado del sitio tras modificaciones constituye la aceptación de los nuevos términos.
+        </p>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-4">9. Contacto</h2>
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+          Para preguntas sobre esta política:
+        </p>
+        <ul class="list-disc pl-5 text-gray-600 dark:text-gray-400 space-y-2">
+          <li>Página de Contacto: /contacto/</li>
+          <li>Email: verificar si se muestra en la página de contacto</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="mt-10 pt-6 border-t border-gray-200 dark:border-gray-700 text-center">
+      <p class="text-sm text-gray-500 dark:text-gray-400">
+        Esta política cumple con la Ley de Privacidad Digital, GDPR y normativa española sobre protección de datos personales.
+      </p>
+    </div>
+  </div>
+</main>
+
+</BaseLayout>
