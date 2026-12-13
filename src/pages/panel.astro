@@ -315,7 +315,7 @@ const metasExternos = [
     </style>
   </head>
   <body>
-    <!-- Lock Screen -->
+    <!-- Lock Screen (sin form, solo div) -->
     <div id="lockscreen">
       <div class="lock-box">
         <div class="logo-mark" style="margin: 0 auto 1rem;">
@@ -327,10 +327,10 @@ const metasExternos = [
         <h1>Panel de Control</h1>
         <p class="subtitle">Acceso restringido — Analytics en tiempo real</p>
         <div class="lock-input-wrapper">
-          <input type="password" id="pwd" class="lock-input" placeholder="Contraseña" autocomplete="off" spellcheck="false" />
+          <input type="password" id="panel-password" class="lock-input" placeholder="Contraseña" autocomplete="off" spellcheck="false" onkeydown="if(event.key==='Enter') window.unlockPanel()" />
         </div>
-        <button class="btn-primary" onclick="tryLogin()">Entrar al Panel</button>
-        <div class="lock-error" id="lockError">Contraseña incorrecta. Intentá de nuevo.</div>
+        <button type="button" class="btn-primary" onclick="window.unlockPanel()">Entrar al Panel</button>
+        <div class="lock-error" id="lockError"></div>
         <p style="margin-top: 1.5rem; font-size: 0.7rem; color: var(--text-muted);">Expiración de sesión: 30 días · Almacenamiento local</p>
       </div>
     </div>
@@ -350,7 +350,7 @@ const metasExternos = [
           </div>
           <div class="header-right">
             <span class="header-tag">Privado · No indexado</span>
-            <button class="btn-ghost" onclick="logout()">Cerrar sesión</button>
+            <button class="btn-ghost" onclick="window.logout()">Cerrar sesión</button>
           </div>
         </div>
       </header>
@@ -404,8 +404,8 @@ const metasExternos = [
           </div>
 
           <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; flex-wrap: wrap; gap: 0.75rem;">
-            <button class="btn-ghost" onclick="loadRealVisits()" style="padding: 0.75rem 1.25rem;">⬇ Cargar visitas reales en el simulador</button>
-            <button class="btn-ghost" onclick="loadStats()" style="padding: 0.75rem 1.25rem;">↻ Actualizar ahora</button>
+            <button class="btn-ghost" onclick="window.loadRealVisits()" style="padding: 0.75rem 1.25rem;">⬇ Cargar visitas reales en el simulador</button>
+            <button class="btn-ghost" onclick="window.loadStats()" style="padding: 0.75rem 1.25rem;">↻ Actualizar ahora</button>
             <span id="loadRealMsg">✓ Cargadas en el Proyector de Ingresos</span>
           </div>
         </section>
@@ -419,29 +419,29 @@ const metasExternos = [
             <div>
               <div class="input-group">
                 <label class="input-label">Visitas diarias actuales <span class="value" id="visitasLabel">100</span></label>
-                <input type="range" id="visitas" class="input-range" min="0" max="10000" value="100" oninput="updateVisitasLabel(); calc()" />
-                <input type="number" id="visitasNum" class="input-field" value="100" min="0" oninput="syncVisitas(this.value); calc()" style="margin-top: 0.5rem;" placeholder="O ingresá valor exacto" />
+                <input type="range" id="visitas" class="input-range" min="0" max="10000" value="100" oninput="updateVisitasLabel(); window.calc()" />
+                <input type="number" id="visitasNum" class="input-field" value="100" min="0" oninput="syncVisitas(this.value); window.calc()" style="margin-top: 0.5rem;" placeholder="O ingresá valor exacto" />
               </div>
               <div class="input-group">
                 <label class="input-label">Crecimiento mensual estimado <span class="value" id="crecLabel">10%</span></label>
-                <input type="range" id="crecimiento" class="input-range" min="0" max="50" value="10" oninput="document.getElementById('crecLabel').textContent = this.value + '%'; calc()" />
+                <input type="range" id="crecimiento" class="input-range" min="0" max="50" value="10" oninput="document.getElementById('crecLabel').textContent = this.value + '%'; window.calc()" />
               </div>
               <div class="input-group">
                 <label class="input-label">RPM promedio (USD / 1.000 visitas)</label>
-                <input type="number" id="rpm" class="input-field" value="3" min="0" step="0.1" oninput="calc()" />
+                <input type="number" id="rpm" class="input-field" value="3" min="0" step="0.1" oninput="window.calc()" />
                 <div class="quick-buttons" role="group" aria-label="Presets de RPM">
-                  <button class="btn-quick" onclick="setRpm(1.5)" data-rpm="1.5">Latam ~$1.50</button>
-                  <button class="btn-quick active" onclick="setRpm(3)" data-rpm="3">Mixto ~$3.00</button>
-                  <button class="btn-quick" onclick="setRpm(6)" data-rpm="6">Alto CPC ~$6.00</button>
+                  <button class="btn-quick" onclick="window.setRpm(1.5)" data-rpm="1.5">Latam ~$1.50</button>
+                  <button class="btn-quick active" onclick="window.setRpm(3)" data-rpm="3">Mixto ~$3.00</button>
+                  <button class="btn-quick" onclick="window.setRpm(6)" data-rpm="6">Alto CPC ~$6.00</button>
                 </div>
               </div>
               <div class="input-group">
                 <label class="input-label">Tasa conversión afiliados (%)</label>
-                <input type="number" id="conv" class="input-field" value="1" min="0" step="0.1" oninput="calc()" />
+                <input type="number" id="conv" class="input-field" value="1" min="0" step="0.1" oninput="window.calc()" />
               </div>
               <div class="input-group">
                 <label class="input-label">Comisión promedio por conversión (USD)</label>
-                <input type="number" id="commission" class="input-field" value="10" min="0" step="0.5" oninput="calc()" />
+                <input type="number" id="commission" class="input-field" value="10" min="0" step="0.5" oninput="window.calc()" />
               </div>
             </div>
             <div>
@@ -453,7 +453,7 @@ const metasExternos = [
               </div>
               <div class="input-group" style="margin-bottom: 1rem;">
                 <label class="input-label">Cambio USD → ARS</label>
-                <input type="number" id="tasaArs" class="input-field" value="1200" min="1" oninput="calc()" />
+                <input type="number" id="tasaArs" class="input-field" value="1200" min="1" oninput="window.calc()" />
               </div>
               <div class="result-card" style="margin-bottom: 1.5rem;"><div class="result-label">Proyección 6 meses (crec. compuesto)</div><div class="result-value font-mono" id="res6m">$0.00</div></div>
               <div class="result-card"><div class="result-label">Proyección 12 meses</div><div class="result-value font-mono" id="res12m">$0.00</div></div>
@@ -517,7 +517,7 @@ const metasExternos = [
           <div class="checklist" id="checklist">
             {checklistItems.map((item, i) => `
               <label class="check-item" data-key="chk-${i}">
-                <input type="checkbox" onchange="toggleCheck(this)" />
+                <input type="checkbox" onchange="window.toggleCheck(this)" />
                 <span>${item}</span>
               </label>
             `).join('')}
@@ -531,21 +531,94 @@ const metasExternos = [
       </main>
     </div>
 
-    <script is:inline define:vars={{ PANEL_PASSWORD }}>
-      // ===== CONFIG & STATE =====
+    <script is:inline>
+      // ===== ROBUST LOGIN SYSTEM (defined FIRST) =====
+      window.unlockPanel = function() {
+        const input = document.getElementById('panel-password');
+        const val = (input?.value || '').trim();
+        const errorEl = document.getElementById('lockError');
+        const loginBox = document.getElementById('lockscreen');
+        const dashboardBox = document.getElementById('dashboard');
+
+        if (val === '1597') {
+          // Contraseña correcta
+          const expires = String(Date.now() + 30 * 24 * 60 * 60 * 1000); // 30 días
+          localStorage.setItem('panel_auth_expires', expires);
+
+          // Ocultar login con !important para forzar
+          loginBox.style.setProperty('display', 'none', 'important');
+          loginBox.classList.remove('visible', 'show');
+
+          // Mostrar dashboard con !important
+          dashboardBox.style.setProperty('display', 'block', 'important');
+          dashboardBox.classList.remove('hidden');
+
+          // Limpiar error
+          errorEl.style.display = 'none';
+          errorEl.textContent = '';
+
+          // Cargar dashboard dentro de try/catch para no bloquear apertura
+          try {
+            window.initDashboard();
+          } catch (e) {
+            console.error('Error inicializando dashboard:', e);
+          }
+        } else {
+          // Contraseña incorrecta
+          errorEl.textContent = val ? 'Contraseña incorrecta: "' + val + '"' : 'Contraseña incorrecta';
+          errorEl.style.display = 'block';
+          input.value = '';
+          input.focus();
+        }
+      };
+
+      window.logout = function() {
+        localStorage.removeItem('panel_auth_expires');
+        const loginBox = document.getElementById('lockscreen');
+        const dashboardBox = document.getElementById('dashboard');
+        dashboardBox.style.setProperty('display', 'none', 'important');
+        loginBox.style.setProperty('display', 'flex', 'important');
+      };
+
+      function checkAuth() {
+        const exp = parseInt(localStorage.getItem('panel_auth_expires') || '0', 10);
+        return exp > Date.now();
+      }
+
+      // ===== AUTO-LOGIN AL CARGAR =====
+      function autoLogin() {
+        if (checkAuth()) {
+          const loginBox = document.getElementById('lockscreen');
+          const dashboardBox = document.getElementById('dashboard');
+          loginBox.style.setProperty('display', 'none', 'important');
+          dashboardBox.style.setProperty('display', 'block', 'important');
+          try {
+            window.initDashboard();
+          } catch (e) {
+            console.error('Error en auto-login:', e);
+          }
+        }
+      }
+
+      // Ejecutar auto-login inmediatamente si el DOM ya está listo
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', autoLogin);
+      } else {
+        autoLogin();
+      }
+
+      // ===== ESTADO GLOBAL =====
       const AUTH_KEY = 'panel_auth_expires';
       const CHECK_KEY = 'panel_checklist_v2';
       const STATS_KEY = 'panel_stats_key';
-      const LIVE_HISTORY_MAX = 120; // 2 horas de puntos a 1 min
+      const LIVE_HISTORY_MAX = 120;
 
-      let dailySeriesData = [];    // Datos de 7 días desde KV
-      let liveSeriesData = [];     // Puntos muestreados en vivo [{t, online, views}]
-      let realVisitsData = [];     // topPages para tabla y simulador
-      let currentChartView = '7d'; // '7d' | 'live'
+      let dailySeriesData = [];
+      let liveSeriesData = [];
+      let realVisitsData = [];
+      let currentChartView = '7d';
       let statsRefreshInterval = null;
       let livePulseInterval = null;
-
-      const PANEL_PASSWORD = PANEL_PASSWORD;
 
       // ===== UTILS =====
       function fmtUSD(n) {
@@ -557,52 +630,20 @@ const metasExternos = [
       function fmtNum(n) {
         return new Intl.NumberFormat('es-AR').format(n);
       }
-      function nowISO() { return new Date().toISOString(); }
       function timeLabel(iso) { return new Date(iso).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }); }
-      function dateLabel(iso) { return new Date(iso).toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit' }); }
-
-      // ===== LOCK SCREEN / AUTH =====
-      function tryLogin() {
-        const input = document.getElementById('pwd');
-        const val = (input?.value || '').trim();
-        if (val === PANEL_PASSWORD) {
-          const expires = Date.now() + 30 * 24 * 60 * 60 * 1000; // 30 días
-          localStorage.setItem(AUTH_KEY, String(expires));
-          document.getElementById('lockscreen').style.display = 'none';
-          document.getElementById('dashboard').style.display = 'block';
-          document.getElementById('lockError').style.display = 'none';
-          input.value = '';
-          initDashboard();
-        } else {
-          document.getElementById('lockError').style.display = 'block';
-          input.value = '';
-          input.focus();
-        }
-      }
-      function logout() {
-        localStorage.removeItem(AUTH_KEY);
-        document.getElementById('dashboard').style.display = 'none';
-        document.getElementById('lockscreen').style.display = 'flex';
-        clearInterval(statsRefreshInterval);
-        clearInterval(livePulseInterval);
-      }
-      function checkAuth() {
-        const exp = parseInt(localStorage.getItem(AUTH_KEY) || '0', 10);
-        return exp > Date.now();
-      }
-      document.getElementById('pwd').addEventListener('keydown', (e) => { if (e.key === 'Enter') tryLogin(); });
 
       // ===== DASHBOARD INIT =====
-      function initDashboard() {
-        if (document.getElementById('dashboard').style.display !== 'block') return;
+      window.initDashboard = function() {
+        if (document.getElementById('dashboard').style.display !== 'block' && !checkAuth()) return;
         initTabs();
-        loadStats();
+        window.loadStats();
         initLivePulse();
         loadChecks();
-        calc();
+        window.calc();
 
-        statsRefreshInterval = setInterval(loadStats, 15000);
-      }
+        if (statsRefreshInterval) clearInterval(statsRefreshInterval);
+        statsRefreshInterval = setInterval(() => window.loadStats(), 15000);
+      };
 
       // ===== TABS =====
       function initTabs() {
@@ -621,14 +662,13 @@ const metasExternos = [
       }
 
       // ===== STATS LOADING =====
-      async function loadStats() {
-        const key = localStorage.getItem(STATS_KEY) || PANEL_PASSWORD;
+      window.loadStats = async function() {
+        const key = localStorage.getItem(STATS_KEY) || '1597';
         try {
           const res = await fetch('/api/stats?key=' + encodeURIComponent(key));
-          if (res.status === 401) { setStatsError('Clave inválida'); return; }
+          if (res.status === 401) { setStatsError('Clave inválida (401)'); return; }
           const data = await res.json();
 
-          // KPIs
           document.getElementById('rtOnline').textContent = fmtNum(data.onlineNow);
           document.getElementById('rtToday').textContent = fmtNum(data.todayViews);
           document.getElementById('rtTotal').textContent = fmtNum(data.totalViews);
@@ -637,16 +677,15 @@ const metasExternos = [
           document.getElementById('rtTop').textContent = top ? top.path.replace(/\/calculadora-|\/$/g, '').replace(/-/g, ' ') : 'Sin datos';
           document.getElementById('rtTopViews').textContent = top ? fmtNum(top.views) + ' visitas' : '—';
 
-          // Data for chart & tables
           dailySeriesData = data.dailySeries || [];
           realVisitsData = data.topPages || [];
 
           renderRanking();
           renderChart();
         } catch (e) {
-          setStatsError('Sin conexión con /api/stats');
+          setStatsError('Error conexión /api/stats');
         }
-      }
+      };
       function setStatsError(msg) {
         document.getElementById('rtOnline').textContent = '—';
         document.getElementById('rtToday').textContent = '—';
@@ -657,11 +696,23 @@ const metasExternos = [
 
       // ===== LIVE PULSE =====
       async function initLivePulse() {
-        // Sample every 60s while panel open
+        if (livePulseInterval) clearInterval(livePulseInterval);
+
+        // Sample inicial
+        try {
+          const key = localStorage.getItem(STATS_KEY) || '1597';
+          const res = await fetch('/api/stats?key=' + encodeURIComponent(key));
+          if (res.ok) {
+            const data = await res.json();
+            liveSeriesData.push({ t: Date.now(), online: data.onlineNow, views: data.todayViews });
+          }
+        } catch (e) {}
+
+        // Cada 60s
         livePulseInterval = setInterval(async () => {
           if (document.hidden) return;
           try {
-            const key = localStorage.getItem(STATS_KEY) || PANEL_PASSWORD;
+            const key = localStorage.getItem(STATS_KEY) || '1597';
             const res = await fetch('/api/stats?key=' + encodeURIComponent(key));
             if (res.ok) {
               const data = await res.json();
@@ -671,16 +722,6 @@ const metasExternos = [
             }
           } catch (e) {}
         }, 60000);
-
-        // Initial sample
-        try {
-          const key = localStorage.getItem(STATS_KEY) || PANEL_PASSWORD;
-          const res = await fetch('/api/stats?key=' + encodeURIComponent(key));
-          if (res.ok) {
-            const data = await res.json();
-            liveSeriesData.push({ t: Date.now(), online: data.onlineNow, views: data.todayViews });
-          }
-        } catch (e) {}
       }
 
       // ===== CHART RENDERING =====
@@ -703,7 +744,6 @@ const metasExternos = [
         let isLive = currentChartView === 'live';
 
         if (isLive) {
-          // Live pulse view: use liveSeriesData (last 120 samples = 2h)
           if (liveSeriesData.length < 2) {
             svg.innerHTML = '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="var(--text-muted)" font-size="0.9rem">Esperando datos en vivo…</text>';
             return;
@@ -712,7 +752,6 @@ const metasExternos = [
           xLabels = liveSeriesData.map(d => timeLabel(new Date(d.t).toISOString()));
           yMax = Math.max(...points, 1);
         } else {
-          // 7-day view
           if (dailySeriesData.length === 0) {
             svg.innerHTML = '<text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="var(--text-muted)" font-size="0.9rem">Sin datos históricos disponibles</text>';
             return;
@@ -722,14 +761,11 @@ const metasExternos = [
           yMax = Math.max(...points, 1);
         }
 
-        // Add 10% headroom
         yMax *= 1.15;
-
-        // Scales
         const xStep = innerW / Math.max(points.length - 1, 1);
         const yScale = innerH / yMax;
 
-        // Grid lines (horizontal)
+        // Grid horizontal
         const gridLines = 4;
         for (let i = 0; i <= gridLines; i++) {
           const y = padding.top + (innerH / gridLines) * i;
@@ -742,7 +778,6 @@ const metasExternos = [
           line.setAttribute('stroke-width', '1');
           svg.appendChild(line);
 
-          // Y-axis labels
           const val = Math.round(yMax * (1 - i / gridLines));
           const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
           label.setAttribute('x', padding.left - 10);
@@ -755,13 +790,12 @@ const metasExternos = [
           svg.appendChild(label);
         }
 
-        // Area path (gradient fill)
+        // Area path
         let areaPath = `M ${padding.left} ${padding.top + innerH}`;
         points.forEach((v, i) => {
           const x = padding.left + i * xStep;
           const y = padding.top + innerH - v * yScale;
-          if (i === 0) areaPath += ` L ${x} ${y}`;
-          else areaPath += ` L ${x} ${y}`;
+          areaPath += (i === 0 ? ' L' : ' L') + ` ${x} ${y}`;
         });
         areaPath += ` L ${padding.left + (points.length - 1) * xStep} ${padding.top + innerH} Z`;
 
@@ -824,7 +858,7 @@ const metasExternos = [
           }
         });
 
-        // Defs for gradient
+        // Gradient defs
         const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
         const grad = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient');
         grad.setAttribute('id', 'areaGradient');
@@ -838,22 +872,20 @@ const metasExternos = [
         defs.appendChild(grad);
         svg.appendChild(defs);
 
-        // Tooltip interactions
-        setupTooltip(svg, points, xLabels, padding, innerH, yScale, xStep, yMax);
+        // Tooltip
+        setupTooltip(svg, points, xLabels, padding, innerH, yScale, xStep);
       }
 
-      function setupTooltip(svg, points, xLabels, padding, innerH, yScale, xStep, yMax) {
+      function setupTooltip(svg, points, xLabels, padding, innerH, yScale, xStep) {
         const tooltip = document.getElementById('chartTooltip');
         const tooltipDate = document.getElementById('tooltipDate');
         const tooltipValue = document.getElementById('TooltipValue');
         const wrapper = svg.parentElement;
 
-        // Use a single mousemove listener on wrapper
         wrapper.onmousemove = (e) => {
           const rect = wrapper.getBoundingClientRect();
           const mouseX = e.clientX - rect.left;
 
-          // Find closest point
           let closestIdx = 0;
           let minDist = Infinity;
           points.forEach((v, i) => {
@@ -862,7 +894,6 @@ const metasExternos = [
             if (dist < minDist) { minDist = dist; closestIdx = i; }
           });
 
-          // Show tooltip near point
           const pointX = padding.left + closestIdx * xStep;
           const pointY = padding.top + innerH - points[closestIdx] * yScale;
 
@@ -906,14 +937,14 @@ const metasExternos = [
         document.getElementById('visitas').value = v;
         document.getElementById('visitasLabel').textContent = v;
       }
-      function setRpm(v) {
+      window.setRpm = function(v) {
         document.getElementById('rpm').value = v;
         document.querySelectorAll('.btn-quick').forEach(b => {
           b.classList.toggle('active', parseFloat(b.dataset.rpm) === v);
         });
-        calc();
-      }
-      function calc() {
+        window.calc();
+      };
+      window.calc = function() {
         const visitas = +document.getElementById('visitas').value || 0;
         const crec = (+document.getElementById('crecimiento').value || 0) / 100;
         const rpm = +document.getElementById('rpm').value || 0;
@@ -947,33 +978,30 @@ const metasExternos = [
           document.getElementById('pct' + id).textContent = pct.toFixed(1) + '%';
           document.getElementById('bar' + id).style.width = pct + '%';
         });
-      }
-      window.calc = calc;
-      window.setRpm = setRpm;
+      };
 
       // ===== LOAD REAL VISITS =====
-      function loadRealVisits() {
-        if (!realVisitsData?.length) { loadStats(); return; }
+      window.loadRealVisits = function() {
+        if (!realVisitsData?.length) { window.loadStats(); return; }
         const total = realVisitsData.reduce((s, p) => s + p.views, 0);
         if (!total) return;
         document.getElementById('visitas').value = Math.max(1, Math.round(total / 30));
         document.getElementById('visitasNum').value = Math.max(1, Math.round(total / 30));
         document.getElementById('visitasLabel').textContent = Math.max(1, Math.round(total / 30));
-        calc();
+        window.calc();
         const msg = document.getElementById('loadRealMsg');
         msg.style.display = 'inline';
         setTimeout(() => { msg.style.display = 'none'; }, 3000);
-      }
-      window.loadRealVisits = loadRealVisits;
+      };
 
       // ===== CHECKLIST =====
-      function toggleCheck(cb) {
+      window.toggleCheck = function(cb) {
         const key = cb.parentElement.dataset.key;
         const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}');
         saved[key] = cb.checked;
         localStorage.setItem(CHECK_KEY, JSON.stringify(saved));
         cb.parentElement.classList.toggle('done', cb.checked);
-      }
+      };
       function loadChecks() {
         const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}');
         document.querySelectorAll('.check-item').forEach(el => {
@@ -983,13 +1011,6 @@ const metasExternos = [
             el.classList.add('done');
           }
         });
-      }
-
-      // ===== BOOT =====
-      if (checkAuth()) {
-        document.getElementById('lockscreen').style.display = 'none';
-        document.getElementById('dashboard').style.display = 'block';
-        initDashboard();
       }
     </script>
   </body>
